@@ -1,0 +1,9 @@
+node_modules
+shots
+*.pdf
+t.ics
+sheet.xlsx
+.b.mjs
+t.mjs
+t2*.mjs
+x

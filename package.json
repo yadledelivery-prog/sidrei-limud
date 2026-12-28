@@ -1,0 +1,19 @@
+{
+  "name": "sedarim",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@hebcal/core": "^6.17.2",
+    "@hebcal/learning": "^6.13.2",
+    "@hebcal/leyning": "^10.1.1",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1"
+  }
+}

@@ -1,0 +1,3308 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Sidrei Limud//HE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:שניים מקרא ואחד תרגום
+X-WR-TIMEZONE:Asia/Jerusalem
+BEGIN:VTIMEZONE
+TZID:Asia/Jerusalem
+BEGIN:STANDARD
+DTSTART:19701025T020000
+TZOFFSETFROM:+0300
+TZOFFSETTO:+0200
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+BEGIN:DAYLIGHT
+DTSTART:19700327T020000
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0300
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=FR;BYMONTHDAY=23,24,25,26,27,28,29
+END:DAYLIGHT
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:w-5787_Shemot@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20261231T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: שמות
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: שמות
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5787_Vaera@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270107T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: וארא
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: וארא
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5787_Bo@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270114T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: בא
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: בא
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5787_Beshalach@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270121T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: בשלח
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: בשלח
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5787_Yitro@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270128T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: יתרו
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: יתרו
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5787_Mishpatim@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270204T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: משפטים
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: משפטים
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5787_Terumah@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270211T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: תרומה
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: תרומה
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5787_Tetzaveh@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270218T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: תצוה
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: תצוה
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5787_Ki_Tisa@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270225T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: כי תשא
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: כי תשא
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5787_Vayakhel@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270304T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: ויקהל
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: ויקהל
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5787_Pekudei@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270311T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: פקודי
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: פקודי
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5787_Vayikra@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270318T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: ויקרא
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: ויקרא
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5787_Tzav@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270325T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: צו
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: צו
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5787_Shmini@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270401T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: שמיני
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: שמיני
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5787_Tazria@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270408T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: תזריע
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: תזריע
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5787_Metzora@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270415T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: מצרע
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: מצרע
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5787_Achrei_Mot@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270429T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: אחרי מות
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: אחרי מות
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5787_Kedoshim@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270506T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: קדשים
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: קדשים
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5787_Emor@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270513T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: אמור
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: אמור
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5787_Behar@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270520T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: בהר
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: בהר
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5787_Bechukotai@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270527T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: בחקתי
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: בחקתי
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5787_Bamidbar@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270603T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: במדבר
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: במדבר
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5787_Nasso@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270609T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: נשא
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: נשא
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5787_Beha_alotcha@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270617T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: בהעלתך
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: בהעלתך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5787_Sh_lach@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270624T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: שלח־לך
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: שלח־לך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5787_Korach@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270701T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: קרח
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: קרח
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5787_Chukat@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270708T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: חקת
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: חקת
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5787_Balak@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270715T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: בלק
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: בלק
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5787_Pinchas@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270722T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: פינחס
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: פינחס
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5787_Matot-Masei@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270729T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: מטות־מסעי
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: מטות־מסעי
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5787_Devarim@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270805T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: דברים
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: דברים
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5787_Vaetchanan@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270812T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: ואתחנן
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: ואתחנן
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5787_Eikev@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270819T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: עקב
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: עקב
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5787_Re_eh@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270826T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: ראה
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: ראה
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5787_Shoftim@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270902T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: שופטים
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: שופטים
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5787_Ki_Teitzei@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270909T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: כי־תצא
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: כי־תצא
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5787_Ki_Tavo@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270916T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: כי־תבוא
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: כי־תבוא
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5787_Nitzavim-Vayeilech@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270923T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: נצבים־וילך
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: נצבים־וילך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5787_Ha_azinu@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20271007T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: האזינו
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: האזינו
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5787-2@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270107T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש טבת
+DESCRIPTION:פרשיות החודש: מקץ\, ויגש\, ויחי\, שמ
+ ות
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש טבת
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5787-3@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270207T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש שבט
+DESCRIPTION:פרשיות החודש: וארא\, בא\, בשלח\, יתר
+ ו\, משפטים
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש שבט
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5787-4@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270309T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש אדר א׳
+DESCRIPTION:פרשיות החודש: תרומה\, תצוה\, כי תשא\
+ , ויקהל
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש אדר א׳
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5787-5@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270407T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש אדר ב׳
+DESCRIPTION:פרשיות החודש: פקודי\, ויקרא\, צו\, ש
+ מיני
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש אדר ב׳
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5787-6@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270506T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש ניסן
+DESCRIPTION:פרשיות החודש: תזריע\, מצרע\, אחרי מ
+ ות
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש ניסן
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5787-7@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270603T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש אייר
+DESCRIPTION:פרשיות החודש: קדשים\, אמור\, בהר\, ב
+ חקתי\, במדבר
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש אייר
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5787-8@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270705T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש סיון
+DESCRIPTION:פרשיות החודש: נשא\, בהעלתך\, שלח־לך
+ \, קרח
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש סיון
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5787-9@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270803T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש תמוז
+DESCRIPTION:פרשיות החודש: חקת\, בלק\, פינחס\, מט
+ ות־מסעי
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש תמוז
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5787-10@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270902T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש אב
+DESCRIPTION:פרשיות החודש: דברים\, ואתחנן\, עקב\,
+  ראה
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש אב
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5787-11@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20270930T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש אלול
+DESCRIPTION:פרשיות החודש: שופטים\, כי־תצא\, כי־
+ תבוא\, נצבים־וילך
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש אלול
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:st-5787@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20271021T203000
+DURATION:PT15M
+SUMMARY:שמו״ת: להשלים הכול עד שמחת תורה
+DESCRIPTION:וי״א עד שמיני עצרת\, דהיינו בשמחת 
+ תורה\, שאז משלימים הציבור (שו״ע או״ח רפ״
+ ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שמו״ת: להשלים הכול עד שמחת תורה
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Bereshit@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20271028T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: בראשית
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: בראשית
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Noach@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20271104T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: נח
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: נח
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Lech-Lecha@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20271111T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: לך־לך
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: לך־לך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Vayera@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20271118T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: וירא
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: וירא
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Chayei_Sara@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20271125T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: חיי שרה
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: חיי שרה
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Toldot@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20271202T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: תולדות
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: תולדות
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Vayetzei@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20271209T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: ויצא
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: ויצא
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Vayishlach@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20271216T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: וישלח
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: וישלח
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Vayeshev@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20271223T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: וישב
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: וישב
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Miketz@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20271230T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: מקץ
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: מקץ
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Vayigash@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280106T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: ויגש
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: ויגש
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Vayechi@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280113T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: ויחי
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: ויחי
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Shemot@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280120T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: שמות
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: שמות
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Vaera@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280127T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: וארא
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: וארא
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Bo@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280203T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: בא
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: בא
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Beshalach@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280210T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: בשלח
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: בשלח
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Yitro@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280217T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: יתרו
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: יתרו
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Mishpatim@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280224T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: משפטים
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: משפטים
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Terumah@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280302T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: תרומה
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: תרומה
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Tetzaveh@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280309T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: תצוה
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: תצוה
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Ki_Tisa@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280316T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: כי תשא
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: כי תשא
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Vayakhel-Pekudei@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280323T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: ויקהל־פקודי
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: ויקהל־פקוד
+ י
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Vayikra@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280330T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: ויקרא
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: ויקרא
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Tzav@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280406T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: צו
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: צו
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Shmini@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280420T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: שמיני
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: שמיני
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Tazria-Metzora@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280427T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: תזריע־מצרע
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: תזריע־מצרע
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Achrei_Mot-Kedoshim@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280504T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: אחרי מות־קדש
+ ים
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: אחרי מות־ק
+ דשים
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Emor@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280511T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: אמור
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: אמור
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Behar-Bechukotai@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280518T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: בהר־בחקתי
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: בהר־בחקתי
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Bamidbar@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280525T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: במדבר
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: במדבר
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Nasso@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280601T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: נשא
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: נשא
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Beha_alotcha@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280608T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: בהעלתך
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: בהעלתך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Sh_lach@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280615T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: שלח־לך
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: שלח־לך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Korach@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280622T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: קרח
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: קרח
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Chukat@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280629T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: חקת
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: חקת
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Balak@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280706T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: בלק
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: בלק
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Pinchas@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280713T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: פינחס
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: פינחס
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Matot-Masei@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280720T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: מטות־מסעי
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: מטות־מסעי
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Devarim@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280727T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: דברים
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: דברים
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Vaetchanan@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280803T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: ואתחנן
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: ואתחנן
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Eikev@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280810T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: עקב
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: עקב
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Re_eh@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280817T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: ראה
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: ראה
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Shoftim@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280824T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: שופטים
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: שופטים
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Ki_Teitzei@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280831T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: כי־תצא
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: כי־תצא
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Ki_Tavo@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280907T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: כי־תבוא
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: כי־תבוא
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Nitzavim-Vayeilech@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280914T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: נצבים־וילך
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: נצבים־וילך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5788_Ha_azinu@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280919T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: האזינו
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: האזינו
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5788-0@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20271130T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש חשון
+DESCRIPTION:פרשיות החודש: בראשית\, נח\, לך־לך\, 
+ וירא\, חיי שרה
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש חשון
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5788-1@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20271230T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש כסלו
+DESCRIPTION:פרשיות החודש: תולדות\, ויצא\, וישלח
+ \, וישב
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש כסלו
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5788-2@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280127T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש טבת
+DESCRIPTION:פרשיות החודש: מקץ\, ויגש\, ויחי\, שמ
+ ות
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש טבת
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5788-3@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280227T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש שבט
+DESCRIPTION:פרשיות החודש: וארא\, בא\, בשלח\, יתר
+ ו\, משפטים
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש שבט
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5788-4@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280327T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש אדר
+DESCRIPTION:פרשיות החודש: תרומה\, תצוה\, כי תשא\
+ , ויקהל־פקודי
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש אדר
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5788-5@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280426T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש ניסן
+DESCRIPTION:פרשיות החודש: ויקרא\, צו\, שמיני
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש ניסן
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5788-6@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280525T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש אייר
+DESCRIPTION:פרשיות החודש: תזריע־מצרע\, אחרי מו
+ ת־קדשים\, אמור\, בהר־בחקתי
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש אייר
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5788-7@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280622T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש סיון
+DESCRIPTION:פרשיות החודש: במדבר\, נשא\, בהעלתך\,
+  שלח־לך\, קרח
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש סיון
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5788-8@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280723T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש תמוז
+DESCRIPTION:פרשיות החודש: חקת\, בלק\, פינחס\, מט
+ ות־מסעי
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש תמוז
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5788-9@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280822T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש אב
+DESCRIPTION:פרשיות החודש: דברים\, ואתחנן\, עקב\,
+  ראה
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש אב
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5788-10@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20280919T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש אלול
+DESCRIPTION:פרשיות החודש: שופטים\, כי־תצא\, כי־
+ תבוא\, נצבים־וילך
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש אלול
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:st-5788@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20281010T203000
+DURATION:PT15M
+SUMMARY:שמו״ת: להשלים הכול עד שמחת תורה
+DESCRIPTION:וי״א עד שמיני עצרת\, דהיינו בשמחת 
+ תורה\, שאז משלימים הציבור (שו״ע או״ח רפ״
+ ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שמו״ת: להשלים הכול עד שמחת תורה
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Bereshit@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20281010T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: בראשית
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: בראשית
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Noach@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20281019T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: נח
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: נח
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Lech-Lecha@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20281026T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: לך־לך
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: לך־לך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Vayera@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20281102T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: וירא
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: וירא
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Chayei_Sara@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20281109T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: חיי שרה
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: חיי שרה
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Toldot@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20281116T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: תולדות
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: תולדות
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Vayetzei@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20281123T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: ויצא
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: ויצא
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Vayishlach@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20281130T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: וישלח
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: וישלח
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Vayeshev@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20281207T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: וישב
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: וישב
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Miketz@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20281214T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: מקץ
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: מקץ
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Vayigash@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20281221T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: ויגש
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: ויגש
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Vayechi@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20281228T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: ויחי
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: ויחי
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Shemot@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290104T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: שמות
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: שמות
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Vaera@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290111T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: וארא
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: וארא
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Bo@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290118T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: בא
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: בא
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Beshalach@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290125T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: בשלח
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: בשלח
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Yitro@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290201T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: יתרו
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: יתרו
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Mishpatim@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290208T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: משפטים
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: משפטים
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Terumah@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290215T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: תרומה
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: תרומה
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Tetzaveh@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290222T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: תצוה
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: תצוה
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Ki_Tisa@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290301T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: כי תשא
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: כי תשא
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Vayakhel-Pekudei@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290308T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: ויקהל־פקודי
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: ויקהל־פקוד
+ י
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Vayikra@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290315T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: ויקרא
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: ויקרא
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Tzav@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290322T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: צו
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: צו
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Shmini@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290404T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: שמיני
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: שמיני
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Tazria-Metzora@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290412T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: תזריע־מצרע
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: תזריע־מצרע
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Achrei_Mot-Kedoshim@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290419T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: אחרי מות־קדש
+ ים
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: אחרי מות־ק
+ דשים
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Emor@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290426T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: אמור
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: אמור
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Behar@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290503T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: בהר
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: בהר
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Bechukotai@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290510T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: בחקתי
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: בחקתי
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Bamidbar@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290517T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: במדבר
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: במדבר
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Nasso@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290524T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: נשא
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: נשא
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Beha_alotcha@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290531T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: בהעלתך
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: בהעלתך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Sh_lach@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290607T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: שלח־לך
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: שלח־לך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Korach@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290614T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: קרח
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: קרח
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Chukat@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290621T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: חקת
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: חקת
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Balak@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290628T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: בלק
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: בלק
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Pinchas@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290705T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: פינחס
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: פינחס
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Matot-Masei@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290712T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: מטות־מסעי
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: מטות־מסעי
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Devarim@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290719T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: דברים
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: דברים
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Vaetchanan@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290726T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: ואתחנן
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: ואתחנן
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Eikev@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290802T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: עקב
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: עקב
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Re_eh@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290809T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: ראה
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: ראה
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Shoftim@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290816T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: שופטים
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: שופטים
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Ki_Teitzei@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290823T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: כי־תצא
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: כי־תצא
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Ki_Tavo@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290830T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: כי־תבוא
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: כי־תבוא
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Nitzavim@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290906T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: נצבים
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: נצבים
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Vayeilech@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290913T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: וילך
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: וילך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5789_Ha_azinu@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290920T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: האזינו
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: האזינו
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5789-0@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20281116T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש חשון
+DESCRIPTION:פרשיות החודש: בראשית\, נח\, לך־לך\, 
+ וירא\, חיי שרה\, תולדות
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש חשון
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5789-1@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20281218T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש כסלו
+DESCRIPTION:פרשיות החודש: ויצא\, וישלח\, וישב\, 
+ מקץ
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש כסלו
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5789-2@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290116T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש טבת
+DESCRIPTION:פרשיות החודש: ויגש\, ויחי\, שמות\, ו
+ ארא
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש טבת
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5789-3@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290215T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש שבט
+DESCRIPTION:פרשיות החודש: בא\, בשלח\, יתרו\, משפ
+ טים
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש שבט
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5789-4@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290315T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש אדר
+DESCRIPTION:פרשיות החודש: תרומה\, תצוה\, כי תשא\
+ , ויקהל־פקודי
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש אדר
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5789-5@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290415T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש ניסן
+DESCRIPTION:פרשיות החודש: ויקרא\, צו\, שמיני\, ת
+ זריע־מצרע
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש ניסן
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5789-6@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290514T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש אייר
+DESCRIPTION:פרשיות החודש: אחרי מות־קדשים\, אמו
+ ר\, בהר\, בחקתי
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש אייר
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5789-7@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290613T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש סיון
+DESCRIPTION:פרשיות החודש: במדבר\, נשא\, בהעלתך\,
+  שלח־לך
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש סיון
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5789-8@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290712T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש תמוז
+DESCRIPTION:פרשיות החודש: קרח\, חקת\, בלק\, פינח
+ ס
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש תמוז
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5789-9@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290809T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש אב
+DESCRIPTION:פרשיות החודש: מטות־מסעי\, דברים\, ו
+ אתחנן\, עקב\, ראה
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש אב
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5789-10@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290906T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש אלול
+DESCRIPTION:פרשיות החודש: שופטים\, כי־תצא\, כי־
+ תבוא\, נצבים
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש אלול
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:st-5789@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20290927T203000
+DURATION:PT15M
+SUMMARY:שמו״ת: להשלים הכול עד שמחת תורה
+DESCRIPTION:וי״א עד שמיני עצרת\, דהיינו בשמחת 
+ תורה\, שאז משלימים הציבור (שו״ע או״ח רפ״
+ ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שמו״ת: להשלים הכול עד שמחת תורה
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Bereshit@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20291004T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: בראשית
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: בראשית
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Noach@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20291011T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: נח
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: נח
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Lech-Lecha@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20291018T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: לך־לך
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: לך־לך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Vayera@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20291025T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: וירא
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: וירא
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Chayei_Sara@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20291101T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: חיי שרה
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: חיי שרה
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Toldot@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20291108T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: תולדות
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: תולדות
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Vayetzei@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20291115T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: ויצא
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: ויצא
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Vayishlach@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20291122T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: וישלח
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: וישלח
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Vayeshev@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20291129T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: וישב
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: וישב
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Miketz@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20291206T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: מקץ
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: מקץ
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Vayigash@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20291213T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: ויגש
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: ויגש
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Vayechi@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20291220T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: ויחי
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: ויחי
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Shemot@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20291227T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: שמות
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: שמות
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Vaera@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300103T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: וארא
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: וארא
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Bo@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300110T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: בא
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: בא
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Beshalach@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300117T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: בשלח
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: בשלח
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Yitro@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300124T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: יתרו
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: יתרו
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Mishpatim@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300131T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: משפטים
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: משפטים
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Terumah@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300207T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: תרומה
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: תרומה
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Tetzaveh@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300214T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: תצוה
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: תצוה
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Ki_Tisa@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300221T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: כי תשא
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: כי תשא
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Vayakhel@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300228T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: ויקהל
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: ויקהל
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Pekudei@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300307T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: פקודי
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: פקודי
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Vayikra@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300314T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: ויקרא
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: ויקרא
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Tzav@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300321T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: צו
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: צו
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Shmini@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300328T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: שמיני
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: שמיני
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Tazria@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300404T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: תזריע
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: תזריע
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Metzora@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300411T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: מצרע
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: מצרע
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Achrei_Mot@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300425T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: אחרי מות
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: אחרי מות
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Kedoshim@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300502T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: קדשים
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: קדשים
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Emor@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300509T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: אמור
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: אמור
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Behar@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300516T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: בהר
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: בהר
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Bechukotai@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300523T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: בחקתי
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: בחקתי
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Bamidbar@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300530T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: במדבר
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: במדבר
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Nasso@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300605T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: נשא
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: נשא
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Beha_alotcha@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300613T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: בהעלתך
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: בהעלתך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Sh_lach@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300620T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: שלח־לך
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: שלח־לך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Korach@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300627T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: קרח
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: קרח
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Chukat@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300704T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: חקת
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: חקת
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Balak@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300711T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: בלק
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: בלק
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Pinchas@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300718T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: פינחס
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: פינחס
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Matot-Masei@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300725T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: מטות־מסעי
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: מטות־מסעי
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Devarim@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300801T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: דברים
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: דברים
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Vaetchanan@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300808T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: ואתחנן
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: ואתחנן
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Eikev@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300815T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: עקב
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: עקב
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Re_eh@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300822T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: ראה
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: ראה
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Shoftim@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300829T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: שופטים
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: שופטים
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Ki_Teitzei@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300905T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: כי־תצא
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: כי־תצא
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Ki_Tavo@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300912T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: כי־תבוא
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: כי־תבוא
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Nitzavim-Vayeilech@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300919T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: נצבים־וילך
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: נצבים־וילך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-5790_Ha_azinu@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20301003T203000
+DURATION:PT15M
+SUMMARY:שניים מקרא ואחד תרגום: האזינו
+DESCRIPTION:מצווה מן המובחר להשלים קודם הסעוד
+ ה בשבת (שו״ע או״ח רפ״ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שניים מקרא ואחד תרגום: האזינו
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5790-0@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20291107T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש חשון
+DESCRIPTION:פרשיות החודש: בראשית\, נח\, לך־לך\, 
+ וירא\, חיי שרה
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש חשון
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5790-1@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20291206T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש כסלו
+DESCRIPTION:פרשיות החודש: תולדות\, ויצא\, וישלח
+ \, וישב
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש כסלו
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5790-2@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300103T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש טבת
+DESCRIPTION:פרשיות החודש: מקץ\, ויגש\, ויחי\, שמ
+ ות
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש טבת
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5790-3@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300203T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש שבט
+DESCRIPTION:פרשיות החודש: וארא\, בא\, בשלח\, יתר
+ ו\, משפטים
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש שבט
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5790-4@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300305T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש אדר א׳
+DESCRIPTION:פרשיות החודש: תרומה\, תצוה\, כי תשא\
+ , ויקהל
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש אדר א׳
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5790-5@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300403T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש אדר ב׳
+DESCRIPTION:פרשיות החודש: פקודי\, ויקרא\, צו\, ש
+ מיני
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש אדר ב׳
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5790-6@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300502T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש ניסן
+DESCRIPTION:פרשיות החודש: תזריע\, מצרע\, אחרי מ
+ ות
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש ניסן
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5790-7@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300530T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש אייר
+DESCRIPTION:פרשיות החודש: קדשים\, אמור\, בהר\, ב
+ חקתי\, במדבר
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש אייר
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5790-8@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300701T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש סיון
+DESCRIPTION:פרשיות החודש: נשא\, בהעלתך\, שלח־לך
+ \, קרח
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש סיון
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5790-9@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300730T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש תמוז
+DESCRIPTION:פרשיות החודש: חקת\, בלק\, פינחס\, מט
+ ות־מסעי
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש תמוז
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5790-10@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300829T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש אב
+DESCRIPTION:פרשיות החודש: דברים\, ואתחנן\, עקב\,
+  ראה
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש אב
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-5790-11@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20300926T203000
+DURATION:PT15M
+SUMMARY:השלמת שמו״ת לחודש אלול
+DESCRIPTION:פרשיות החודש: שופטים\, כי־תצא\, כי־
+ תבוא\, נצבים־וילך
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:השלמת שמו״ת לחודש אלול
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:st-5790@sidrei-limud
+DTSTAMP:20261228T094305Z
+DTSTART;TZID=Asia/Jerusalem:20301017T203000
+DURATION:PT15M
+SUMMARY:שמו״ת: להשלים הכול עד שמחת תורה
+DESCRIPTION:וי״א עד שמיני עצרת\, דהיינו בשמחת 
+ תורה\, שאז משלימים הציבור (שו״ע או״ח רפ״
+ ה\, ד)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:שמו״ת: להשלים הכול עד שמחת תורה
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
