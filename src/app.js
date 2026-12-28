@@ -221,7 +221,7 @@ const undoO = () => { const u = undo; return { l: 'ביטול', f: () => { u(); 
 function idxOf(b, n) { let i = 0; for (const s of b.secs) { const a = s.s || 1; if (!s.one && n >= a && n < a + s.n) return i + n - a; i += s.n } return -1 }
 function addMark(b, i) { const u = C.unit(b, i); put('marks', { id: C.uid(), t: b.he + ', ' + u.name, r: u.ref, b: b.id, i, c: MC[0][0], at: Date.now() }) }
 async function say(t) {
-  chat.push({ me: 1, t }); drawSheet(); const p = C.parse(t, all('books')), { h } = now(), cur = C.currentParsha(h);
+  chat.push({ me: 1, t }); drawSheet(); const lv = $('#live'); if (lv) lv.textContent = 'רגע…'; const p = C.parse(t, all('books')), { h } = now(), cur = C.currentParsha(h);
   if (p.k === 'add' || p.k === 'search' || p.k === 'nobook') {
     const own = all('books').find(b => C.norm(b.he) === C.norm(p.q)); if (own && p.k !== 'nobook') return bot(own.he + ' כבר במדף.', [{ l: 'פתיחה', f: () => go({ k: 'book', id: own.id }) }]);
     if (!p.q || (p.k === 'search' && p.q.split(' ').length > 5)) return bot('לא הבנתי. אפשר לומר "תוסיף ספר…", "למדתי…", או "סיימתי עלייה…".');
@@ -352,6 +352,12 @@ document.addEventListener('click', e => { if (e.target.id === 'sheet') return A.
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheet) A.shut(); if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('td[data-a]')) { e.preventDefault(); e.target.click() } });
 document.addEventListener('submit', e => { e.preventDefault(); F[e.target.dataset.f]?.() });
 document.addEventListener('change', e => { const t = e.target, d = t.dataset; if (t.id === 'qb') { sheet.b = t.value; sheet.from = sheet.to = null; fillRange() } if (t.id === 'qf' && +$('#qe').value < +t.value) $('#qe').value = t.value; if (d.fl) setS({ follow: t.checked ? [...sets().follow, d.fl] : sets().follow.filter(x => x !== d.fl) }); if (d.sw) setS({ [d.sw]: t.checked }); if (d.st && t.value) setS({ [d.st]: t.value }); if (d.sn) setS({ [d.sn]: Math.max(15, Math.min(60, +t.value || 30)) }); if (t.id === 'ct') { const c = C.CITIES.find(x => x[0] === t.value); if (c) setS({ city: c[0], lat: c[1], lon: c[2] }) } });
-const hash = () => { const k = location.hash.slice(1); if (TABS.some(t => t[0] === k)) { tab = k; view = null } render(); if (k === 'voice') open('chat') };
+// קישור חיבור מהגיליון: #sync=מזהה-פריסה.קוד. הקוד נמחק מיד משורת הכתובת, והחיבור דורש אישור
+function pair() {
+  const m = /^#sync=([\w-]{20,120})\.([\w-]{16,64})$/.exec(location.hash); if (!m || HOSTED) return;
+  history.replaceState(null, '', location.pathname); render();
+  open('confirm', { t: 'לחבר את האפליקציה לגיליון?', d: 'הלימודים שבמכשיר הזה יישמרו בגיליון, ומה ששמור בגיליון יופיע כאן. מאשרים רק אם פתחת את הקישור מהגיליון שלך.', y: 'חיבור', f: () => { localStorage.setItem('sl-sync', JSON.stringify({ url: 'https://script.google.com/macros/s/' + m[1] + '/exec', key: m[2] })); toast('מתחבר…'); sync(1) } });
+}
+const hash = () => { if (location.hash.startsWith('#sync=')) return pair(); const k = location.hash.slice(1); if (TABS.some(t => t[0] === k)) { tab = k; view = null } render(); if (k === 'voice') open('chat') };
 addEventListener('hashchange', hash); addEventListener('focus', () => sync()); addEventListener('online', () => sync());
 hash(); if (HOSTED) initDb(); else { sync(); if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js') }

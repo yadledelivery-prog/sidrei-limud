@@ -66,10 +66,10 @@
     zmanim: () => zmanim
   });
 
-  // node_modules/@hebcal/core/dist/esm/pkgVersion.js
+  // ../sedarim/node_modules/@hebcal/core/dist/esm/pkgVersion.js
   var version = "6.17.2";
 
-  // node_modules/@hebcal/hdate/dist/esm/greg.js
+  // ../sedarim/node_modules/@hebcal/hdate/dist/esm/greg.js
   var monthLengths = [
     [0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31],
     [0, 31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
@@ -131,7 +131,7 @@
     return dt;
   }
 
-  // node_modules/@hebcal/hdate/dist/esm/hebrewStripNikkud.js
+  // ../sedarim/node_modules/@hebcal/hdate/dist/esm/hebrewStripNikkud.js
   function hebrewStripNikkud(str) {
     if (typeof str !== "string") {
       throw new TypeError(`bad nikkud str: ${str}`);
@@ -140,7 +140,7 @@
     return a.replace(/[\u0590-\u05bd]/g, "").replace(/[\u05bf-\u05c7]/g, "");
   }
 
-  // node_modules/@hebcal/hdate/dist/esm/hdateJoffe.js
+  // ../sedarim/node_modules/@hebcal/hdate/dist/esm/hdateJoffe.js
   var EPOCH = -1373428;
   var CPDAY = 24 * 1080;
   var MFRAC = 12 * 1080 + 793;
@@ -205,7 +205,7 @@
     return EPOCH - 1 + y + m + d2;
   }
 
-  // node_modules/@hebcal/hdate/dist/esm/hdateBase.js
+  // ../sedarim/node_modules/@hebcal/hdate/dist/esm/hdateBase.js
   var NISAN = 1;
   var IYYAR = 2;
   var SIVAN = 3;
@@ -480,7 +480,7 @@
     throw new RangeError(`bad monthName: ${monthName}`);
   }
 
-  // node_modules/@hebcal/hdate/dist/esm/anniversary.js
+  // ../sedarim/node_modules/@hebcal/hdate/dist/esm/anniversary.js
   var NISAN2 = months.NISAN;
   var CHESHVAN2 = months.CHESHVAN;
   var KISLEV2 = months.KISLEV;
@@ -555,7 +555,7 @@
     return { yy: hyear, mm: month, dd: day };
   }
 
-  // node_modules/@hebcal/hdate/dist/esm/gematriya.js
+  // ../sedarim/node_modules/@hebcal/hdate/dist/esm/gematriya.js
   var GERESH = "׳";
   var GERSHAYIM = "״";
   var heb2num = {
@@ -658,7 +658,7 @@
     return num;
   }
 
-  // node_modules/@hebcal/hdate/dist/esm/pad.js
+  // ../sedarim/node_modules/@hebcal/hdate/dist/esm/pad.js
   function pad4(num) {
     if (num < 0) {
       return "-00" + pad4(-num);
@@ -678,7 +678,7 @@
     return String(num);
   }
 
-  // node_modules/@hebcal/hdate/dist/esm/dateFormat.js
+  // ../sedarim/node_modules/@hebcal/hdate/dist/esm/dateFormat.js
   var _formatters = /* @__PURE__ */ new Map();
   function getFormatter(tzid) {
     const fmt = _formatters.get(tzid);
@@ -721,13 +721,13 @@
     return pad4(dt.getFullYear()) + "-" + pad2(dt.getMonth() + 1) + "-" + pad2(dt.getDate());
   }
 
-  // node_modules/@hebcal/hdate/dist/esm/ashkenazi.po.js
+  // ../sedarim/node_modules/@hebcal/hdate/dist/esm/ashkenazi.po.js
   var ashkenazi_po_default = { "headers": { "plural-forms": "nplurals=2; plural=(n > 1);", "language": "und-x-ashkenaz" }, "contexts": { "": { "Tevet": ["Teves"] } } };
 
-  // node_modules/@hebcal/hdate/dist/esm/he.po.js
+  // ../sedarim/node_modules/@hebcal/hdate/dist/esm/he.po.js
   var he_po_default = { "headers": { "plural-forms": "nplurals=2; plural=(n > 1);", "language": "he" }, "contexts": { "": { "Adar": ["אֲדָר"], "Adar I": ["אֲדָר א׳"], "Adar II": ["אֲדָר ב׳"], "Av": ["אָב"], "Cheshvan": ["חֶשְׁוָן"], "Elul": ["אֱלוּל"], "Iyyar": ["אִיָּיר"], "Kislev": ["כִּסְלֵו"], "Nisan": ["נִיסָן"], "Sh'vat": ["שְׁבָט"], "Sivan": ["סִיוָן"], "Tamuz": ["תַּמּוּז"], "Tammuz": ["תַּמּוּז"], "Tevet": ["טֵבֵת"], "Tishrei": ["תִּשְׁרֵי"] } } };
 
-  // node_modules/@hebcal/hdate/dist/esm/locale.js
+  // ../sedarim/node_modules/@hebcal/hdate/dist/esm/locale.js
   var noopLocale = {
     headers: { "plural-forms": "nplurals=2; plural=(n!=1);" },
     contexts: { "": {} }
@@ -971,7 +971,7 @@
   var poHeNoNikud = Locale.copyLocaleNoNikud(he_po_default);
   Locale.addLocale("he-x-NoNikud", poHeNoNikud);
 
-  // node_modules/@hebcal/hdate/dist/esm/hdate.js
+  // ../sedarim/node_modules/@hebcal/hdate/dist/esm/hdate.js
   function mod2(x, y) {
     return x - y * Math.floor(x / y);
   }
@@ -1756,7 +1756,7 @@
     return new HDate(HDate.dayOnOrBefore(day, t.abs() + offset));
   }
 
-  // node_modules/@hebcal/hdate/dist/esm/anniversaryHDate.js
+  // ../sedarim/node_modules/@hebcal/hdate/dist/esm/anniversaryHDate.js
   function yahrzeit(hyear, date) {
     const hd = getYahrzeitHD(hyear, date);
     return hd && new HDate(hd);
@@ -1766,23 +1766,23 @@
     return hd && new HDate(hd);
   }
 
-  // node_modules/@hebcal/core/dist/esm/ashkenazi.po.js
+  // ../sedarim/node_modules/@hebcal/core/dist/esm/ashkenazi.po.js
   var poAshkenazi = { "headers": { "plural-forms": "nplurals=2; plural=(n > 1);", "language": "und-x-ashkenaz" }, "contexts": { "": { "Shabbat": ["Shabbos"], "Achrei Mot": ["Achrei Mos"], "Bechukotai": ["Bechukosai"], "Beha'alotcha": ["Beha’aloscha"], "Bereshit": ["Bereshis"], "Chukat": ["Chukas"], "Erev Shavuot": ["Erev Shavuos"], "Erev Sukkot": ["Erev Sukkos"], "Ki Tavo": ["Ki Savo"], "Ki Teitzei": ["Ki Seitzei"], "Ki Tisa": ["Ki Sisa"], "Matot": ["Matos"], "Pesach Shabbat Chol ha-Moed": ["Pesach Shabbos Chol ha-Moed"], "Purim Katan": ["Purim Koton"], "Rosh Hashana LaBehemot": ["Rosh Hashana LaBeheimos"], "Shabbat Chazon": ["Shabbos Chazon"], "Shabbat HaChodesh": ["Shabbos HaChodesh"], "Shabbat HaGadol": ["Shabbos HaGadol"], "Shabbat Nachamu": ["Shabbos Nachamu"], "Shabbat Parah": ["Shabbos Parah"], "Shabbat Shekalim": ["Shabbos Shekalim"], "Shabbat Shuva": ["Shabbos Shuvah"], "Shabbat Zachor": ["Shabbos Zachor"], "Shavuot": ["Shavuos"], "Shavuot I": ["Shavuos I"], "Shavuot II": ["Shavuos II"], "Shemot": ["Shemos"], "Shmini Atzeret": ["Shmini Atzeres"], "Simchat Torah": ["Simchas Torah"], "Sukkot": ["Sukkos"], "Sukkot I": ["Sukkos I"], "Sukkot II": ["Sukkos II"], "Sukkot II (CH''M)": ["Sukkos II (CH’’M)"], "Sukkot III (CH''M)": ["Sukkos III (CH’’M)"], "Sukkot IV (CH''M)": ["Sukkos IV (CH’’M)"], "Sukkot V (CH''M)": ["Sukkos V (CH’’M)"], "Sukkot VI (CH''M)": ["Sukkos VI (CH’’M)"], "Sukkot VII (Hoshana Raba)": ["Sukkos VII (Hoshana Raba)"], "Sukkot Shabbat Chol ha-Moed": ["Sukkos Shabbos Chol ha-Moed"], "Ta'anit Bechorot": ["Ta’anis Bechoros"], "Ta'anit BeHaB": ["Ta’anis BeHaB"], "Ta'anit Esther": ["Ta’anis Esther"], "Toldot": ["Toldos"], "Vaetchanan": ["Vaeschanan"], "Yitro": ["Yisro"], "Vezot Haberakhah": ["Vezos Haberakhah"], "Parashat": ["Parshas"], "Leil Selichot": ["Leil Selichos"], "Shabbat Mevarchim Chodesh": ["Shabbos Mevorchim Chodesh"], "Shabbat Shirah": ["Shabbos Shirah"], "Asara B'Tevet": ["Asara B’Teves"], "Birkat Hachamah": ["Birkas HaChamah"], "Birkat HaChamah": ["Birkas HaChamah"], "Shushan Purim Katan": ["Shushan Purim Koton"], "Alot HaShachar": ["Alos HaShachar"], "Misheyakir": ["Misheyakir"], "Misheyakir Machmir": ["Misheyakir Machmir"], "Sunrise": ["Sunrise"], "Kriat Shema, sof zeman": ["Krias Shema, sof zman"], "Tefilah, sof zeman": ["Tefilah, sof zman"], "Kriat Shema, sof zeman (MGA)": ["Krias Shema, sof zman (MGA)"], "Kriat Shema, sof zeman (GRA)": ["Krias Shema, sof zman (GRA)"], "Tefilah, sof zeman (MGA)": ["Tefilah, sof zman (MGA)"], "Tefilah, sof zeman (GRA)": ["Tefilah, sof zman (GRA)"], "Chatzot HaLailah": ["Chatzos HaLailah"], "Chatzot HaYom": ["Chatzos"], "Chatzot hayom": ["Chatzos"], "Mincha Gedolah": ["Mincha Gedolah"], "Mincha Ketanah": ["Mincha Ketanah"], "Plag HaMincha": ["Plag HaMincha"], "Sunset": ["Sunset"], "Bein HaShemashot": ["Bein HaShemashos"], "Tzeit HaKochavim": ["Tzeis HaKochavim"], "Latest Kiddush Levana": ["Latest Kiddush Levanah"] } } };
 
-  // node_modules/@hebcal/core/dist/esm/he.po.js
+  // ../sedarim/node_modules/@hebcal/core/dist/esm/he.po.js
   var poHe = { "headers": { "plural-forms": "nplurals=2; plural=(n > 1);", "language": "he_IL" }, "contexts": { "": { "Shabbat": ["שַׁבָּת"], "Parashat": ["פָּרָשַׁת"], "Achrei Mot": ["אַחֲרֵי מוֹת"], "Balak": ["בָּלָק"], "Bamidbar": ["בְּמִדְבַּר"], "Bechukotai": ["בְּחֻקֹּתַי"], "Beha'alotcha": ["בְּהַעֲלֹתְךָ"], "Behar": ["בְּהַר"], "Bereshit": ["בְּרֵאשִׁית"], "Beshalach": ["בְּשַׁלַּח"], "Bo": ["בֹּא"], "Chayei Sara": ["חַיֵּי שָֹרָה"], "Chukat": ["חֻקַּת"], "Devarim": ["דְּבָרִים"], "Eikev": ["עֵקֶב"], "Emor": ["אֱמוֹר"], "Ha'azinu": ["הַאֲזִינוּ"], "Kedoshim": ["קְדֹשִׁים"], "Ki Tavo": ["כִּי־תָבוֹא"], "Ki Teitzei": ["כִּי־תֵצֵא"], "Ki Tisa": ["כִּי תִשָּׂא"], "Korach": ["קֹרַח"], "Lech-Lecha": ["לֶךְ־לְךָ"], "Masei": ["מַסְעֵי"], "Matot": ["מַטּוֹת"], "Metzora": ["מְצֹרָע"], "Miketz": ["מִקֵּץ"], "Mishpatim": ["מִשְׁפָּטִים"], "Nasso": ["נָשׂא"], "Nitzavim": ["נִצָּבִים"], "Noach": ["נֹחַ"], "Pekudei": ["פְקוּדֵי"], "Pinchas": ["פִּינְחָס"], "Re'eh": ["רְאֵה"], "Sh'lach": ["שְׁלַח־לְךָ"], "Shemot": ["שְׁמוֹת"], "Shmini": ["שְּׁמִינִי"], "Shoftim": ["שׁוֹפְטִים"], "Tazria": ["תַזְרִיעַ"], "Terumah": ["תְּרוּמָה"], "Tetzaveh": ["תְּצַוֶּה"], "Toldot": ["תּוֹלְדוֹת"], "Tzav": ["צַו"], "Vaera": ["וָאֵרָא"], "Vaetchanan": ["וָאֶתְחַנַּן"], "Vayakhel": ["וַיַּקְהֵל"], "Vayechi": ["וַיְחִי"], "Vayeilech": ["וַיֵּלֶךְ"], "Vayera": ["וַיֵּרָא"], "Vayeshev": ["וַיֵּשֶׁב"], "Vayetzei": ["וַיֵּצֵא"], "Vayigash": ["וַיִּגַּשׁ"], "Vayikra": ["וַיִּקְרָא"], "Vayishlach": ["וַיִּשְׁלַח"], "Vezot Haberakhah": ["וְזֹאת הַבְּרָכָה"], "Yitro": ["יִתְרוֹ"], "Asara B'Tevet": ["עֲשָׂרָה בְּטֵבֵת"], "Candle lighting": ["הַדְלָקַת נֵרוֹת"], "Chanukah": ["חֲנוּכָּה"], "Chanukah: 1 Candle": ["חֲנוּכָּה: א׳ נֵר"], "Chanukah: 2 Candles": ["חֲנוּכָּה: ב׳ נֵרוֹת"], "Chanukah: 3 Candles": ["חֲנוּכָּה: ג׳ נֵרוֹת"], "Chanukah: 4 Candles": ["חֲנוּכָּה: ד׳ נֵרוֹת"], "Chanukah: 5 Candles": ["חֲנוּכָּה: ה׳ נֵרוֹת"], "Chanukah: 6 Candles": ["חֲנוּכָּה: ו׳ נֵרוֹת"], "Chanukah: 7 Candles": ["חֲנוּכָּה: ז׳ נֵרוֹת"], "Chanukah: 8 Candles": ["חֲנוּכָּה: ח׳ נֵרוֹת"], "Chanukah: 8th Day": ["חֲנוּכָּה: יוֹם ח׳"], "Days of the Omer": ["סְפִירַת הָעוֹמֶר"], "Omer": ["עוֹמֶר"], "day of the Omer": ["בָּעוֹמֶר"], "Erev Pesach": ["עֶרֶב פֶּסַח"], "Erev Purim": ["עֶרֶב פּוּרִים"], "Erev Rosh Hashana": ["עֶרֶב רֹאשׁ הַשָּׁנָה"], "Erev Shavuot": ["עֶרֶב שָׁבוּעוֹת"], "Erev Simchat Torah": ["עֶרֶב שִׂמְחַת תּוֹרָה"], "Erev Sukkot": ["עֶרֶב סֻכּוֹת"], "Erev Tish'a B'Av": ["עֶרֶב תִּשְׁעָה בְּאָב"], "Erev Yom Kippur": ["עֶרֶב יוֹם כִּפּוּר"], "Havdalah": ["הַבְדָּלָה"], "Lag BaOmer": ["ל״ג בָּעוֹמֶר"], "Leil Selichot": ["סְלִיחוֹת"], "Pesach": ["פֶּסַח"], "Pesach I": ["פֶּסַח א׳"], "Pesach II": ["פֶּסַח ב׳"], "Pesach II (CH''M)": ["פֶּסַח ב׳ (חוה״מ)"], "Pesach III (CH''M)": ["פֶּסַח ג׳ (חוה״מ)"], "Pesach IV (CH''M)": ["פֶּסַח ד׳ (חוה״מ)"], "Pesach Sheni": ["פֶּסַח שֵׁנִי"], "Pesach V (CH''M)": ["פֶּסַח ה׳ (חוה״מ)"], "Pesach VI (CH''M)": ["פֶּסַח ו׳ (חוה״מ)"], "Pesach VII": ["פֶּסַח ז׳"], "Pesach VIII": ["פֶּסַח ח׳"], "Pesach Shabbat Chol ha-Moed": ["שַׁבַּת חֹל הַמּוֹעֵד פֶּסַח"], "Purim": ["פּוּרִים"], "Purim Katan": ["פּוּרִים קָטָן"], "Rosh Chodesh": ["רֹאשׁ חוֹדֶשׁ"], "Rosh Hashana": ["רֹאשׁ הַשָּׁנָה"], "Rosh Hashana I": ["רֹאשׁ הַשָּׁנָה א׳"], "Rosh Hashana II": ["רֹאשׁ הַשָּׁנָה ב׳"], "Shabbat Chazon": ["שַׁבַּת חֲזוֹן"], "Shabbat HaChodesh": ["שַׁבַּת הַחֹדֶשׁ"], "Shabbat HaGadol": ["שַׁבַּת הַגָּדוֹל"], "Shabbat Nachamu": ["שַׁבַּת נַחֲמוּ"], "Shabbat Parah": ["שַׁבַּת פָּרָה"], "Shabbat Shekalim": ["שַׁבַּת שְׁקָלִים"], "Shabbat Shuva": ["שַׁבַּת שׁוּבָה"], "Shabbat Zachor": ["שַׁבַּת זָכוֹר"], "Shavuot": ["שָׁבוּעוֹת"], "Shavuot I": ["שָׁבוּעוֹת א׳"], "Shavuot II": ["שָׁבוּעוֹת ב׳"], "Shmini Atzeret": ["שְׁמִינִי עֲצֶרֶת"], "Shushan Purim": ["שׁוּשָׁן פּוּרִים"], "Sigd": ["חַג הַסִּיגְד"], "Simchat Torah": ["שִׂמְחַת תּוֹרָה"], "Sukkot": ["סֻכּוֹת"], "Sukkot I": ["סֻכּוֹת א׳"], "Sukkot II": ["סֻכּוֹת ב׳"], "Sukkot II (CH''M)": ["סֻכּוֹת ב׳ (חוה״מ)"], "Sukkot III (CH''M)": ["סֻכּוֹת ג׳ (חוה״מ)"], "Sukkot IV (CH''M)": ["סֻכּוֹת ד׳ (חוה״מ)"], "Sukkot V (CH''M)": ["סֻכּוֹת ה׳ (חוה״מ)"], "Sukkot VI (CH''M)": ["סֻכּוֹת ו׳ (חוה״מ)"], "Sukkot VII (Hoshana Raba)": ["סֻכּוֹת ז׳ (הוֹשַׁעְנָא רַבָּה)"], "Sukkot Shabbat Chol ha-Moed": ["שַׁבַּת חֹל הַמּוֹעֵד סֻכּוֹת"], "Ta'anit Bechorot": ["תַּעֲנִית בְּכוֹרוֹת"], "Ta'anit BeHaB": ["תַּעֲנִית בה״ב"], "Ta'anit Esther": ["תַּעֲנִית אֶסְתֵּר"], "Tish'a B'Av": ["תִּשְׁעָה בְּאָב"], "Tu B'Av": ["ט״וּ בְּאָב"], "Tu BiShvat": ["ט״וּ בִּשְׁבָט"], "Tu B'Shvat": ["ט״וּ בִּשְׁבָט"], "Tzom Gedaliah": ["צוֹם גְּדַלְיָה"], "Tzom Tammuz": ["צוֹם י״ז בְּתַמּוּז"], "Yom HaAtzma'ut": ["יוֹם הָעַצְמָאוּת"], "Yom HaShoah": ["יוֹם הַשּׁוֹאָה"], "Yom HaZikaron": ["יוֹם הַזִּכָּרוֹן"], "Yom Kippur": ["יוֹם כִּפּוּר"], "Yom Yerushalayim": ["יוֹם יְרוּשָׁלַיִם"], "Yom HaAliyah": ["יוֹם הַעֲלִיָּה"], "Yom HaAliyah School Observance": ["שְׁמִירָת בֵּית הַסֵפֶר לְיוֹם הַעֲלִיָּה"], "Rosh Chodesh Adar": ["רֹאשׁ חוֹדֶשׁ אֲדָר"], "Rosh Chodesh Adar I": ["רֹאשׁ חוֹדֶשׁ אֲדָר א׳"], "Rosh Chodesh Adar II": ["רֹאשׁ חוֹדֶשׁ אֲדָר ב׳"], "Rosh Chodesh Av": ["רֹאשׁ חוֹדֶשׁ אָב"], "Rosh Chodesh Cheshvan": ["רֹאשׁ חוֹדֶשׁ חֶשְׁוָן"], "Rosh Chodesh Elul": ["רֹאשׁ חוֹדֶשׁ אֱלוּל"], "Rosh Chodesh Iyyar": ["רֹאשׁ חוֹדֶשׁ אִיָּיר"], "Rosh Chodesh Kislev": ["רֹאשׁ חוֹדֶשׁ כִּסְלֵו"], "Rosh Chodesh Nisan": ["רֹאשׁ חוֹדֶשׁ נִיסָן"], "Rosh Chodesh Sh'vat": ["רֹאשׁ חוֹדֶשׁ שְׁבָט"], "Rosh Chodesh Sivan": ["רֹאשׁ חוֹדֶשׁ סִיוָן"], "Rosh Chodesh Tamuz": ["רֹאשׁ חוֹדֶשׁ תַּמּוּז"], "Rosh Chodesh Tammuz": ["רֹאשׁ חוֹדֶשׁ תַּמּוּז"], "Rosh Chodesh Tevet": ["רֹאשׁ חוֹדֶשׁ טֵבֵת"], "min": ["דַּקּוֹת"], "Fast begins": ["תְּחִילַּת הַצוֹם"], "Fast ends": ["סִיּוּם הַצוֹם"], "Rosh Hashana LaBehemot": ["רֹאשׁ הַשָּׁנָה לְמַעְשַׂר בְּהֵמָה"], "Tish'a B'Av (observed)": ["(תִּשְׁעָה בְּאָב (נִדְחָה"], "Shabbat Mevarchim Chodesh": ["שַׁבַּת מְבָרְכִים חוֹדֶשׁ"], "Shabbat Shirah": ["שַׁבַּת שִׁירָה"], "Lovingkindness": ["חֶסֶד"], "Might": ["גְּבוּרָה"], "Beauty": ["תִּפְאֶרֶת"], "Eternity": ["נֶּצַח"], "Splendor": ["הוֹד"], "Foundation": ["יְּסוֹד"], "Majesty": ["מַּלְכוּת"], "day": ["יוֹם"], "Yom Kippur Katan": ["יוֹם כִּפּוּר קָטָן"], "Yizkor": ["יִזְכּוֹר"], "Family Day": ["יוֹם הַמִּשׁפָּחָה"], "Yitzhak Rabin Memorial Day": ["יוֹם הַזִּכָּרוֹן לְיִצְחָק רַבִּין"], "Jabotinsky Day": ["יוֹם זַ׳בּוֹטִינְסְקִי"], "Herzl Day": ["יוֹם הֶרְצְל"], "Ben-Gurion Day": ["יוֹם בֶּן־גּוּרִיּוֹן"], "Hebrew Language Day": ["יוֹם הַשָׂפָה הַעִברִית"], "Birkat Hachamah": ["בִּרְכַּת הַחַמָּה"], "Birkat HaChamah": ["בִּרְכַּת הַחַמָּה"], "Shushan Purim Katan": ["שׁוּשָׁן פּוּרִים קָטָן"], "Purim Meshulash": ["פּוּרִים מְשׁוּלָּשׁ"], "Chag HaBanot": ["חַג הַבָּנוֹת"], "Molad": ["מוֹלָד הָלְּבָנָה"], "chalakim": ["חֲלָקִים"], "Alot HaShachar": ["עֲלוֹת הַשַּׁחַר"], "Misheyakir": ["מִשֶּׁיַּכִּיר"], "Misheyakir Machmir": ["מִשֶּׁיַּכִּיר מַחְמִיר"], "Sunrise": ["נֵץ הַחַמָּה"], "Kriat Shema, sof zeman": ["סוֹף זְמַן קְרִיאַת שְׁמַע"], "Tefilah, sof zeman": ["סוֹף זְמַן תְּפִלָּה"], "Kriat Shema, sof zeman (MGA)": ["סוֹף זְמַן קְרִיאַת שְׁמַע (מג״א)"], "Kriat Shema, sof zeman (GRA)": ["סוֹף זְמַן קְרִיאַת שְׁמַע (גְּרָ״א)"], "Tefilah, sof zeman (MGA)": ["סוֹף זְמַן תְּפִלָּה (מג״א)"], "Tefilah, sof zeman (GRA)": ["סוֹף זְמַן תְּפִלָּה (גְּרָ״א)"], "Chatzot HaLailah": ["חֲצוֹת הַלַּיְלָה"], "Chatzot HaYom": ["חֲצוֹת הַיּוֹם"], "Chatzot hayom": ["חֲצוֹת הַיּוֹם"], "Mincha Gedolah": ["מִנְחָה גְּדוֹלָה"], "Mincha Ketanah": ["מִנְחָה קְטַנָּה"], "Plag HaMincha": ["פְּלַג הַמִּנְחָה"], "Sunset": ["שְׁקִיעַת הַחַמָּה"], "Bein HaShemashot": ["בֵּין הַשְּׁמָשׁוֹת"], "Tzeit HaKochavim": ["צֵאת הַכּוֹכָבִים"], "Biur Chametz": ["בִּעוּר חָמֵץ"], "Finish eating chametz": ["סוֹף זְמַן אֲכִילַת חָמֵץ"], "Swords of Iron War Memorial Day": ["יוֹם הַזִּכָּרוֹן לְחַלְלֵי מִלְחֶמֶת חַרְבוֹת בַּרְזֶל"], "Latest Kiddush Levana": ["סוֹף זְמַן קִדּוּשׁ לְבָנָה"] } } };
 
-  // node_modules/@hebcal/core/dist/esm/he-x-NoNikud.po.js
+  // ../sedarim/node_modules/@hebcal/core/dist/esm/he-x-NoNikud.po.js
   var noNikudOverride = { "headers": { "plural-forms": "nplurals=2; plural=(n != 1);", "language": "he-x-NoNikud" }, "contexts": { "": { "Korach": ["קורח"], "Chukat": ["חוקת"], "Erev Yom Kippur": ["ערב יום כיפור"], "Yom Kippur": ["יום כיפור"], "Yom Kippur Katan": ["יום כיפור קטן"], "Pesach Shabbat Chol ha-Moed": ["שבת חול המועד פסח"], "Sukkot Shabbat Chol ha-Moed": ["שבת חול המועד סוכות"], "Erev Sukkot": ["ערב סוכות"], "Sukkot": ["סוכות"], "Sukkot I": ["סוכות א׳"], "Sukkot II": ["סוכות ב׳"], "Sukkot II (CH''M)": ["סוכות ב׳ (חוה״מ)"], "Sukkot III (CH''M)": ["סוכות ג׳ (חוה״מ)"], "Sukkot IV (CH''M)": ["סוכות ד׳ (חוה״מ)"], "Sukkot V (CH''M)": ["סוכות ה׳ (חוה״מ)"], "Sukkot VI (CH''M)": ["סוכות ו׳ (חוה״מ)"], "Sukkot VII (Hoshana Raba)": ["סוכות ז׳ (הושענא רבה)"], "Swords of Iron War Memorial Day": ["יום הזיכרון לחללי מלחמת חרבות ברזל"], "Latest Kiddush Levana": ["סוף זמן קידוש לבנה"] } } };
 
-  // node_modules/@hebcal/core/dist/esm/locale.js
+  // ../sedarim/node_modules/@hebcal/core/dist/esm/locale.js
   Locale.addTranslations("he", poHe);
   Locale.addTranslations("ashkenazi", poAshkenazi);
   var poHeNoNikud2 = Locale.copyLocaleNoNikud(poHe);
   Locale.addTranslations("he-x-NoNikud", poHeNoNikud2);
   Locale.addTranslations("he-x-NoNikud", noNikudOverride);
 
-  // node_modules/@hebcal/core/dist/esm/event.js
+  // ../sedarim/node_modules/@hebcal/core/dist/esm/event.js
   var flags = {
     /** Chag, yontiff, yom tov */
     CHAG: 1,
@@ -2113,7 +2113,7 @@
     }
   };
 
-  // node_modules/@hebcal/core/dist/esm/HebrewDateEvent.js
+  // ../sedarim/node_modules/@hebcal/core/dist/esm/HebrewDateEvent.js
   var HebrewDateEvent = class extends Event {
     /**
      * @param date
@@ -2179,7 +2179,7 @@
     }
   };
 
-  // node_modules/temporal-utils/dist/errorMessages.js
+  // ../sedarim/node_modules/temporal-utils/dist/errorMessages.js
   var expectedPositive = (entityName, num) => `Non-positive ${entityName}: ${num}`;
   var expectedFinite = (entityName, num) => `Non-finite ${entityName}: ${num}`;
   var forbiddenBigIntToNumber = (entityName) => `Cannot convert bigint to ${entityName}`;
@@ -2187,7 +2187,7 @@
   var numberOutOfRange = (entityName, val2, min, max) => invalidEntity(entityName, val2) + `; must be between ${min}-${max}`;
   var invalidEntity = (fieldName, val2) => `Invalid ${fieldName}: ${val2}`;
 
-  // node_modules/temporal-utils/dist/utils.js
+  // ../sedarim/node_modules/temporal-utils/dist/utils.js
   var nanoInMicro = 1e3;
   var nanoInMilli = 1e6;
   var nanoInSec = 1e9;
@@ -2234,7 +2234,7 @@
     return arg;
   }
 
-  // node_modules/temporal-polyfill/chunks/internal.js
+  // ../sedarim/node_modules/temporal-polyfill/chunks/internal.js
   var invalidEntity2 = invalidEntity;
   var missingField = (fieldName) => `Missing ${fieldName}`;
   var invalidBag = "Invalid bag";
@@ -4794,10 +4794,10 @@
     return rawStaticDescriptors.prototype.value = prototype, Object.defineProperties(DateTimeFormat2, rawStaticDescriptors), prototype.constructor = DateTimeFormat2, Object.defineProperties(prototype, createStringTagDescriptors("Intl.DateTimeFormat")), DateTimeFormat2;
   }
 
-  // node_modules/temporal-polyfill/chunks/root.js
+  // ../sedarim/node_modules/temporal-polyfill/chunks/root.js
   var NativeTemporal = globalThis.Temporal;
 
-  // node_modules/temporal-polyfill/chunks/apiHelpers.js
+  // ../sedarim/node_modules/temporal-polyfill/chunks/apiHelpers.js
   var PlainYearMonthBranding = "PlainYearMonth";
   var PlainMonthDayBranding = "PlainMonthDay";
   var PlainDateBranding = "PlainDate";
@@ -4985,7 +4985,7 @@
     return createZonedDateTimeFromMergedFields(slots, mergedFields, calendarFields, year, monthCodeParts, overflow, offsetDisambig, epochDisambig);
   }
 
-  // node_modules/temporal-polyfill/chunks/classApi.js
+  // ../sedarim/node_modules/temporal-polyfill/chunks/classApi.js
   function createDateTimeFormatClass(getTemporalBrandingAndSlots2) {
     return createDateTimeFormatShell((internals) => {
       const getTemporalFormat = memoize((branding) => {
@@ -5078,7 +5078,7 @@
     }
   }
 
-  // node_modules/temporal-polyfill/chunks/classApi-basic.js
+  // ../sedarim/node_modules/temporal-polyfill/chunks/classApi-basic.js
   function resolveBasicCalendarId(rawCalendarId) {
     const lowerRawCalendarId = requireString(rawCalendarId).toLowerCase();
     return lowerRawCalendarId === isoCalendarId ? isoCalendarImpl : lowerRawCalendarId === gregoryCalendarId ? gregoryCalendarImpl : void throwRangeError(exoticCalendarRequired(rawCalendarId, "temporal-polyfill/full"));
@@ -5997,7 +5997,7 @@
   });
   var DateTimeFormat = /* @__PURE__ */ createDateTimeFormatClass(getTemporalBrandingAndSlots);
 
-  // node_modules/temporal-polyfill/shim.js
+  // ../sedarim/node_modules/temporal-polyfill/shim.js
   function installImplementation() {
     Object.defineProperties(globalThis, createPropDescriptors({
       Temporal: Temporal2
@@ -6011,10 +6011,10 @@
     NativeTemporal || installImplementation();
   }
 
-  // node_modules/temporal-polyfill/global.esm.js
+  // ../sedarim/node_modules/temporal-polyfill/global.esm.js
   install();
 
-  // node_modules/@hebcal/noaa/dist/index.js
+  // ../sedarim/node_modules/@hebcal/noaa/dist/index.js
   function degreesToRadians(degrees) {
     return degrees * Math.PI / 180;
   }
@@ -7108,7 +7108,7 @@
     }
   };
 
-  // node_modules/@hebcal/core/dist/esm/cities.json.js
+  // ../sedarim/node_modules/@hebcal/core/dist/esm/cities.json.js
   var citiesJson = [
     "Ashdod|IL|31.79213|34.64966|Asia/Jerusalem|27",
     "Atlanta|US|33.749|-84.38798|America/New_York|336",
@@ -7177,7 +7177,7 @@
     "Worcester|US|42.26259|-71.80229|America/New_York|164"
   ];
 
-  // node_modules/quick-lru/index.js
+  // ../sedarim/node_modules/quick-lru/index.js
   var isValidMaxSize = (value) => typeof value === "number" && value > 0 && (Number.isInteger(value) || value === Infinity);
   var hasExpiry = (item) => item.expiry !== void 0 && !Number.isNaN(item.expiry);
   var MODE_KEYS = 0;
@@ -7439,7 +7439,7 @@
     }
   };
 
-  // node_modules/@hebcal/core/dist/esm/location.js
+  // ../sedarim/node_modules/@hebcal/core/dist/esm/location.js
   var classicCities = /* @__PURE__ */ new Map();
   var ZIPCODES_TZ_MAP = {
     "0": "UTC",
@@ -7762,7 +7762,7 @@
     }
   };
 
-  // node_modules/@hebcal/core/dist/esm/reformatTimeStr.js
+  // ../sedarim/node_modules/@hebcal/core/dist/esm/reformatTimeStr.js
   var hour12cc = /* @__PURE__ */ new Set([
     "US",
     "CA",
@@ -7803,7 +7803,7 @@
     return `${hour}:${hm[1]}${suffix}`;
   }
 
-  // node_modules/@hebcal/core/dist/esm/moladBase.js
+  // ../sedarim/node_modules/@hebcal/core/dist/esm/moladBase.js
   var JEWISH_EPOCH = -1373429;
   var CHALAKIM_PER_MINUTE = 18;
   var CHALAKIM_PER_HOUR = 1080;
@@ -7847,7 +7847,7 @@
     };
   }
 
-  // node_modules/@hebcal/core/dist/esm/moladDate.js
+  // ../sedarim/node_modules/@hebcal/core/dist/esm/moladDate.js
   var DAY_MILLIS = 24 * 60 * 60 * 1e3;
   var EPOCH_RD = 719163;
   var JERUSALEM_LMT_OFFSET_MILLIS = Math.trunc(35.2354 * 4 * 60 * 1e3);
@@ -7867,7 +7867,7 @@
     return zdt;
   }
 
-  // node_modules/@hebcal/core/dist/esm/string.js
+  // ../sedarim/node_modules/@hebcal/core/dist/esm/string.js
   function smartApostrophe(str) {
     return str.replaceAll("'", "’");
   }
@@ -7875,7 +7875,7 @@
     return str.toLowerCase().replaceAll("'", "").replaceAll(" ", "-");
   }
 
-  // node_modules/@hebcal/core/dist/esm/molad.js
+  // ../sedarim/node_modules/@hebcal/core/dist/esm/molad.js
   var enDoW = [
     "Sunday",
     "Monday",
@@ -8150,7 +8150,7 @@
     }
   };
 
-  // node_modules/@hebcal/core/dist/esm/zenith.js
+  // ../sedarim/node_modules/@hebcal/core/dist/esm/zenith.js
   var GEOMETRIC_ZENITH = 90;
   var CIVIL_ZENITH = GEOMETRIC_ZENITH + 6;
   var ZENITH_1_POINT_583 = GEOMETRIC_ZENITH + 1 + 35 / 60;
@@ -8159,7 +8159,7 @@
   var DEG_8_POINT_5 = 8.5;
   var DEG_16_POINT_1 = 16.1;
 
-  // node_modules/@hebcal/core/dist/esm/horizon.js
+  // ../sedarim/node_modules/@hebcal/core/dist/esm/horizon.js
   var SOLAR_SEMIDIAMETER = 16 / 60;
   function horizonElevation(profile, azimuth) {
     if (typeof profile === "number") {
@@ -8232,7 +8232,7 @@
     return beta;
   }
 
-  // node_modules/@hebcal/core/dist/esm/zmanim.js
+  // ../sedarim/node_modules/@hebcal/core/dist/esm/zmanim.js
   function millisToDate(millis) {
     const res = new Date(millis);
     res.setUTCMilliseconds(0);
@@ -9351,7 +9351,7 @@
     }
   };
 
-  // node_modules/@hebcal/core/dist/esm/isYomTov.js
+  // ../sedarim/node_modules/@hebcal/core/dist/esm/isYomTov.js
   function isYomTov(hdate, il) {
     const dd = hdate.getDate();
     switch (hdate.getMonth()) {
@@ -9371,10 +9371,10 @@
     }
   }
 
-  // node_modules/@hebcal/core/dist/esm/isAveilut.js
+  // ../sedarim/node_modules/@hebcal/core/dist/esm/isAveilut.js
   var { NISAN: NISAN3, SIVAN: SIVAN2, TAMUZ: TAMUZ2, AV: AV2 } = months;
 
-  // node_modules/@hebcal/core/dist/esm/staticHolidays.js
+  // ../sedarim/node_modules/@hebcal/core/dist/esm/staticHolidays.js
   var { NISAN: NISAN4, IYYAR: IYYAR2, SIVAN: SIVAN3, AV: AV3, ELUL: ELUL2, TISHREI: TISHREI2, SHVAT: SHVAT3, ADAR_II: ADAR_II3 } = months;
   var { CHAG, LIGHT_CANDLES, YOM_TOV_ENDS, CHUL_ONLY, IL_ONLY, LIGHT_CANDLES_TZEIS, MAJOR_FAST, MINOR_HOLIDAY, EREV, CHOL_HAMOED } = flags;
   var holidayDesc = {
@@ -9711,7 +9711,7 @@
     })
   ];
 
-  // node_modules/@hebcal/core/dist/esm/HolidayEvent.js
+  // ../sedarim/node_modules/@hebcal/core/dist/esm/HolidayEvent.js
   var HolidayEvent = class extends Event {
     /** During Sukkot or Pesach */
     cholHaMoedDay;
@@ -9912,7 +9912,7 @@
     }
   };
 
-  // node_modules/@hebcal/core/dist/esm/modernDates.js
+  // ../sedarim/node_modules/@hebcal/core/dist/esm/modernDates.js
   var SUN = 0;
   var TUE = 2;
   var FRI = 5;
@@ -9951,7 +9951,7 @@
     return new HDate(day, IYYAR3, year);
   }
 
-  // node_modules/@hebcal/core/dist/esm/modern.js
+  // ../sedarim/node_modules/@hebcal/core/dist/esm/modern.js
   var THU = 4;
   var FRI2 = 5;
   var SAT2 = 6;
@@ -10074,7 +10074,7 @@
     return events2;
   }
 
-  // node_modules/@hebcal/core/dist/esm/sedra.js
+  // ../sedarim/node_modules/@hebcal/core/dist/esm/sedra.js
   var INCOMPLETE = 0;
   var REGULAR = 1;
   var COMPLETE = 2;
@@ -10581,7 +10581,7 @@
     return sedra;
   }
 
-  // node_modules/@hebcal/core/dist/esm/YomKippurKatanEvent.js
+  // ../sedarim/node_modules/@hebcal/core/dist/esm/YomKippurKatanEvent.js
   var ykk = "Yom Kippur Katan";
   var YomKippurKatanEvent = class extends HolidayEvent {
     nextMonthName;
@@ -10618,7 +10618,7 @@
     }
   };
 
-  // node_modules/@hebcal/core/dist/esm/holidays.js
+  // ../sedarim/node_modules/@hebcal/core/dist/esm/holidays.js
   function getHolidaysOnDate(date, il) {
     let abs;
     let entry;
@@ -10904,7 +10904,7 @@
     return events2;
   }
 
-  // node_modules/@hebcal/core/dist/esm/TimedEvent.js
+  // ../sedarim/node_modules/@hebcal/core/dist/esm/TimedEvent.js
   var { HAVDALAH, CANDLE_LIGHTING } = holidayDesc;
   var TimedEvent = class extends Event {
     /** The exact moment of the event, rounded to the nearest minute */
@@ -11020,7 +11020,7 @@
     }
   };
 
-  // node_modules/@hebcal/core/dist/esm/candles.js
+  // ../sedarim/node_modules/@hebcal/core/dist/esm/candles.js
   var { LIGHT_CANDLES: LIGHT_CANDLES2, LIGHT_CANDLES_TZEIS: LIGHT_CANDLES_TZEIS3 } = flags;
   var { FAST_BEGINS, FAST_ENDS } = holidayDesc;
   function makeCandleEvent(ev, hd, options, isFriday, isSaturday) {
@@ -11198,7 +11198,7 @@
     return new TimedChanukahEvent(ev, candleLightingTime, location3);
   }
 
-  // node_modules/@hebcal/core/dist/esm/KiddushLevanaEvent.js
+  // ../sedarim/node_modules/@hebcal/core/dist/esm/KiddushLevanaEvent.js
   var LATEST_KIDDUSH_LEVANA = "Latest Kiddush Levana";
   var KiddushLevanaEvent = class extends TimedEvent {
     /** The molad of the month this event belongs to */
@@ -11288,7 +11288,7 @@
     return void 0;
   }
 
-  // node_modules/@hebcal/core/dist/esm/sefira.json.js
+  // ../sedarim/node_modules/@hebcal/core/dist/esm/sefira.json.js
   var sefira = {
     "ps67lines": [
       "אֱלֹהִים יְחָנֵּנוּ וִיבָרְכֵנוּ יָאֵר־פָּנָיו אִתָּנוּ סֶלָה",
@@ -11353,7 +11353,7 @@
     ]
   };
 
-  // node_modules/@hebcal/core/dist/esm/omer.js
+  // ../sedarim/node_modules/@hebcal/core/dist/esm/omer.js
   var sefirot = {
     en: {
       infix: "within ",
@@ -11699,7 +11699,7 @@
     }
   };
 
-  // node_modules/@hebcal/core/dist/esm/tachanun.js
+  // ../sedarim/node_modules/@hebcal/core/dist/esm/tachanun.js
   function range2(start, end) {
     return Array.from({ length: end - start + 1 }, (_, i) => start + i);
   }
@@ -11813,7 +11813,7 @@
     };
   }
 
-  // node_modules/@hebcal/core/dist/esm/hallel.js
+  // ../sedarim/node_modules/@hebcal/core/dist/esm/hallel.js
   var NONE2 = 0;
   var HALF = 1;
   var WHOLE = 2;
@@ -11869,7 +11869,7 @@
     return NONE2;
   }
 
-  // node_modules/@hebcal/core/dist/esm/parshaName.js
+  // ../sedarim/node_modules/@hebcal/core/dist/esm/parshaName.js
   function renderParshaName(parsha, locale) {
     let name = Locale.gettext(parsha[0], locale);
     if (parsha.length === 2) {
@@ -11880,7 +11880,7 @@
     return `${Locale.gettext("Parashat", locale)} ${name}`.normalize();
   }
 
-  // node_modules/@hebcal/core/dist/esm/ParshaEvent.js
+  // ../sedarim/node_modules/@hebcal/core/dist/esm/ParshaEvent.js
   var ParshaEvent = class extends Event {
     /** The parsha name(s) and date this event was constructed from */
     p;
@@ -11935,7 +11935,7 @@
     }
   };
 
-  // node_modules/@hebcal/core/dist/esm/getStartAndEnd.js
+  // ../sedarim/node_modules/@hebcal/core/dist/esm/getStartAndEnd.js
   var { TISHREI: TISHREI4 } = months;
   function getAbs(d2) {
     if (typeof d2 === "number")
@@ -12026,7 +12026,7 @@
     return [startAbs, endAbs];
   }
 
-  // node_modules/@hebcal/core/dist/esm/DailyLearning.js
+  // ../sedarim/node_modules/@hebcal/core/dist/esm/DailyLearning.js
   var cals = /* @__PURE__ */ new Map();
   var DailyLearning = class {
     /**
@@ -12093,7 +12093,7 @@
     }
   };
 
-  // node_modules/@hebcal/core/dist/esm/MevarchimChodeshEvent.js
+  // ../sedarim/node_modules/@hebcal/core/dist/esm/MevarchimChodeshEvent.js
   var mevarchimChodeshStr = "Shabbat Mevarchim Chodesh";
   var MevarchimChodeshEvent = class extends Event {
     monthName;
@@ -12141,7 +12141,7 @@
     }
   };
 
-  // node_modules/@hebcal/core/dist/esm/calendar.js
+  // ../sedarim/node_modules/@hebcal/core/dist/esm/calendar.js
   function calendar(options = {}) {
     return calendarImpl(options);
   }
@@ -12758,7 +12758,7 @@
     return biurChametzEv;
   }
 
-  // node_modules/@hebcal/core/dist/esm/hebcal.js
+  // ../sedarim/node_modules/@hebcal/core/dist/esm/hebcal.js
   var HebrewCalendar = class {
     constructor() {
     }
@@ -13045,7 +13045,7 @@
     }
   };
 
-  // node_modules/@hebcal/learning/dist/esm/wrapSchedule.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/wrapSchedule.js
   function wrapSchedule(name, startAbs, compute) {
     const calendar2 = (hd, il) => {
       if (startAbs !== void 0 && hd.abs() < startAbs) {
@@ -13056,7 +13056,7 @@
     DailyLearning.addCalendar(name, calendar2, startAbs !== void 0 ? new HDate(startAbs) : void 0);
   }
 
-  // node_modules/@hebcal/learning/dist/esm/common.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/common.js
   function getAbsDate(date) {
     let abs;
     if (typeof date === "number") {
@@ -13097,7 +13097,7 @@
     return `https://www.sefaria.org/${slug}.${chapter}?lang=bi`;
   }
 
-  // node_modules/@hebcal/learning/dist/esm/arukhHaShulchanYomi.json.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/arukhHaShulchanYomi.json.js
   var arukhHaShulchanYomi_json_default = [
     [1, "1.1-8"],
     [1, "1.9-16"],
@@ -14820,7 +14820,7 @@
     [4, "427.10-11"]
   ];
 
-  // node_modules/@hebcal/learning/dist/esm/arukhHaShulchanYomiBase.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/arukhHaShulchanYomiBase.js
   var ahsyTable = arukhHaShulchanYomi_json_default;
   var cycleLen = ahsyTable.length;
   var cycleStartDate = new Date(2020, 4, 29);
@@ -14834,7 +14834,7 @@
     return { k: sections[s], v };
   }
 
-  // node_modules/@hebcal/learning/dist/esm/DailyLearningEvent.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/DailyLearningEvent.js
   var DailyLearningEvent = class extends Event {
     constructor(date, desc, mask = flags.DAILY_LEARNING) {
       super(date, desc, mask);
@@ -14850,19 +14850,19 @@
     }
   };
 
-  // node_modules/@hebcal/learning/dist/esm/ashkenazi.po.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/ashkenazi.po.js
   var ashkenazi_po_default2 = { "headers": { "plural-forms": "nplurals=2; plural=(n > 1);", "language": "und-x-ashkenaz" }, "contexts": { "": { "Berachot": ["Berachos"], "Taanit": ["Taanis"], "Yevamot": ["Yevamos"], "Ketubot": ["Kesubos"], "Baba Batra": ["Baba Basra"], "Makkot": ["Makkos"], "Shevuot": ["Shevuos"], "Horayot": ["Horayos"], "Menachot": ["Menachos"], "Bechorot": ["Bechoros"], "Keritot": ["Kerisos"], "Midot": ["Midos"], "Berakhot": ["Berakhos"], "Sheviit": ["Sheviis"], "Terumot": ["Terumos"], "Maasrot": ["Maasros"], "Eduyot": ["Eduyos"], "Avot": ["Avos"], "Bekhorot": ["Bekhoros"], "Middot": ["Middos"], "Oholot": ["Oholos"], "Tahorot": ["Tahoros"], "Mikvaot": ["Mikvaos"], "Mishnah Berurah": ["Mishnah Berurah"], "Chazarah": ["Chazarah"], "Iggeret HaTeshuvah": ["Iggeres HaTeshuvah"], "Iggeret HaKodesh": ["Iggeres HaKodesh"] } } };
 
-  // node_modules/@hebcal/learning/dist/esm/he.po.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/he.po.js
   var he_po_default2 = { "headers": { "plural-forms": "nplurals=2; plural=(n > 1);", "language": "he_IL" }, "contexts": { "": { "Berachot": ["ברכות"], "Eruvin": ["עירובין"], "Pesachim": ["פסחים"], "Shekalim": ["שקלים"], "Yoma": ["יומא"], "Sukkah": ["סוכה"], "Beitzah": ["ביצה"], "Taanit": ["תענית"], "Megillah": ["מגילה"], "Moed Katan": ["מועד קטן"], "Chagigah": ["חגיגה"], "Yevamot": ["יבמות"], "Ketubot": ["כתובות"], "Nedarim": ["נדרים"], "Nazir": ["נזיר"], "Sotah": ["סוטה"], "Gitin": ["גיטין"], "Kiddushin": ["קידושין"], "Baba Kamma": ["בבא קמא"], "Baba Metzia": ["בבא מציעא"], "Baba Batra": ["בבא בתרא"], "Sanhedrin": ["סנהדרין"], "Makkot": ["מכות"], "Shevuot": ["שבועות"], "Avodah Zarah": ["עבודה זרה"], "Horayot": ["הוריות"], "Zevachim": ["זבחים"], "Menachot": ["מנחות"], "Chullin": ["חולין"], "Bechorot": ["בכורות"], "Arachin": ["ערכין"], "Temurah": ["תמורה"], "Keritot": ["כריתות"], "Meilah": ["מעילה"], "Kinnim": ["קינים"], "Tamid": ["תמיד"], "Midot": ["מדות"], "Niddah": ["נדה"], "Berakhot": ["ברכות"], "Peah": ["פאה"], "Demai": ["דמאי"], "Kilayim": ["כלאים"], "Sheviit": ["שביעית"], "Terumot": ["תרומות"], "Maasrot": ["מעשרות"], "Maaser Sheni": ["מעשר שני"], "Challah": ["חלה"], "Orlah": ["ערלה"], "Bikkurim": ["ביכורים"], "Rosh Hashanah": ["ראש השנה"], "Gittin": ["גיטין"], "Bava Kamma": ["בבא קמא"], "Bava Metzia": ["בבא מציעא"], "Bava Batra": ["בבא בתרא"], "Eduyot": ["עדיות"], "Avot": ["אבות"], "Bekhorot": ["בכורות"], "Arakhin": ["ערכין"], "Middot": ["מדות"], "Kelim": ["כלים"], "Oholot": ["אהלות"], "Negaim": ["נגעים"], "Parah": ["פרה"], "Tahorot": ["טהרות"], "Mikvaot": ["מקוואות"], "Makhshirin": ["מכשירין"], "Zavim": ["זבים"], "Tevul Yom": ["טבול יום"], "Yadayim": ["ידים"], "Oktzin": ["עוקצים"], "Transmission of the Oral Law": ["מסירת תורה שבעל פה"], "Positive Mitzvot": ["מצוות עשה"], "Negative Mitzvot": ["מצוות לא תעשה"], "Overview of Mishneh Torah Contents": ["תוכן החיבור"], "Foundations of the Torah": ["הלכות יסודי התורה"], "Human Dispositions": ["הלכות דעות"], "Torah Study": ["הלכות תלמוד תורה"], "Foreign Worship and Customs of the Nations": ["הלכות עבודה זרה וחוקות הגויים"], "Repentance": ["הלכות תשובה"], "Reading the Shema": ["הלכות קריאת שמע"], "Prayer and the Priestly Blessing": ["הלכות תפילה וברכת כהנים"], "Tefillin, Mezuzah and the Torah Scroll": ["הלכות תפילין ומזוזה וספר תורה"], "Fringes": ["הלכות ציצית"], "Blessings": ["הלכות ברכות"], "Circumcision": ["הלכות מילה"], "The Order of Prayer": ["סדר התפילה"], "Sabbath": ["הלכות שבת"], "Rest on the Tenth of Tishrei": ["הלכות שביתת עשור"], "Rest on a Holiday": ["הלכות שביתת יום טוב"], "Leavened and Unleavened Bread": ["הלכות חמץ ומצה"], "Shofar, Sukkah and Lulav": ["הלכות שופר וסוכה ולולב"], "Sheqel Dues": ["הלכות שקלים"], "Sanctification of the New Month": ["הלכות קידוש החודש"], "Fasts": ["הלכות תעניות"], "Scroll of Esther and Hanukkah": ["הלכות מגילה וחנוכה"], "Marriage": ["הלכות אישות"], "Divorce": ["הלכות גירושין"], "Levirate Marriage and Release": ["הלכות יבום וחליצה"], "Virgin Maiden": ["הלכות נערה בתולה"], "Woman Suspected of Infidelity": ["הלכות סוטה"], "Forbidden Intercourse": ["הלכות איסורי ביאה"], "Forbidden Foods": ["הלכות מאכלות אסורות"], "Ritual Slaughter": ["הלכות שחיטה"], "Oaths": ["הלכות שבועות"], "Vows": ["הלכות נדרים"], "Nazariteship": ["הלכות נזירות"], "Appraisals and Devoted Property": ["הלכות ערכים וחרמין"], "Diverse Species": ["הלכות כלאים"], "Gifts to the Poor": ["הלכות מתנות עניים"], "Heave Offerings": ["הלכות תרומות"], "Tithes": ["הלכות מעשרות"], "Second Tithes and Fourth Year's Fruit": ["הלכות מעשר שני ונטע רבעי"], "First Fruits and other Gifts to Priests Outside the Sanctuary": ["הלכות ביכורים ושאר מתנות כהונה שבגבולין"], "Sabbatical Year and the Jubilee": ["הלכות שמיטה ויובל"], "The Chosen Temple": ["הלכות בית הבחירה"], "Vessels of the Sanctuary and Those who Serve Therein": ["הלכות כלי המקדש והעובדין בו"], "Admission into the Sanctuary": ["הלכות ביאת מקדש"], "Things Forbidden on the Altar": ["הלכות איסורי המזבח"], "Sacrificial Procedure": ["הלכות מעשה הקרבנות"], "Daily Offerings and Additional Offerings": ["הלכות תמידים ומוספין"], "Sacrifices Rendered Unfit": ["הלכות פסולי המוקדשין"], "Service on the Day of Atonement": ["הלכות עבודת יום הכפורים"], "Trespass": ["הלכות מעילה"], "Paschal Offering": ["הלכות קרבן פסח"], "Festival Offering": ["הלכות חגיגה"], "Firstlings": ["הלכות בכורות"], "Offerings for Unintentional Transgressions": ["הלכות שגגות"], "Offerings for Those with Incomplete Atonement": ["הלכות מחוסרי כפרה"], "Substitution": ["הלכות תמורה"], "Defilement by a Corpse": ["הלכות טומאת מת"], "Red Heifer": ["הלכות פרה אדומה"], "Defilement by Leprosy": ["הלכות טומאת צרעת"], "Those Who Defile Bed or Seat": ["הלכות מטמאי משכב ומושב"], "Other Sources of Defilement": ["הלכות שאר אבות הטומאות"], "Defilement of Foods": ["הלכות טומאת אוכלים"], "Vessels": ["הלכות כלים"], "Immersion Pools": ["הלכות מקואות"], "Damages to Property": ["הלכות נזקי ממון"], "Theft": ["הלכות גניבה"], "Robbery and Lost Property": ["הלכות גזילה ואבידה"], "One Who Injures a Person or Property": ["הלכות חובל ומזיק"], "Murderer and the Preservation of Life": ["הלכות רוצח ושמירת נפש"], "Sales": ["הלכות מכירה"], "Ownerless Property and Gifts": ["הלכות זכייה ומתנה"], "Neighbors": ["הלכות שכנים"], "Agents and Partners": ["הלכות שלוחין ושותפין"], "Slaves": ["הלכות עבדים"], "Hiring": ["הלכות שכירות"], "Borrowing and Deposit": ["הלכות שאלה ופיקדון"], "Creditor and Debtor": ["הלכות מלווה ולווה"], "Plaintiff and Defendant": ["הלכות טוען ונטען"], "Inheritances": ["הלכות נחלות"], "The Sanhedrin and the Penalties within their Jurisdiction": ["הלכות סנהדרין והעונשין המסורין להם"], "Testimony": ["הלכות עדות"], "Rebels": ["הלכות ממרים"], "Mourning": ["הלכות אבל"], "Kings and Wars": ["הלכות מלכים ומלחמות"], "Hakdamah": ["הקדמה"], "Psichah": ["פתיחה"], "Lavin": ["לאווין"], "Asin": ["עשיין"], "Arurin": ["ארורין"], "Hilchos LH": ["הלכות לשון הרע"], "Hilchos Rechilus": ["הלכות רכילות"], "Tziyurim": ["ציורים"], "Shar Hazechira": ["שער הזכירה"], "Shar Hatvuna": ["שער התבונה"], "Shar Hatorah": ["שער התורה"], "Chasimas Hasefer": ["חתימת הספר"], "Kings": ["מְלָכִים"], "Minor Prophets": ["תְּרֵי עֲשַׂר"], "Ezra and Nehemiah": ["עֶזְרָא וְנְחֶמְיָה"], "Chronicles": ["דִברֵי הַיָמִים"], "Samuel": ["שְׁמוּאֵל"], "Chofetz Chaim": ["חָפֵץ חַיִּים"], "Daf Weekly": ["דַף שְׁבוּעִי"], "Daily Rambam": ["רמב״ם יוֹמִי"], "Mishna Yomi": ["מִשְׁנָה יוֹמִי"], "Nach Yomi": ["נ״ך יוֹמִי"], "Tanakh Yomi": ["תנ״ך יוֹמִי"], "Shemirat HaLashon": ["שְׁמִירַת הַלָּשׁוֹן"], "Yerushalmi Yomi": ["יְרוּשַׁלְמִי יוֹמִי"], "Klalim": ["כללים"], "Hilchot Shmita v'Terumah": ["הלכות שמיטה ותרו״מ"], "Hilchot Brachot v'Tefilah": ["הלכות ברכות ותפלה"], "Arukh HaShulchan": ["ערוך השולחן"], "Orach Chaim": ["אורח חיים"], "Yoreh De'ah": ["יורה דעה"], "Even HaEzer": ["אבן העזר"], "Choshen Mishpat": ["חושן משפט"], "Daf Yomi": ["דַּף יוֹמִי"], "Yerushalmi": ["יְרוּשַׁלְמִי"], "Pirkei Avot": ["פִּרְקֵי אָבוֹת"], "Genesis": ["בְּרֵאשִׁית"], "Exodus": ["שְׁמוֹת"], "Leviticus": ["וַיִּקְרָא"], "Numbers": ["בְּמִדְבַּר"], "Deuteronomy": ["דְּבָרִים"], "Joshua": ["יְהוֹשֻׁעַ"], "Judges": ["שׁוֹפְטִים"], "I Samuel": ["שְׁמוּאֵל א׳"], "II Samuel": ["שְׁמוּאֵל ב׳"], "I Kings": ["מְלָכִים א׳"], "II Kings": ["מְלָכִים ב׳"], "Isaiah": ["יְשַׁעְיָהוּ"], "Jeremiah": ["יִרְמְיָהוּ"], "Ezekiel": ["יְחֶזְקֵאל"], "Hosea": ["הוֹשֵׁעַ"], "Joel": ["יוֹאֵל"], "Amos": ["עָמוּס"], "Obadiah": ["עוֹבַדְיָה"], "Jonah": ["יוֹנָה"], "Micah": ["מִיכָה"], "Nahum": ["נַחוּם"], "Nachum": ["נַחוּם"], "Habakkuk": ["חֲבַקּוּק"], "Zephaniah": ["צְפַנְיָה"], "Haggai": ["חַגַּי"], "Zechariah": ["זְכַרְיָה"], "Malachi": ["מַלְאָכִי"], "Psalms": ["תְּהִלִּים"], "Proverbs": ["מִשְׁלֵי"], "Job": ["אִיּוֹב"], "Song of Songs": ["שִׁיר הַשִּׁירִים"], "Ruth": ["רוּת"], "Lamentations": ["אֵיכָה"], "Ecclesiastes": ["קֹהֶלֶת"], "Esther": ["אֶסְתֵּר"], "Daniel": ["דָּנִיֵּאל"], "Ezra": ["עֶזְרָא"], "Nehemiah": ["נְחֶמְיָה"], "I Chronicles": ["דִברֵי הַיָמִים א׳"], "II Chronicles": ["דִברֵי הַיָמִים ב׳"], "Daf HaYomi B'Halacha": ["דַף הַיוֹמִי בַּהֲלָכָה"], "Mishnah Berurah": ["מִשְׁנָה בְּרוּרָה"], "Chazarah": ["חֲזָרָה"], "Tanya Yomi": ["תַּנְיָא יוֹמִי"], "Tanya": ["תַּנְיָא"], "Likkutei Amarim": ["לִקּוּטֵי אֲמָרִים"], "Shaar HaYichud VehaEmunah": ["שַׁעַר הַיִּחוּד וְהָאֱמוּנָה"], "Iggeret HaTeshuvah": ["אִגֶּרֶת הַתְּשׁוּבָה"], "Iggeret HaKodesh": ["אִגֶּרֶת הַקֹּדֶשׁ"], "Kuntres Acharon": ["קוּנְטְרֵס אַחֲרוֹן"], "Title Page": ["שַׁעַר הַסֵּפֶר"], "Approbation": ["הַסְכָּמָה"], "Compiler's Foreword": ["הַקְדָּמַת הַמְלַקֵּט"], "Chinukh Katan": ["חִנּוּךְ קָטָן"] } } };
 
-  // node_modules/@hebcal/learning/dist/esm/locale.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/locale.js
   Locale.addTranslations("he", he_po_default2);
   Locale.addTranslations("ashkenazi", ashkenazi_po_default2);
   var poHeNoNikud3 = Locale.copyLocaleNoNikud(he_po_default2);
   Locale.addTranslations("he-x-NoNikud", poHeNoNikud3);
 
-  // node_modules/@hebcal/learning/dist/esm/ArukhHaShulchanYomiEvent.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/ArukhHaShulchanYomiEvent.js
   var ArukhHaShulchanYomiEvent = class extends DailyLearningEvent {
     reading;
     get category() {
@@ -14894,10 +14894,10 @@
     }
   };
 
-  // node_modules/@hebcal/learning/dist/esm/arukhHaShulchanYomi.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/arukhHaShulchanYomi.js
   wrapSchedule("arukhHaShulchanYomi", ahsyStart, (hd) => new ArukhHaShulchanYomiEvent(hd, arukhHaShulchanYomi(hd)));
 
-  // node_modules/@hebcal/learning/dist/esm/amudim.json.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/amudim.json.js
   var amudim_json_default = {
     "Berachot": 125,
     "Shabbat": 312,
@@ -14941,7 +14941,7 @@
     "Niddah": 143
   };
 
-  // node_modules/@hebcal/learning/dist/esm/dirshuAmudYomiBase.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/dirshuAmudYomiBase.js
   var startDate = new Date(2023, 9, 16);
   var dirshuAmudYomiStart = greg2abs(startDate);
   var shas = Object.entries(amudim_json_default).map(([name, amudim]) => ({ name, amudim }));
@@ -14963,7 +14963,7 @@
     throw new Error("Internal error: Dirshu Amud HaYomi calculation failed");
   }
 
-  // node_modules/@hebcal/learning/dist/esm/shekalimDafYomiMap.json.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/shekalimDafYomiMap.json.js
   var shekalimDafYomiMap_json_default = {
     "2a": "1:1:1-5",
     "2b": "1:1:5-10",
@@ -15009,7 +15009,7 @@
     "22b": "8:4:4"
   };
 
-  // node_modules/@hebcal/learning/dist/esm/DafPageEvent.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/DafPageEvent.js
   var shekalimDafYomiMap = shekalimDafYomiMap_json_default;
   var dafYomiSefaria = {
     Berachot: "Berakhot",
@@ -15066,7 +15066,7 @@
     }
   };
 
-  // node_modules/@hebcal/learning/dist/esm/DirshuAmudYomiEvent.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/DirshuAmudYomiEvent.js
   var DirshuAmudYomiEvent = class extends DailyLearningEvent {
     amud;
     get category() {
@@ -15128,10 +15128,10 @@
     }
   };
 
-  // node_modules/@hebcal/learning/dist/esm/dirshuAmudYomi.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/dirshuAmudYomi.js
   wrapSchedule("dirshuAmudYomi", dirshuAmudYomiStart, (hd) => new DirshuAmudYomiEvent(hd));
 
-  // node_modules/@hebcal/learning/dist/esm/dirshuDafHalacha.json.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/dirshuDafHalacha.json.js
   var dirshuDafHalacha_json_default = {
     "amud": { "from": 602, "volumes": [602, 1179], "extra": { "1235": 2 } },
     "readings": [
@@ -16581,7 +16581,7 @@
     ]
   };
 
-  // node_modules/@hebcal/learning/dist/esm/dirshuDafHalachaBase.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/dirshuDafHalachaBase.js
   var startDate2 = new Date(2022, 1, 20);
   var dirshuDafHalachaStart = greg2abs(startDate2);
   var readings = dirshuDafHalacha_json_default.readings;
@@ -16646,7 +16646,7 @@
     return { b, e: e === b ? void 0 : e, review: true };
   }
 
-  // node_modules/@hebcal/learning/dist/esm/DirshuDafHalachaEvent.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/DirshuDafHalachaEvent.js
   var BOOK_NAME = "Mishnah Berurah";
   var PROGRAM_NAME = "Daf HaYomi B'Halacha";
   var SEFARIA_BOOK = "Shulchan Arukh, Orach Chayim";
@@ -16713,13 +16713,13 @@
     }
   };
 
-  // node_modules/@hebcal/learning/dist/esm/dirshuDafHalacha.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/dirshuDafHalacha.js
   wrapSchedule("dirshuDafHalacha", dirshuDafHalachaStart, (hd) => {
     const reading = dirshuDafHalacha(hd);
     return reading === null ? null : new DirshuDafHalachaEvent(hd, reading);
   });
 
-  // node_modules/@hebcal/learning/dist/esm/chofetzChaimBase.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/chofetzChaimBase.js
   var { TISHREI: TISHREI5, CHESHVAN: CHESHVAN5, KISLEV: KISLEV4, TEVET: TEVET4, SHVAT: SHVAT4, ADAR_I: ADAR_I4, ADAR_II: ADAR_II5, NISAN: NISAN9, IYYAR: IYYAR6, SIVAN: SIVAN5, TAMUZ: TAMUZ4, AV: AV5, ELUL: ELUL4 } = months;
   var startDate3 = new HDate(1, TISHREI5, 5634);
   var chofetzChaimStart = startDate3.abs();
@@ -17065,7 +17065,7 @@
     return str;
   }
 
-  // node_modules/@hebcal/learning/dist/esm/ChofetzChaimEvent.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/ChofetzChaimEvent.js
   var ChofetzChaimEvent = class extends DailyLearningEvent {
     reading;
     get category() {
@@ -17129,10 +17129,10 @@
     }
   };
 
-  // node_modules/@hebcal/learning/dist/esm/chofetzChaim.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/chofetzChaim.js
   wrapSchedule("chofetzChaim", chofetzChaimStart, (hd) => new ChofetzChaimEvent(hd, chofetzChaim(hd)));
 
-  // node_modules/@hebcal/learning/dist/esm/DafPage.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/DafPage.js
   var DafPage = class {
     name;
     blatt;
@@ -17164,7 +17164,7 @@
     }
   };
 
-  // node_modules/@hebcal/learning/dist/esm/bavli.json.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/bavli.json.js
   var bavli_json_default = {
     "Berachot": 64,
     "Shabbat": 157,
@@ -17208,7 +17208,7 @@
     "Niddah": 73
   };
 
-  // node_modules/@hebcal/learning/dist/esm/dafYomiBase.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/dafYomiBase.js
   var TRACTATE_NAMES = Object.keys(bavli_json_default);
   var TRACTATE_LAST_DAF = Object.values(bavli_json_default);
   var TRACTATE_COUNT = TRACTATE_LAST_DAF.length;
@@ -17267,7 +17267,7 @@
     }
   };
 
-  // node_modules/@hebcal/learning/dist/esm/dafWeeklyBase.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/dafWeeklyBase.js
   var startDate4 = new Date(2005, 2, 6);
   var dafWeeklyStart = greg2abs(startDate4);
   var numDays = NEW_CYCLE_LENGTH * 7;
@@ -17288,7 +17288,7 @@
     throw new Error("dafWeekly calculation fell through; masechta table is inconsistent.");
   }
 
-  // node_modules/@hebcal/learning/dist/esm/DafWeeklyEvent.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/DafWeeklyEvent.js
   var DafWeeklyEvent = class extends DafPageEvent {
     get category() {
       return "Daf Weekly";
@@ -17301,11 +17301,11 @@
     }
   };
 
-  // node_modules/@hebcal/learning/dist/esm/dafWeekly.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/dafWeekly.js
   wrapSchedule("dafWeekly", dafWeeklyStart, (hd) => new DafWeeklyEvent(hd, dafWeekly(hd)));
   wrapSchedule("dafWeeklySunday", dafWeeklyStart, (hd) => hd.getDay() === 0 ? new DafWeeklyEvent(hd, dafWeekly(hd)) : null);
 
-  // node_modules/@hebcal/learning/dist/esm/DafYomiEvent.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/DafYomiEvent.js
   var DafYomiEvent = class extends DafPageEvent {
     get category() {
       return "Daf Yomi";
@@ -17326,10 +17326,10 @@
     }
   };
 
-  // node_modules/@hebcal/learning/dist/esm/dafYomi.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/dafYomi.js
   wrapSchedule("dafYomi", oldStart, (hd) => new DafYomiEvent(hd));
 
-  // node_modules/@hebcal/learning/dist/esm/kitzurSa.json.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/kitzurSa.json.js
   var kitzurSa_json_default = {
     "Tishrei": [
       "133:17-133:21",
@@ -17775,7 +17775,7 @@
     ]
   };
 
-  // node_modules/@hebcal/learning/dist/esm/kitzurShulchanAruchBase.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/kitzurShulchanAruchBase.js
   var { CHESHVAN: CHESHVAN6, ADAR_I: ADAR_I5, ADAR_II: ADAR_II6 } = months;
   function getMonthName2(hd, leapOption) {
     const mm = hd.getMonth();
@@ -17800,7 +17800,7 @@
     return { b: begin, e: end };
   }
 
-  // node_modules/@hebcal/learning/dist/esm/KitzurShulchanAruchEvent.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/KitzurShulchanAruchEvent.js
   var BOOK_NAME2 = "Kitzur Shulchan Arukh";
   function gematriyaOrSof(s) {
     return s === "E" ? "סוף" : gematriyaNN(s);
@@ -17900,7 +17900,7 @@
     }
   };
 
-  // node_modules/@hebcal/learning/dist/esm/kitzurShulchanAruch.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/kitzurShulchanAruch.js
   wrapSchedule("kitzurShulchanAruch", void 0, (hd) => {
     const reading = kitzurShulchanAruch(hd, "A");
     if (!reading) {
@@ -17910,7 +17910,7 @@
     return new KitzurShulchanAruchEvent(hd, reading, optionB);
   });
 
-  // node_modules/@hebcal/learning/dist/esm/mishnayot.json.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/mishnayot.json.js
   var mishnayot_json_default = {
     "Berakhot": [5, 8, 6, 7, 5, 8, 5, 8, 5],
     "Peah": [6, 8, 8, 11, 8, 11, 8, 9],
@@ -17977,7 +17977,7 @@
     "Oktzin": [6, 10, 12]
   };
 
-  // node_modules/@hebcal/learning/dist/esm/mishnaYomiBase.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/mishnaYomiBase.js
   var mishnayot = Object.entries(mishnayot_json_default).map(([k, v]) => ({ k, v }));
   var cycleStartDate2 = new Date(1947, 4, 20);
   var mishnaYomiStart = greg2abs(cycleStartDate2);
@@ -18031,7 +18031,7 @@
     }
   };
 
-  // node_modules/@hebcal/learning/dist/esm/MishnaYomiEvent.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/MishnaYomiEvent.js
   function formatMyomi(mishnaYomi, locale) {
     const k1 = mishnaYomi[0].k;
     const cv1 = mishnaYomi[0].v;
@@ -18090,11 +18090,11 @@
     }
   };
 
-  // node_modules/@hebcal/learning/dist/esm/mishnaYomi.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/mishnaYomi.js
   var mishnaYomiIndex = new MishnaYomiIndex();
   wrapSchedule("mishnaYomi", mishnaYomiStart, (hd) => new MishnaYomiEvent(hd, mishnaYomiIndex.lookup(hd)));
 
-  // node_modules/@hebcal/learning/dist/esm/DailyChapterEvent.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/DailyChapterEvent.js
   var DailyChapterEvent = class extends DailyLearningEvent {
     k;
     v;
@@ -18125,7 +18125,7 @@
     }
   };
 
-  // node_modules/@hebcal/learning/dist/esm/NachYomiEvent.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/NachYomiEvent.js
   var NachYomiEvent = class extends DailyChapterEvent {
     get category() {
       return "Nach Yomi";
@@ -18138,7 +18138,7 @@
     }
   };
 
-  // node_modules/@hebcal/learning/dist/esm/tanakhNumChap.json.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/tanakhNumChap.json.js
   var tanakhNumChap_json_default = {
     "Genesis": 50,
     "Exodus": 40,
@@ -18181,7 +18181,7 @@
     "II Chronicles": 36
   };
 
-  // node_modules/@hebcal/learning/dist/esm/nachYomiBase.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/nachYomiBase.js
   var nach = Object.entries(tanakhNumChap_json_default).slice(5);
   var cycleStartDate3 = new Date(2007, 10, 1);
   var nachYomiStart = greg2abs(cycleStartDate3);
@@ -18221,11 +18221,11 @@
     }
   };
 
-  // node_modules/@hebcal/learning/dist/esm/nachYomi.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/nachYomi.js
   var nachYomiIndex = new NachYomiIndex();
   wrapSchedule("nachYomi", nachYomiStart, (hd) => new NachYomiEvent(hd, nachYomiIndex.lookup(hd)));
 
-  // node_modules/@hebcal/learning/dist/esm/pirkeiAvotBase.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/pirkeiAvotBase.js
   function pirkeiAvot(dt, il) {
     const hd = new HDate(dt);
     if (hd.getDay() !== 6) {
@@ -18273,7 +18273,7 @@
     return null;
   }
 
-  // node_modules/@hebcal/learning/dist/esm/PirkeiAvotSummerEvent.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/PirkeiAvotSummerEvent.js
   var PIRKEI_AVOT = "Pirkei Avot";
   var PirkeiAvotSummerEvent = class extends DailyLearningEvent {
     reading;
@@ -18308,13 +18308,13 @@
     }
   };
 
-  // node_modules/@hebcal/learning/dist/esm/pirkeiAvotSummer.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/pirkeiAvotSummer.js
   wrapSchedule("pirkeiAvotSummer", void 0, (hd, il) => {
     const reading = pirkeiAvot(hd, il);
     return reading === null ? null : new PirkeiAvotSummerEvent(hd, reading);
   });
 
-  // node_modules/@hebcal/learning/dist/esm/psalmsBase.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/psalmsBase.js
   var schedule = [
     [0, 0],
     [1, 9],
@@ -18357,7 +18357,7 @@
     return schedule[dd];
   }
 
-  // node_modules/@hebcal/learning/dist/esm/PsalmsEvent.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/PsalmsEvent.js
   var PsalmsEvent = class extends DailyLearningEvent {
     reading;
     get category() {
@@ -18393,10 +18393,10 @@
     }
   };
 
-  // node_modules/@hebcal/learning/dist/esm/psalms.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/psalms.js
   wrapSchedule("psalms", void 0, (hd) => new PsalmsEvent(hd, dailyPsalms(hd)));
 
-  // node_modules/@hebcal/learning/dist/esm/mishnehTorah.json.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/mishnehTorah.json.js
   var mishnehTorah_json_default = {
     "Transmission of the Oral Law": 3,
     "Positive Mitzvot": 3,
@@ -18488,7 +18488,7 @@
     "Kings and Wars": 12
   };
 
-  // node_modules/@hebcal/learning/dist/esm/rambam1Base.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/rambam1Base.js
   var rambam1cycleLen = 1017;
   var startDate5 = new Date(1984, 3, 29);
   var rambam1Start = greg2abs(startDate5);
@@ -18529,7 +18529,7 @@
     throw new Error("Interal error, this code should be unreachable");
   }
 
-  // node_modules/@hebcal/learning/dist/esm/DailyRambamEvent.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/DailyRambamEvent.js
   var DailyRambamEvent = class extends DailyLearningEvent {
     reading;
     get category() {
@@ -18566,10 +18566,10 @@
     }
   };
 
-  // node_modules/@hebcal/learning/dist/esm/rambam1.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/rambam1.js
   wrapSchedule("rambam1", rambam1Start, (hd) => new DailyRambamEvent(hd, dailyRambam1(hd)));
 
-  // node_modules/@hebcal/learning/dist/esm/rambam3Base.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/rambam3Base.js
   var rambam3cycleLen = rambam1cycleLen / 3;
   var mishnehTorah3 = structuredClone(mishnehTorah1);
   mishnehTorah3[15].ch = 5;
@@ -18588,7 +18588,7 @@
     return [r1, r2, r3];
   }
 
-  // node_modules/@hebcal/learning/dist/esm/DailyRambam3Event.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/DailyRambam3Event.js
   function combinePair(r1, r2) {
     const { name, perek: perek1 } = r1;
     const perek2 = String(r2.perek);
@@ -18643,10 +18643,10 @@
     }
   };
 
-  // node_modules/@hebcal/learning/dist/esm/rambam3.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/rambam3.js
   wrapSchedule("rambam3", rambam1Start, (hd) => new DailyRambam3Event(hd, dailyRambam3(hd)));
 
-  // node_modules/@hebcal/learning/dist/esm/PerekYomiEvent.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/PerekYomiEvent.js
   var PerekYomiEvent = class extends DailyChapterEvent {
     get category() {
       return "Perek Yomi";
@@ -18668,7 +18668,7 @@
     }
   };
 
-  // node_modules/@hebcal/learning/dist/esm/perekYomiBase.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/perekYomiBase.js
   var mishnayot2 = Object.entries(mishnayot_json_default).map(([k, v]) => ({ k, v }));
   var cycleLen2 = 525;
   var startDate6 = new Date(2002, 1, 9);
@@ -18688,10 +18688,10 @@
     throw new Error("Interal error, this code should be unreachable");
   }
 
-  // node_modules/@hebcal/learning/dist/esm/perekYomi.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/perekYomi.js
   wrapSchedule("perekYomi", perekYomiStart, (hd) => new PerekYomiEvent(hd, perekYomi(hd)));
 
-  // node_modules/@hebcal/learning/dist/esm/seferHaMitzvot.json.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/seferHaMitzvot.json.js
   var seferHaMitzvot_json_default = [
     "Maimonides’ Introduction to Sefer Hamitzvot",
     "Principle 1-3",
@@ -19034,7 +19034,7 @@
     "P191, P214, N311, N58, P221, N263, N264"
   ];
 
-  // node_modules/@hebcal/learning/dist/esm/seferHaMitzvotBase.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/seferHaMitzvotBase.js
   var cycleLen3 = seferHaMitzvot_json_default.length;
   var cycleStartDate4 = new Date(1984, 3, 29);
   var seferHaMitzvotStart = greg2abs(cycleStartDate4);
@@ -19062,7 +19062,7 @@
     return note ? { day, reading, note } : { day, reading };
   }
 
-  // node_modules/@hebcal/learning/dist/esm/SeferHaMitzvotEvent.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/SeferHaMitzvotEvent.js
   function commandmentType(part) {
     if (!/^[PN]\d/.test(part)) {
       return void 0;
@@ -19123,10 +19123,10 @@
     }
   };
 
-  // node_modules/@hebcal/learning/dist/esm/seferHaMitzvot.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/seferHaMitzvot.js
   wrapSchedule("seferHaMitzvot", seferHaMitzvotStart, (hd) => new SeferHaMitzvotEvent(hd, seferHaMitzvot(hd)));
 
-  // node_modules/@hebcal/learning/dist/esm/shemiratHaLashonBase.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/shemiratHaLashonBase.js
   var { TISHREI: TISHREI6, CHESHVAN: CHESHVAN7, KISLEV: KISLEV5, TEVET: TEVET5, SHVAT: SHVAT5, ADAR_I: ADAR_I6, ADAR_II: ADAR_II7, NISAN: NISAN10, IYYAR: IYYAR7, SIVAN: SIVAN6, TAMUZ: TAMUZ5, AV: AV6, ELUL: ELUL5 } = months;
   var startDate7 = new HDate(21, SHVAT5, 5636);
   var shemiratHaLashonStart = startDate7.abs();
@@ -19575,7 +19575,7 @@
     return { bk, k, b, e };
   }
 
-  // node_modules/@hebcal/learning/dist/esm/ShemiratHaLashonEvent.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/ShemiratHaLashonEvent.js
   var ShemiratHaLashonEvent = class extends DailyLearningEvent {
     reading;
     get category() {
@@ -19620,10 +19620,10 @@
     }
   };
 
-  // node_modules/@hebcal/learning/dist/esm/shemiratHaLashon.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/shemiratHaLashon.js
   wrapSchedule("shemiratHaLashon", shemiratHaLashonStart, (hd) => new ShemiratHaLashonEvent(hd, shemiratHaLashon(hd)));
 
-  // node_modules/@hebcal/learning/dist/esm/masoretic.json.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/masoretic.json.js
   var masoretic_json_default = {
     "split": {
       "Joshua": {
@@ -19972,7 +19972,7 @@
     }
   };
 
-  // node_modules/@hebcal/learning/dist/esm/tanakhYomiBase.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/tanakhYomiBase.js
   var { TISHREI: TISHREI7, ADAR_I: ADAR_I7, ADAR_II: ADAR_II8, NISAN: NISAN11, IYYAR: IYYAR8, SIVAN: SIVAN7, AV: AV7 } = months;
   var masoretic = masoretic_json_default;
   var startDate8 = new Date(1948, 9, 26);
@@ -20229,7 +20229,7 @@
     }
   };
 
-  // node_modules/@hebcal/learning/dist/esm/TanakhYomiEvent.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/TanakhYomiEvent.js
   var RANGE_RE = /^(.+?) (\d+:\d+)(?:-(?:(.+?) )?(\d+(?::\d+)?))?$/;
   function parseVerses(verses) {
     const m = RANGE_RE.exec(verses);
@@ -20316,13 +20316,13 @@
     }
   };
 
-  // node_modules/@hebcal/learning/dist/esm/tanakhYomi.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/tanakhYomi.js
   wrapSchedule("tanakhYomi", tanakhYomiStart, (hd) => {
     const daf = tanakhYomi(hd);
     return daf === null ? null : new TanakhYomiEvent(hd, daf);
   });
 
-  // node_modules/@hebcal/learning/dist/esm/tanyaYomi.json.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/tanyaYomi.json.js
   var tanyaYomi_json_default = {
     "regular": {
       "Tishrei": [
@@ -21120,7 +21120,7 @@
     }
   };
 
-  // node_modules/@hebcal/learning/dist/esm/tanyaYomiBase.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/tanyaYomiBase.js
   var PARTS = {
     "Likkutei Amarim": "Part I",
     "Shaar HaYichud VehaEmunah": "Part II",
@@ -21179,7 +21179,7 @@
     return parseRef(ref);
   }
 
-  // node_modules/@hebcal/learning/dist/esm/TanyaYomiEvent.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/TanyaYomiEvent.js
   function renderReading2(reading, locale) {
     const book = Locale.gettext(reading.book, locale);
     if (reading.section) {
@@ -21224,10 +21224,10 @@
     }
   };
 
-  // node_modules/@hebcal/learning/dist/esm/tanyaYomi.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/tanyaYomi.js
   wrapSchedule("tanyaYomi", void 0, (hd) => new TanyaYomiEvent(hd, tanyaYomi(hd)));
 
-  // node_modules/@hebcal/learning/dist/esm/yerushalmiBase.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/yerushalmiBase.js
   var vilnaStartDate = new Date(1980, 1, 2);
   var vilna = {
     ed: "vilna",
@@ -21395,7 +21395,7 @@
     return false;
   }
 
-  // node_modules/@hebcal/learning/dist/esm/yerushalmiVilnaMap.json.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/yerushalmiVilnaMap.json.js
   var yerushalmiVilnaMap_json_default = {
     "Berakhot": ["1:1:1-2", "1:1:7-11", "1:1:12-15", "1:1:16-19", "1:1:23-27", "1:1:29-31", "1:1:36-2:2", "1:2:8-9", "1:4:3-5:3", "1:5:9-14", "1:5:18-6:3", "2:1:1-4", "2:1:14-19", "2:3:4-7", "2:3:10-14", "2:4:1-3", "2:4:8-12", "2:5:1-8", "2:6:3-7:2", "2:8:2-7", "2:9:1-4", "3:1:4-7", "3:1:12-18", "3:1:23-2:3", "3:2:5-3:8", "3:3:11-4:5", "3:4:15-5:6", "3:5:13-6:1", "4:1:1-2", "4:1:10-16", "4:1:21-25", "4:1:28-31", "4:1:33-3:2", "4:3:11-4:2", "4:4:9-5:5", "4:6:3-7", "5:1:3-11", "5:1:18-2:3", "5:2:6-10", "5:3:2-7", "6:1:1-2", "6:1:4-6", "6:1:8-9", "6:1:11-15", "6:1:17-23", "6:2:1-4", "6:4:2-4", "6:5:3-5", "6:6:3-4", "6:6:6-8:2", "7:1:1-3", "7:1:5-6", "7:1:7-2:2", "7:2:7-3:1", "7:3:4-4:3", "7:5:5-11", "8:1:6-7", "8:2:2-6", "8:2:12-3:3", "8:4:1-5:6", "8:6:4-11", "9:1:1-4", "9:1:13-22", "9:1:33-2:6", "9:2:12-20", "9:3:3-7", "9:5:1-7", "9:5:16-22"],
     "Peah": ["1:1:1-3", "1:1:6-11", "1:1:15-22", "1:1:31-39", "1:1:47-56", "1:3:1-3", "1:3:5-4:1", "1:4:3-7", "1:5:1-2", null, "2:1:4-9", "2:1:11-3:2", "2:4:3-5:1", "3:1:1-7", "3:1:10-2:4", "3:4:3-5:4", "3:7:1-3", "3:7:7-13", "3:7:18", "4:1:1-3", "4:2:1-5", "4:2:7-5:3", "4:6:6-9", "4:7:1-5", "5:1:3-2:2", "5:2:5-7", "5:3:5-5:3", "6:1:1-7", "6:2:1-3:1", "6:3:4-5:3", "6:6:7-8:4", "7:2:1-6", "7:3:5-4:2", "7:5:3-11", "8:1:1-2:1", "8:3:2-5:4", "8:7:1-8:5"],
@@ -21438,7 +21438,7 @@
     "Niddah": ["1:1:1-4", "1:1:7-2:2", "1:3:4-7", "1:4:5-5:2", "1:5:4-6:2", "2:1:1-5", "2:2:3-4:2", "2:6:1-7:2", "3:1:1-2:1", "3:2:5-9", "3:4:1-5", "3:4:7-5:3"]
   };
 
-  // node_modules/@hebcal/learning/dist/esm/YerushalmiYomiEvent.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/YerushalmiYomiEvent.js
   var vilnaMap = yerushalmiVilnaMap_json_default;
   var YerushalmiYomiEvent = class extends DailyLearningEvent {
     daf;
@@ -21495,7 +21495,7 @@
     }
   };
 
-  // node_modules/@hebcal/learning/dist/esm/yerushalmiYomi.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/yerushalmiYomi.js
   wrapSchedule("yerushalmi-vilna", vilna.startAbs, (hd) => {
     const daf = yerushalmiYomi(hd, vilna);
     return daf === null ? null : new YerushalmiYomiEvent(hd, daf);
@@ -21505,7 +21505,7 @@
     return daf === null ? null : new YerushalmiYomiEvent(hd, daf);
   });
 
-  // node_modules/@hebcal/learning/dist/esm/929Base.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/929Base.js
   var tanakhBooks = Object.entries(tanakhNumChap_json_default);
   function chapterToBookAndVerse(chapter) {
     let remaining = chapter;
@@ -21561,7 +21561,7 @@
     };
   }
 
-  // node_modules/@hebcal/learning/dist/esm/929Event.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/929Event.js
   var Nine29Event = class extends DailyLearningEvent {
     reading;
     constructor(date, reading) {
@@ -21604,29 +21604,29 @@
     }
   };
 
-  // node_modules/@hebcal/learning/dist/esm/929.js
+  // ../sedarim/node_modules/@hebcal/learning/dist/esm/929.js
   wrapSchedule("929", nine29Start, (hd) => {
     const reading = calculate929(hd);
     return reading === null ? null : new Nine29Event(hd, reading);
   });
 
-  // node_modules/@hebcal/leyning/dist/esm/he.po.js
+  // ../sedarim/node_modules/@hebcal/leyning/dist/esm/he.po.js
   var he_po_default3 = { "headers": { "plural-forms": "nplurals=2; plural=(n > 1);", "language": "he_IL" }, "contexts": { "": { "Shabbat Machar Chodesh": ["שַׁבָּת מָחָר חוֹדֶשׁ"], "Shabbat Rosh Chodesh": ["שַׁבָּת רֹאשׁ חוֹדֶשׁ"], "Pesach I (on Shabbat)": ["פֶּסַח יוֹם א׳ (בְּשַׁבָּת)"], "Pesach Chol ha-Moed Day 1": ["פֶּסַח חֹל הַמּוֹעֵד יוֹם א׳"], "Pesach Chol ha-Moed Day 2": ["פֶּסַח חֹל הַמּוֹעֵד יוֹם ב׳"], "Pesach Chol ha-Moed Day 2 on Sunday": ["פֶּסַח חֹל הַמּוֹעֵד יוֹם ב׳ (בְּיוֹם רִאשׁוֹן)"], "Pesach Chol ha-Moed Day 3": ["פֶּסַח חֹל הַמּוֹעֵד יוֹם ג׳"], "Pesach Chol ha-Moed Day 3 on Monday": ["פֶּסַח חֹל הַמּוֹעֵד יוֹם ג׳ (בְּיוֹם שֵׁנִי)"], "Pesach Chol ha-Moed Day 4": ["פֶּסַח חֹל הַמּוֹעֵד יוֹם ד׳"], "Pesach Chol ha-Moed Day 5": ["פֶּסַח חֹל הַמּוֹעֵד יוֹם ה׳"], "Pesach VII (on Shabbat)": ["פֶּסַח ז׳ (בְּשַׁבָּת)"], "Pesach VIII (on Shabbat)": ["פֶּסַח ח׳ (בְּשַׁבָּת)"], "Shavuot II (on Shabbat)": ["שָׁבוּעוֹת יוֹם ב׳ (בְּשַׁבָּת)"], "Fast Day (Morning)": ["תַּעֲנִית (שַׁחֲרִית)"], "Fast Day (Afternoon)": ["תַּעֲנִית (מִנְחָה)"], "Rosh Hashana I (on Shabbat)": ["רֹאשׁ הַשָּׁנָה א׳ (בְּשַׁבָּת)"], "Yom Kippur (on Shabbat)": ["יוֹם כִּפּוּר (בְּשַׁבָּת)"], "Yom Kippur (Mincha, Traditional)": ["יוֹם כִּפּוּר מִנְחָה"], "Yom Kippur (Mincha, Alternate)": ["יוֹם כִּפּוּר מִנְחָה"], "Sukkot I (on Shabbat)": ["סֻכּוֹת יוֹם א׳ (בְּשַׁבָּת)"], "Sukkot Chol ha-Moed Day 1": ["סֻכּוֹת חֹל הַמּוֹעֵד יוֹם א׳"], "Sukkot Chol ha-Moed Day 2": ["סֻכּוֹת חֹל הַמּוֹעֵד יוֹם ב׳"], "Sukkot Chol ha-Moed Day 3": ["סֻכּוֹת חֹל הַמּוֹעֵד יוֹם ג׳"], "Sukkot Chol ha-Moed Day 4": ["סֻכּוֹת חֹל הַמּוֹעֵד יוֹם ד׳"], "Sukkot Chol ha-Moed Day 5": ["סֻכּוֹת חֹל הַמּוֹעֵד יוֹם ה׳"], "Sukkot Final Day (Hoshana Raba)": ["סֻכּוֹת ז׳ (הוֹשַׁעְנָא רַבָּה)"], "Shmini Atzeret (on Shabbat)": ["שְׁמִינִי עֲצֶרֶת (בְּשַׁבָּת)"], "Simchat Torah (on Shabbat)": ["שִׂמְחַת תּוֹרָה (בְּשַׁבָּת)"], "Chanukah Day 1": ["חֲנוּכָּה יוֹם א׳"], "Chanukah Day 2": ["חֲנוּכָּה יוֹם ב׳"], "Chanukah Day 3": ["חֲנוּכָּה יוֹם ג׳"], "Chanukah Day 4": ["חֲנוּכָּה יוֹם ד׳"], "Chanukah Day 5": ["חֲנוּכָּה יוֹם ה׳"], "Chanukah Day 6": ["חֲנוּכָּה יוֹם ו׳"], "Chanukah Day 7": ["חֲנוּכָּה יוֹם ז׳"], "Chanukah Day 7 (on Rosh Chodesh)": ["חֲנוּכָּה יוֹם ז׳ (רֹאשׁ חוֹדֶשׁ)"], "Chanukah Day 8": ["חֲנוּכָּה יוֹם ח׳"], "Chanukah Day 1 (on Shabbat)": ["חֲנוּכָּה יוֹם א׳ (בְּשַׁבָּת)"], "Chanukah Day 2 (on Shabbat)": ["חֲנוּכָּה יוֹם ב׳ (בְּשַׁבָּת)"], "Chanukah Day 3 (on Shabbat)": ["חֲנוּכָּה יוֹם ג׳ (בְּשַׁבָּת)"], "Chanukah Day 4 (on Shabbat)": ["חֲנוּכָּה יוֹם ד׳ (בְּשַׁבָּת)"], "Chanukah Day 5 (on Shabbat)": ["חֲנוּכָּה יוֹם ה׳ (בְּשַׁבָּת)"], "Chanukah Day 7 (on Shabbat)": ["חֲנוּכָּה יוֹם ז׳ (בְּשַׁבָּת)"], "Chanukah Day 8 (on Shabbat)": ["חֲנוּכָּה יוֹם ח׳ (בְּשַׁבָּת)"], "Shabbat Rosh Chodesh Chanukah": ["שַׁבָּת רֹאשׁ חוֹדֶשׁ חֲנוּכָּה"], "Shushan Purim (on Shabbat)": ["שׁוּשַׁן פּוּרִים (בְּשַׁבָּת)"], "Yom Kippur (Mincha)": ["יוֹם כִּפּוּר (מִנְחָה)"], "Tish'a B'Av (Mincha)": ["תִּשְׁעָה בְּאָב (מִנְחָה)"], "Asara B'Tevet (Mincha)": ["עֲשָׂרָה בְּטֵבֵת (מִנְחָה)"], "Ta'anit Bechorot (Mincha)": ["תַּעֲנִית בְּכוֹרוֹת (מִנְחָה)"], "Ta'anit Esther (Mincha)": ["תַּעֲנִית אֶסְתֵּר (מִנְחָה)"], "Tzom Gedaliah (Mincha)": ["צוֹם גְּדַלְיָה (מִנְחָה)"], "Tzom Tammuz (Mincha)": ["צוֹם י״ז בְּתַמּוּז (מִנְחָה)"], "Genesis": ["בְּרֵאשִׁית"], "Exodus": ["שְׁמוֹת"], "Leviticus": ["וַיִּקְרָא"], "Numbers": ["בְּמִדְבַּר"], "Deuteronomy": ["דְּבָרִים"], "Joshua": ["יְהוֹשֻׁעַ"], "Judges": ["שׁוֹפְטִים"], "I Samuel": ["שְׁמוּאֵל א"], "II Samuel": ["שְׁמוּאֵל ב"], "I Kings": ["מְלָכִים א"], "II Kings": ["מְלָכִים ב"], "Isaiah": ["יְשַׁעְיָהוּ"], "Jeremiah": ["יִרְמְיָהוּ"], "Ezekiel": ["יְחֶזְקֵאל"], "Hosea": ["הוֹשֵׁעַ"], "Joel": ["יוֹאֵל"], "Amos": ["עָמוֹס"], "Obadiah": ["עוֹבַדְיָה"], "Jonah": ["יוֹנָה"], "Micah": ["מִיכָה"], "Nachum": ["נַחוּם"], "Habakkuk": ["חֲבַקּוּק"], "Zephaniah": ["צְפַנְיָה"], "Haggai": ["חַגַּי"], "Zechariah": ["זְכַרְיָה"], "Malachi": ["מַלְאָכִי"], "Song of Songs": ["שִׁיר הַשִּׁירִים"], "Ruth": ["רוּת"], "Lamentations": ["אֵיכָה"], "Ecclesiastes": ["קֹהֶלֶת"], "Esther": ["אֶסְתֵּר"], "Pinchas occurring after 17 Tammuz": ["פִּינְחָס מתרחש לאחר יז׳ בְּתַמּוּז"], "Kedoshim following Special Shabbat": ["קְדֹשִׁים לאחר שַׁבָּת מיוחדת"], "Masei on Shabbat Rosh Chodesh": ["מַסְעֵי בְּשַׁבָּת רֹאשׁ חוֹדֶשׁ"], "Matot-Masei on Shabbat Rosh Chodesh": ["מַטּוֹת־מַסְעֵי בְּשַׁבָּת רֹאשׁ חוֹדֶשׁ"], "Ki Teitzei with 3rd Haftarah of Consolation": ["כִּי־תֵצֵא עם הַפְטָרָה שְׁלִישִׁית שֶׁל נֶחָמָה"], "Shabbat HaChodesh (on Rosh Chodesh)": ["שַׁבָּת הַחוֹדֶשׁ (בְּרֹאשׁ חוֹדֶשׁ)"], "Shabbat Shekalim (on Rosh Chodesh)": ["שַׁבָּת שְׁקָלִים (רֹאשׁ חוֹדֶשׁ)"], "Shabbat Shuva (with Vayeilech)": ["שַׁבַּת שׁוּבָה (עם וַיֵּלֶךְ)"], "Shabbat Shuva (with Ha'azinu)": ["שַׁבַּת שׁוּבָה (עם הַאֲזִינוּ)"] } } };
 
-  // node_modules/@hebcal/leyning/dist/esm/ashkenazi.po.js
+  // ../sedarim/node_modules/@hebcal/leyning/dist/esm/ashkenazi.po.js
   var ashkenazi_po_default3 = { "headers": { "plural-forms": "nplurals=2; plural=(n > 1);", "language": "und-x-ashkenaz" }, "contexts": { "": { "Shabbat Machar Chodesh": ["Shabbos Machar Chodesh"], "Shabbat Rosh Chodesh": ["Shabbos Rosh Chodesh"], "Pesach I (on Shabbat)": ["Pesach I (on Shabbos)"], "Pesach Shabbat Chol ha-Moed": ["Pesach Shabbos Chol ha-Moed"], "Pesach VII (on Shabbat)": ["Pesach VII (on Shabbos)"], "Pesach VIII (on Shabbat)": ["Pesach VIII (on Shabbos)"], "Shavuot II (on Shabbat)": ["Shavuos II (on Shabbos)"], "Rosh Hashana I (on Shabbat)": ["Rosh Hashana I (on Shabbos)"], "Yom Kippur (on Shabbat)": ["Yom Kippur (on Shabbos)"], "Sukkot I (on Shabbat)": ["Sukkos I (on Shabbos)"], "Sukkot Chol ha-Moed Day 1": ["Sukkos Chol ha-Moed Day 1"], "Sukkot Chol ha-Moed Day 2": ["Sukkos Chol ha-Moed Day 2"], "Sukkot Chol ha-Moed Day 3": ["Sukkos Chol ha-Moed Day 3"], "Sukkot Chol ha-Moed Day 4": ["Sukkos Chol ha-Moed Day 4"], "Sukkot Chol ha-Moed Day 5": ["Sukkos Chol ha-Moed Day 5"], "Sukkot Shabbat Chol ha-Moed": ["Sukkos Shabbos Chol ha-Moed"], "Sukkot Final Day (Hoshana Raba)": ["Sukkos Final Day (Hoshana Raba)"], "Shmini Atzeret (on Shabbat)": ["Shmini Atzeres (on Shabbos)"], "Chanukah Day 1 (on Shabbat)": ["Chanukah Day 1 (on Shabbos)"], "Chanukah Day 2 (on Shabbat)": ["Chanukah Day 2 (on Shabbos)"], "Chanukah Day 3 (on Shabbat)": ["Chanukah Day 3 (on Shabbos)"], "Chanukah Day 4 (on Shabbat)": ["Chanukah Day 4 (on Shabbos)"], "Chanukah Day 5 (on Shabbat)": ["Chanukah Day 5 (on Shabbos)"], "Chanukah Day 7 (on Shabbat)": ["Chanukah Day 7 (on Shabbos)"], "Chanukah Day 8 (on Shabbat)": ["Chanukah Day 8 (on Shabbos)"], "Shabbat Rosh Chodesh Chanukah": ["Shabbos Rosh Chodesh Chanukah"], "Asara B'Tevet (Mincha)": ["Asara B’Teves (Mincha)"], "Ta'anit Bechorot (Mincha)": ["Ta’anis Bechoros (Mincha)"], "Ta'anit Esther (Mincha)": ["Ta’anis Esther (Mincha)"] } } };
 
-  // node_modules/@hebcal/leyning/dist/esm/he-x-NoNikud.po.js
+  // ../sedarim/node_modules/@hebcal/leyning/dist/esm/he-x-NoNikud.po.js
   var he_x_NoNikud_po_default = { "headers": { "plural-forms": "nplurals=2; plural=(n != 1);", "language": "he-x-NoNikud" }, "contexts": { "": { "Pesach Chol ha-Moed Day 1": ["פסח חול המועד יום א׳"], "Pesach Chol ha-Moed Day 2": ["פסח חול המועד יום ב׳"], "Pesach Chol ha-Moed Day 2 on Sunday": ["פסח חול המועד יום ב׳ (ביום ראשון)"], "Pesach Chol ha-Moed Day 3": ["פסח חול המועד יום ג׳"], "Pesach Chol ha-Moed Day 3 on Monday": ["פסח חול המועד יום ג׳ (ביום שני)"], "Pesach Chol ha-Moed Day 4": ["פסח חול המועד יום ד׳"], "Pesach Chol ha-Moed Day 5": ["פסח חול המועד יום ה׳"], "Sukkot Chol ha-Moed Day 1": ["סוכות חול המועד יום א׳"], "Sukkot Chol ha-Moed Day 2": ["סוכות חול המועד יום ב׳"], "Sukkot Chol ha-Moed Day 3": ["סוכות חול המועד יום ג׳"], "Sukkot Chol ha-Moed Day 4": ["סוכות חול המועד יום ד׳"], "Sukkot Chol ha-Moed Day 5": ["סוכות חול המועד יום ה׳"], "Sukkot I (on Shabbat)": ["סוכות יום א׳ (בשבת)"], "Sukkot Final Day (Hoshana Raba)": ["סוכות ז׳ (הושענא רבה)"], "Yom Kippur (on Shabbat)": ["יום כיפור (בשבת)"], "Yom Kippur (Mincha, Traditional)": ["יום כיפור מנחה"], "Yom Kippur (Mincha, Alternate)": ["יום כיפור מנחה"], "Yom Kippur (Mincha)": ["יום כיפור (מנחה)"] } } };
 
-  // node_modules/@hebcal/leyning/dist/esm/locale.js
+  // ../sedarim/node_modules/@hebcal/leyning/dist/esm/locale.js
   Locale.addTranslations("ashkenazi", ashkenazi_po_default3);
   Locale.addTranslations("he", he_po_default3);
   var poHeNoNikud4 = Locale.copyLocaleNoNikud(he_po_default3);
   Locale.addTranslations("he-x-NoNikud", poHeNoNikud4);
   Locale.addTranslations("he-x-NoNikud", he_x_NoNikud_po_default);
 
-  // node_modules/@hebcal/leyning/dist/esm/format.js
+  // ../sedarim/node_modules/@hebcal/leyning/dist/esm/format.js
   function gematriya2(num) {
     const str = gematriya(num);
     return str.replaceAll(/[׳״]/g, "");
@@ -21657,7 +21657,7 @@
     return `${prefix}${begin}-${end}`;
   }
 
-  // node_modules/@hebcal/leyning/dist/esm/numverses.json.js
+  // ../sedarim/node_modules/@hebcal/leyning/dist/esm/numverses.json.js
   var numverses_json_default = {
     "Genesis": [
       0,
@@ -21890,7 +21890,7 @@
     "Malachi": [0, 14, 17, 24]
   };
 
-  // node_modules/@hebcal/leyning/dist/esm/common.js
+  // ../sedarim/node_modules/@hebcal/leyning/dist/esm/common.js
   var BOOK = [
     "",
     "Genesis",
@@ -21941,7 +21941,7 @@
     return total2;
   }
 
-  // node_modules/@hebcal/leyning/dist/esm/summary.js
+  // ../sedarim/node_modules/@hebcal/leyning/dist/esm/summary.js
   function isChapVerseBefore(a, b) {
     const cv1 = a.split(":").map((x) => +x);
     const cv2 = b.split(":").map((x) => +x);
@@ -21995,7 +21995,7 @@
     return parts;
   }
 
-  // node_modules/@hebcal/leyning/dist/esm/clone.js
+  // ../sedarim/node_modules/@hebcal/leyning/dist/esm/clone.js
   function cloneHaftara(haft) {
     if (!haft) {
       return haft;
@@ -22012,7 +22012,7 @@
     return Array.isArray(aliyot2) ? aliyot2.reduce((prev, cur) => prev + cur.v, 0) : aliyot2.v;
   }
 
-  // node_modules/@hebcal/leyning/dist/esm/translate.js
+  // ../sedarim/node_modules/@hebcal/leyning/dist/esm/translate.js
   function translateAliyah(aliyah, language) {
     if (language === "he") {
       aliyah.k = Locale.gettext(aliyah.k, language);
@@ -22077,7 +22077,7 @@
     return leyning;
   }
 
-  // node_modules/@hebcal/leyning/dist/esm/aliyot.json.js
+  // ../sedarim/node_modules/@hebcal/leyning/dist/esm/aliyot.json.js
   var aliyot_json_default = {
     "Bereshit": {
       "num": 1,
@@ -23328,7 +23328,7 @@
     }
   };
 
-  // node_modules/@hebcal/leyning/dist/esm/leyning.js
+  // ../sedarim/node_modules/@hebcal/leyning/dist/esm/leyning.js
   var parshiyotObj = aliyot_json_default;
   function getHaftaraKey(parsha) {
     const first = parsha[0];
@@ -24392,6 +24392,8 @@ ${dur(s.m)}, ${dayT(s.days)}
   async function say(t) {
     chat.push({ me: 1, t });
     drawSheet();
+    const lv = $("#live");
+    if (lv) lv.textContent = "רגע…";
     const p = parse(t, all2("books")), { h } = now(), cur = currentParsha(h);
     if (p.k === "add" || p.k === "search" || p.k === "nobook") {
       const own = all2("books").find((b) => norm(b.he) === norm(p.q));
@@ -25049,7 +25051,19 @@ ${dur(s.m)}, ${dayT(s.days)}
       if (c) setS2({ city: c[0], lat: c[1], lon: c[2] });
     }
   });
+  function pair() {
+    const m = /^#sync=([\w-]{20,120})\.([\w-]{16,64})$/.exec(location.hash);
+    if (!m || HOSTED) return;
+    history.replaceState(null, "", location.pathname);
+    render();
+    open("confirm", { t: "לחבר את האפליקציה לגיליון?", d: "הלימודים שבמכשיר הזה יישמרו בגיליון, ומה ששמור בגיליון יופיע כאן. מאשרים רק אם פתחת את הקישור מהגיליון שלך.", y: "חיבור", f: () => {
+      localStorage.setItem("sl-sync", JSON.stringify({ url: "https://script.google.com/macros/s/" + m[1] + "/exec", key: m[2] }));
+      toast("מתחבר…");
+      sync(1);
+    } });
+  }
   var hash = () => {
+    if (location.hash.startsWith("#sync=")) return pair();
     const k = location.hash.slice(1);
     if (TABS.some((t) => t[0] === k)) {
       tab = k;
