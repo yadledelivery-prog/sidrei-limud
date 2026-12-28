@@ -1,5 +1,5 @@
 // מטמון: האפליקציה נטענת מהרשת עם גיבוי מקומי; טקסטים שנפתחו נשמרים לקריאה בלי רשת
-const APP = 'app-v2', TXT = 'text-v1', CORE = ['./', 'app.js', 'style.css', 'manifest.webmanifest', 'icon-192.png'];
+const APP = 'app-v3', TXT = 'text-v1', CORE = ['./', 'app.js', 'style.css', 'manifest.webmanifest', 'icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(APP).then(c => c.addAll(CORE))); self.skipWaiting() });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== APP && x !== TXT).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

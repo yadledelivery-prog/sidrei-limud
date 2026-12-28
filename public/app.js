@@ -9956,9 +9956,9 @@
   var FRI2 = 5;
   var SAT2 = 6;
   var { NISAN: NISAN6, IYYAR: IYYAR4, CHESHVAN: CHESHVAN3 } = months;
-  function postpone(hd, rule) {
+  function postpone(hd, rule2) {
     const dow = hd.getDay();
-    switch (rule) {
+    switch (rule2) {
       case "friSatToThu":
         return dow === FRI2 || dow === SAT2 ? hd.onOrBefore(THU) : hd;
       case "friSatToSun":
@@ -9970,7 +9970,7 @@
       case void 0:
         return hd;
       default:
-        return rule;
+        return rule2;
     }
   }
   var staticModernHolidays = [
@@ -24007,11 +24007,13 @@
     const mo = h.getMonth(), dy = h.getDate(), rh = mo === months.ELUL && dy >= 15 || mo === months.TISHREI && dy <= 10;
     return `<header class="hero"><div class="top"><div><h1>${esc2(hebDate(h))}</h1><p>${night2 ? "אור ליום " + DAYS[h.getDay()] : "יום " + DAYS[d2.getDay()]}, ${d2.toLocaleDateString("he-IL", { day: "numeric", month: "long" })} · פרשת ${esc2(p.he)}</p></div>${btn("settings", I("gear"), "ico", 'aria-label="הגדרות"')}</div>${arc(z)}<p class="nz">${nz2 ? `${esc2(nz2.n)} בשעה <b>${hhmm2(nz2.t)}</b>` : "אחרי צאת הכוכבים"} · ${esc2(s.city)}</p></header>
   ${rh ? `<section class="rh"><h2>${mo === months.TISHREI ? "מה למדתי בשנת " + hebYear(h.getFullYear() - 1) : "חשבון השנה " + hebYear(h.getFullYear())}</h2><p>${yearLine(mo === months.TISHREI ? h.getFullYear() - 1 : h.getFullYear())}</p>${btn("yearsum", "לסיכום השנה המלא", "pri", `data-y="${mo === months.TISHREI ? h.getFullYear() - 1 : h.getFullYear()}"`)}</section>` : ""}
+  ${secChav(1)}
   <section><div class="hd"><h2>סדר לימוד</h2>${btn("sedEdit", "עריכת סדרים", "lnk")}</div>
   ${tm ? `<div class="run"><div><b id="clk">0:00</b><span>${esc2(tm.t)}</span></div>${btn("tstop", "סיום ורישום", "pri")}${btn("tcancel", "ביטול", "lnk")}</div>` : `<div class="chips">${sed.length ? sed.map((x) => {
       const dn = all2("logs").some((l) => l.d === today() && l.sd === x.id);
       return btn("sedlog", `${dn ? I("ok") : ""}<b>${esc2(x.t)}</b><small>${esc2(x.f)}–${esc2(x.e)}</small>`, "sed" + (dn ? " on" : ""), `data-id="${x.id}"`);
     }).join("") : ""}${btn("tstart", I("play", 1) + "התחלת סדר", "pri")}${btn("quick", I("plus") + "רישום לימוד", "sec")}</div>`}</section>
+  ${secChav()}
   <section class="tint"><div class="hd"><h2>שניים מקרא: ${esc2(p.he)}</h2>${btn("go", "כל הפרשיות", "lnk", 'data-t="smt"')}</div>${alTiles(p)}<div class="row">${btn("smtread", smtOf(p).length < 7 ? "ללמוד עכשיו" : "לפתוח שוב", "pri", `data-p="${p.id}"`)}${bh.length ? `<span class="warn">${bh.length === 1 ? "פרשה אחת" : bh.length + " פרשיות"} להשלמה</span>` : ""}</div></section>
   <section><div class="hd"><h2>לימוד יומי עולמי</h2>${btn("follow", "בחירת מסלולים", "lnk")}</div><ul class="list">${DAILY.filter((x) => s.follow.includes(x[0])).map(([id, n]) => {
       const o = daily(id, h), k = dkey2(h.greg()), dn = dailyDone(k, id);
@@ -24064,6 +24066,279 @@
   ${bh.length ? `<section class="late"><h2>להשלמה: ${bh.length === 1 ? "פרשה אחת" : bh.length + " פרשיות"}</h2><p>${esc2(bh.map((p) => p.he).join(", "))}</p><div class="row">${btn("smtread", "להשלים את " + esc2(bh[0].he), "pri", `data-p="${bh[0].id}"`)}${btn("smtprev", "כבר למדתי את כולן", "sec")}${s.smtFrom ? "" : btn("smtfrom", "להתחיל מהשבוע", "lnk")}</div></section>` : ""}
   <section><details class="hal"><summary>מה כתוב בשולחן ערוך (או״ח רפ״ה)</summary><p>חייב אדם לקרות לעצמו בכל שבוע את פרשת השבוע, שניים מקרא ואחד תרגום. פירוש רש״י חשוב כתרגום, וירא שמים יקרא את שניהם. מיום ראשון ואילך נחשב "עם הציבור".</p><p>המובחר: להשלים קודם הסעודה בשבת. בדיעבד: עד המנחה; ויש אומרים עד רביעי בשבת; ויש אומרים עד שמיני עצרת, דהיינו בשמחת תורה, שאז משלימים הציבור.</p>${btn("read", "לקריאה בפנים", "sec", 'data-r="Shulchan Arukh, Orach Chayim.285" data-n="שולחן ערוך או״ח רפ״ה"')}</details><ul class="list par">${c.map(row).join("")}</ul></section>`;
   }
+  var chavs = () => all2("sets").filter((x) => x.id.startsWith("chav_")).sort((a, b) => (nextOf(a)?.s || 9e15) - (nextOf(b)?.s || 9e15));
+  var chav = (id) => /^chav_/.test(id || "") ? get2("sets", id) : void 0;
+  var cName = (c) => "חברותא עם " + (c.people.length ? c.people.map((p) => p.n).join(", ").replace(/, ([^,]*)$/, " ו$1") : "…");
+  var daysTxt = (c) => c.days.length ? (c.days.length === 1 ? "יום " + DAYS[c.days[0]] : "ימים " + c.days.map((d2) => DL[d2]).join(", ")) + " בשעה " + c.f : "בלי זמן קבוע";
+  function nextOf(c) {
+    const n = /* @__PURE__ */ new Date();
+    for (let i = 0; i < 8; i++) {
+      const d2 = addDays(n, i);
+      if (!c.days.includes(d2.getDay())) continue;
+      const s = new Date(d2.getFullYear(), d2.getMonth(), d2.getDate(), ...c.f.split(":").map(Number)), e = +s + c.m * 6e4;
+      if (e > n) return { s: +s, e, live: n >= +s - 30 * 6e4, i };
+    }
+    return null;
+  }
+  var topicAt = (t) => {
+    const b = get2("books", t.b), u = b && unit(b, Math.min(t.pos || 0, total(b) - 1));
+    return { b, u, txt: b ? t.pos >= total(b) ? "הושלם" : u.name + (t.note ? ", " + t.note : "") : "הספר הוסר מהמדף" };
+  };
+  var topics = (c) => `<ul class="list">${c.topics.map((t, i) => {
+    const o = topicAt(t);
+    return `<li><i class="spine" style="background:${colOf(t.he)}"></i><div><b>${esc2(t.he)}</b><small>ממשיכים מ${esc2(o.txt === "הושלם" ? "התחלה: הספר הושלם" : ": " + o.txt)}</small></div>${o.u?.ref ? btn("cread", "פתיחה", "sec", `data-id="${c.id}" data-t="${i}"`) : ""}</li>`;
+  }).join("") || '<li class="mut">עוד לא נבחר מה לומדים</li>'}</ul>`;
+  var whenTxt = (c) => {
+    const x = nextOf(c);
+    return !x ? "בלי זמן קבוע" : x.live ? Date.now() < x.s ? "מתחילים ב־" + c.f : "עכשיו, עד " + hhmm2(new Date(x.e)) : (x.i === 0 ? "היום" : x.i === 1 ? "מחר" : "יום " + DAYS[new Date(x.s).getDay()]) + " ב־" + c.f;
+  };
+  function secChav(top) {
+    const l = chavs(), live = l.filter((c) => nextOf(c)?.live), rest = l.filter((c) => !live.includes(c)).slice(0, 3);
+    const now2 = live.map((c) => `<section class="live-c"><div class="hd"><h2>${esc2(cName(c))}</h2><span>${esc2(whenTxt(c))}</span></div>${topics(c)}<div class="row">${btn("csess", "סיימנו ללמוד", "pri", `data-id="${c.id}"`)}${btn("chav", "פרטים", "sec", `data-id="${c.id}"`)}</div></section>`).join("");
+    return top ? now2 : `<section><div class="hd"><h2>חברותות</h2>${btn("cnew", "חברותא חדשה", "lnk")}</div>${rest.length ? `<ul class="list">${rest.map(chavRow).join("")}</ul>${l.length > live.length + 3 ? btn("chavs", "כל החברותות", "lnk") : ""}` : live.length ? "" : '<p class="mut">קובעים זמן, בוחרים שותפים מאנשי הקשר, והאפליקציה זוכרת מאיפה ממשיכים.</p>'}</section>`;
+  }
+  var chavRow = (c) => `<li>${btn("chav", `<span><b>${esc2(cName(c))}</b><small>${esc2(whenTxt(c))}${c.topics.length ? " · " + esc2(c.topics.map((t) => t.he).join(", ")) : ""}</small></span>`, "bk", `data-id="${c.id}"`)}</li>`;
+  var vChavs = () => `<header class="bar">${btn("close", I("back"), "ico", 'aria-label="חזרה"')}<h1>חברותות</h1>${btn("cnew", I("plus") + "חדשה", "pri")}</header><section><ul class="list">${chavs().map(chavRow).join("")}</ul></section>`;
+  function vChav(c) {
+    const ls = all2("logs").filter((l) => l.ch === c.id).sort((a, b) => b.at - a.at);
+    return `<header class="bar">${btn("close", I("back"), "ico", 'aria-label="חזרה"')}<h1>${esc2(cName(c))}</h1>${btn("cedit", "עריכה", "lnk", `data-id="${c.id}"`)}</header>
+  <section class="tint"><p><b>${esc2(daysTxt(c))}</b>, ${dur(c.m)}</p>${c.days.length ? `<p class="mut">הבאה: ${esc2(whenTxt(c))}</p>` : ""}${topics(c)}<div class="row">${btn("csess", "סיימנו ללמוד", "pri", `data-id="${c.id}"`)}${btn("cinv", "הזמנה ושיתוף המקום", "sec", `data-id="${c.id}"`)}${c.days.length ? `<a class="btn sec" target="_blank" rel="noopener" href="${esc2(gcalUrl(c))}">הוספה ליומן גוגל</a>` : ""}</div></section>
+  <section><h2>שותפים</h2><ul class="list">${c.people.map((p) => `<li><div><b>${esc2(p.n)}</b><small dir="ltr" style="text-align:right">${esc2(p.t || p.e || "")}</small></div>${p.t ? `<a class="btn sec" target="_blank" rel="noopener" href="https://wa.me/${wa(p.t)}">וואטסאפ</a><a class="btn lnk" href="tel:${esc2(p.t.replace(/[^\d+]/g, ""))}">חיוג</a>` : ""}</li>`).join("") || '<li class="mut">עוד אין שותפים</li>'}</ul></section>
+  <section><h2>מה למדנו</h2>${ls.length ? `<ul class="list slim">${ls.slice(0, 40).map((l) => logRow({ ...l, note: [hebDate(new HD(kdate(l.d))).replace(/ \S+$/, ""), l.note].filter(Boolean).join(" · ") })).join("")}</ul>` : '<p class="mut">אחרי הלימוד לוחצים "סיימנו ללמוד", והמקום להמשך נשמר.</p>'}</section>`;
+  }
+  var wa = (t) => {
+    const d2 = t.replace(/\D/g, "");
+    return d2.startsWith("00") ? d2.slice(2) : d2.startsWith("0") ? "972" + d2.slice(1) : d2;
+  };
+  var RD = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"];
+  var rule = (c) => "FREQ=WEEKLY;BYDAY=" + c.days.map((d2) => RD[d2]).join(",");
+  function gcalUrl(c) {
+    const x = nextOf(c);
+    if (!x) return "";
+    const f = (d2) => {
+      d2 = new Date(d2);
+      return dkey2(d2) + "T" + String(d2.getHours()).padStart(2, "0") + String(d2.getMinutes()).padStart(2, "0") + "00";
+    }, q = new URLSearchParams({ action: "TEMPLATE", text: cName(c), dates: f(x.s) + "/" + f(x.e), ctz: "Asia/Jerusalem", recur: "RRULE:" + rule(c), details: c.topics.map((t) => t.he).join(", ") }), g = c.people.map((p) => p.e).filter(Boolean);
+    if (g.length) q.set("add", g.join(","));
+    return "https://calendar.google.com/calendar/render?" + q;
+  }
+  var b64 = (o) => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  var un64 = (s) => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (x) => x.charCodeAt(0))));
+  var invLink = (c, skip = -1) => "https://yadledelivery-prog.github.io/sidrei-limud/#chav=" + b64({ i: c.id, n: sets2().me || "", p: c.people.filter((_, i) => i !== skip).map((p) => p.n), d: c.days, f: c.f, m: c.m, t: c.topics.map((t) => [get2("books", t.b)?.key || "", t.he, t.pos || 0, t.note || ""]) });
+  var invText = (c) => {
+    const first = c.people.length === 1 ? " " + c.people[0].n.split(" ")[0] : "";
+    return `שלום${first}, החברותא שלנו: ${daysTxt(c)}.
+${c.topics.map((t) => `${t.he}, ממשיכים מ: ${topicAt(t).txt}`).join("\n")}
+
+לפתיחה באפליקציית סדרי לימוד:
+${invLink(c)}`;
+  };
+  function readInv(s) {
+    const o = un64(s), str = (x, n) => String(x ?? "").slice(0, n), p = Array.isArray(o.p) ? o.p.slice(0, 20).map((x) => str(x, 60)).filter(Boolean) : [];
+    if (!/^chav_\w{4,40}$/.test(o.i) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(o.f)) throw 0;
+    return { id: o.i, from: str(o.n, 60), p, days: [...new Set((o.d || []).map(Number))].filter((d2) => d2 >= 0 && d2 < 7).sort(), f: o.f, m: Math.max(5, Math.min(480, +o.m || 60)), t: (o.t || []).slice(0, 8).map((t) => ({ key: str(t[0], 120), he: str(t[1], 80), pos: Math.max(0, Math.min(3e3, t[2] | 0)), note: str(t[3], 80) })).filter((t) => t.he) };
+  }
+  function joinInv() {
+    const raw = location.hash.slice(6);
+    history.replaceState(null, "", location.pathname);
+    render();
+    let o;
+    try {
+      o = readInv(raw);
+    } catch {
+      return toast("הקישור לחברותא לא תקין");
+    }
+    const old = chav(o.id), where = o.t.map((t) => {
+      const b = CATALOG.find((x) => x.key === t.key), u = b && unit(b, t.pos);
+      return t.he + (u ? ", " + u.name : "") + (t.note ? ", " + t.note : "");
+    }).join(". ");
+    open("confirm", { t: old ? "לעדכן את המקום בחברותא?" : "להוסיף את החברותא?", d: `${o.from ? "מאת " + o.from + ". " : ""}${daysTxt(o)}. ${where}`, y: old ? "עדכון" : "הוספה", f: async () => {
+      toast("רגע…");
+      const tp = [];
+      for (const t of o.t) {
+        let b = all2("books").find((x) => t.key && x.key === t.key || x.he === t.he);
+        try {
+          b ??= t.key ? await makeBook(t.key, t.he) : null;
+        } catch {
+        }
+        if (b) tp.push({ b: b.id, he: b.he, pos: Math.min(t.pos, total(b)), note: t.note });
+      }
+      const names = [...o.from ? [o.from] : [], ...o.p.filter((n) => n !== sets2().me && n !== o.from)];
+      put2("sets", { ...old || {}, id: o.id, people: old?.people || names.map((n) => ({ n })), days: o.days, f: o.f, m: o.m, topics: tp });
+      view = { k: "chav", id: o.id };
+      render();
+      toast(old ? "המקום עודכן" : "החברותא נוספה");
+    } });
+  }
+  var FC = {
+    cedit: () => {
+      const c = sheet.c;
+      return `<h2>${chav(c.id) ? "עריכת חברותא" : "חברותא חדשה"}</h2><form data-f="chav"><fieldset><legend>שותפים</legend><ul class="list">${c.people.map((p, i) => `<li><div><b>${esc2(p.n)}</b><small dir="ltr" style="text-align:right">${esc2(p.t || "")}</small></div>${btn("cpdel", I("x"), "ico", `data-i="${i}" aria-label="הסרת ${esc2(p.n)}"`)}</li>`).join("")}</ul><div class="row">${navigator.contacts?.select ? btn("cpick", "בחירה מאנשי הקשר", "pri") : ""}</div><div class="two"><div><label for="pn">שם</label><input id="pn" autocomplete="off"></div><div><label for="pt">טלפון</label><input id="pt" type="tel" dir="ltr" autocomplete="off"></div></div>${btn("cpadd", I("plus") + "הוספת שותף", "sec")}</fieldset>
+    <fieldset><legend>ימים</legend>${DL.map((d2, i) => `<label class="cb"><input type="checkbox" id="cd${i}" ${c.days.includes(i) ? "checked" : ""}>${d2}</label>`).join("")}</fieldset><div class="two"><div><label for="cf">שעה</label><input id="cf" type="time" required value="${c.f}"></div><div><label for="cl">משך בדקות</label><input id="cl" type="number" min="5" max="480" required value="${c.m}"></div></div>
+    <fieldset><legend>מה לומדים</legend><ul class="list">${c.topics.map((t, i) => {
+        const b = get2("books", t.b);
+        return `<li><div><b>${esc2(t.he)}</b>${b ? `<label for="tp${i}">ממשיכים מ</label><select id="tp${i}" data-ti="${i}">${[...Array(total(b))].map((_, k) => opt(k, unit(b, k).name, t.pos || 0)).join("")}</select><label for="tn${i}">מקום מדויק</label><input id="tn${i}" value="${esc2(t.note || "")}" placeholder="למשל: עמוד ב, או ס״ק י״ב">` : ""}</div>${btn("ctdel", I("x"), "ico", `data-i="${i}" aria-label="הסרת ${esc2(t.he)}"`)}</li>`;
+      }).join("")}</ul>${all2("books").some((b) => !c.topics.some((t) => t.b === b.id)) ? `<label for="ct1">מהמדף שלי</label><select id="ct1" data-ct="1"><option value="">בחירת ספר</option>${all2("books").filter((b) => !c.topics.some((t) => t.b === b.id)).map((b) => opt(b.id, b.he)).join("")}</select>` : ""}<label for="cq">ספר אחר</label><div class="in"><input id="cq" autocomplete="off" placeholder="למשל: תענית">${btn("cfind", "חיפוש", "sec")}</div>${sheet.res ? `<div class="chips">${sheet.res.map((o) => btn("cadd", esc2(o.he), "chip", `data-k="${esc2(o.key)}" data-h="${esc2(o.he)}"`)).join("") || '<span class="mut">לא נמצא</span>'}</div>` : ""}</fieldset>
+    <div class="row"><button class="pri">שמירה</button>${chav(c.id) ? btn("cdel", "מחיקת החברותא", "lnk", `data-id="${c.id}"`) : ""}</div></form>`;
+    },
+    csess: () => {
+      const c = chav(sheet.id);
+      return `<h2>סיימנו ללמוד</h2><p>${esc2(cName(c))}</p><form data-f="csess">${c.topics.map((t, i) => {
+        const b = get2("books", t.b);
+        if (!b) return "";
+        const n = total(b), p = Math.min(t.pos || 0, n - 1);
+        return `<fieldset><legend>${esc2(t.he)}</legend><p class="mut">התחלנו מ: ${esc2(topicAt(t).txt)}</p><label for="s${i}">סיימנו עד סוף</label><select id="s${i}"><option value="">לא סיימנו יחידה שלמה</option>${[...Array(n - p)].map((_, k) => opt(p + k, unit(b, p + k).name)).join("")}</select><label for="sn${i}">נעצרנו ב</label><input id="sn${i}" value="${esc2(t.note || "")}" placeholder="למשל: עמוד ב, או ס״ק י״ב"></fieldset>`;
+      }).join("")}<label for="sm">דקות</label><input id="sm" type="number" min="0" max="1440" value="${c.m}"><button class="pri">שמירת המקום</button></form>`;
+    },
+    cinv: () => {
+      const c = chav(sheet.id);
+      return `<h2>הזמנה ושיתוף המקום</h2><label for="me">השם שלי, כפי שיופיע אצלם</label><input id="me" data-me="1" value="${esc2(sets2().me || "")}"><label for="it">ההודעה</label><textarea id="it" rows="9">${esc2(sheet.txt ?? invText(c))}</textarea><p class="mut">ההודעה נפתחת בוואטסאפ, ואתה לוחץ על שליחה. מי שפותח את הקישור מקבל את החברותא והמקום באפליקציה שלו.</p><div class="row">${c.people.map((p, i) => !p.t ? "" : btn("cwa", "וואטסאפ ל" + esc2(p.n), "pri", `data-t="${wa(p.t)}" data-i="${i}"`)).join("")}${navigator.share ? btn("cshare", "שיתוף אחר", "sec") : ""}${btn("ccopy", "העתקה", "sec")}</div>`;
+    }
+  };
+  var keepC = () => {
+    const c = sheet.c;
+    if (!$("#cf")) return;
+    c.days = DL.map((_, i) => i).filter((i) => $("#cd" + i).checked);
+    c.f = val("cf") || c.f;
+    c.m = Math.max(5, Math.min(480, +val("cl") || 60));
+    c.topics.forEach((t, i) => {
+      const e = $("#tp" + i);
+      if (e) {
+        t.pos = +e.value;
+        t.note = val("tn" + i);
+      }
+    });
+    const n = val("pn");
+    if (n) {
+      c.people.push({ n: n.slice(0, 60), t: val("pt").slice(0, 25) });
+    }
+  };
+  var redraw = (f) => {
+    keepC();
+    f?.();
+    const y = $(".sh").scrollTop;
+    drawSheet();
+    $(".sh").scrollTop = y;
+  };
+  var cOpen = (c, ti, i) => {
+    const t = c.topics[ti], b = get2("books", t.b), k = Math.max(0, Math.min(i ?? t.pos ?? 0, total(b) - 1)), u = unit(b, k);
+    scrollTo(0, 0);
+    return openText({ ref: u.ref, n: b.he + ", " + u.name, b: b.id, i: k, ch: c.id, ti });
+  };
+  function cMove(c, ti, upto, note, mins) {
+    const t = c.topics[ti], b = get2("books", t.b), a = Math.min(t.pos || 0, upto), l = markUnits(b, seq(a, upto), mins);
+    const nb = get2("books", b.id);
+    put2("books", { ...nb, pos: b.pos ?? 0 });
+    put2("logs", { ...get2("logs", l.id), ch: c.id });
+    const n = chav(c.id);
+    put2("sets", { ...n, topics: n.topics.map((x, k) => k === ti ? { ...x, pos: upto + 1, note } : x) });
+    return l;
+  }
+  var AC = {
+    chavs: () => {
+      view = { k: "chavs" };
+      render();
+      scrollTo(0, 0);
+    },
+    chav: (d2) => {
+      sheet = null;
+      drawSheet();
+      view = { k: "chav", id: d2.id };
+      render();
+      scrollTo(0, 0);
+    },
+    cnew: () => open("cedit", { c: { id: "chav_" + uid(), people: [], days: [], f: "17:00", m: 60, topics: [] } }),
+    cedit: (d2) => open("cedit", { c: JSON.parse(JSON.stringify(chav(d2.id))) }),
+    cpick: async () => {
+      try {
+        const r = await navigator.contacts.select(["name", "tel", "email"], { multiple: true });
+        redraw(() => r.forEach((p) => {
+          const n = (p.name?.[0] || p.tel?.[0] || "").slice(0, 60);
+          if (n) sheet.c.people.push({ n, t: (p.tel?.[0] || "").slice(0, 25), e: (p.email?.[0] || "").slice(0, 80) });
+        }));
+      } catch {
+        toast("אנשי הקשר לא נפתחו. אפשר להקליד שם וטלפון.");
+      }
+    },
+    cpadd: () => {
+      if (!val("pn")) return toast("חסר שם");
+      redraw();
+    },
+    cpdel: (d2) => redraw(() => sheet.c.people.splice(+d2.i, 1)),
+    ctdel: (d2) => redraw(() => sheet.c.topics.splice(+d2.i, 1)),
+    cfind: async () => {
+      const q = val("cq");
+      if (!q) return;
+      const r = await findBooks(q);
+      if (sheet?.k === "cedit") redraw(() => sheet.res = r.list);
+    },
+    cadd: async (d2, e) => {
+      e.disabled = true;
+      try {
+        const b = all2("books").find((x) => x.key === d2.k) || await makeBook(d2.k, d2.h);
+        redraw(() => {
+          sheet.res = null;
+          if (!sheet.c.topics.some((t) => t.b === b.id)) sheet.c.topics.push({ b: b.id, he: b.he, pos: b.pos || 0, note: "" });
+        });
+      } catch (x) {
+        toast(x.message);
+      }
+    },
+    cdel: (d2) => open("confirm", { t: "למחוק את החברותא?", d: "רישומי הלימוד יישארו בסיכומים.", y: "מחיקה", f: () => {
+      const c = chav(d2.id);
+      del2("sets", d2.id);
+      undo = () => put2("sets", c);
+      view = null;
+      toast("החברותא נמחקה", 1);
+    } }),
+    csess: (d2) => open("csess", { id: d2.id }),
+    cinv: (d2) => open("cinv", { id: d2.id }),
+    cread: (d2) => {
+      const c = chav(d2.id);
+      cOpen(c, +d2.t, d2.i == null ? void 0 : +d2.i);
+    },
+    cdone: () => {
+      const c = chav(view.ch), { ti, i } = view;
+      cMove(c, ti, i, "", 0);
+      const b = get2("books", c.topics[ti].b);
+      i + 1 < total(b) ? cOpen(chav(c.id), ti, i + 1) : (view = { k: "chav", id: c.id }, render(), toast(b.he + " הושלם. הדרן עלך!"));
+    },
+    cwa: (d2) => window.open("https://wa.me/" + d2.t + "?text=" + encodeURIComponent($("#it").value.replace(invLink(chav(sheet.id)), () => invLink(chav(sheet.id), +d2.i))), "_blank", "noopener"),
+    cshare: () => navigator.share({ text: $("#it").value }).catch(() => {
+    }),
+    ccopy: () => copy($("#it").value)
+  };
+  var FF = {
+    chav: () => {
+      keepC();
+      const c = sheet.c;
+      if (!c.people.length) {
+        drawSheet();
+        return toast("צריך לפחות שותף אחד");
+      }
+      put2("sets", c);
+      sheet = null;
+      drawSheet();
+      view = { k: "chav", id: c.id };
+      render();
+      scrollTo(0, 0);
+      toast("החברותא נשמרה");
+    },
+    csess: () => {
+      const c = chav(sheet.id), m = Math.max(0, Math.min(1440, +val("sm") || 0)), got = c.topics.map((t, i) => ({ i, v: $("#s" + i)?.value ?? "", n: val("sn" + i).slice(0, 80) })), ok = got.filter((x) => x.v !== ""), back = JSON.parse(JSON.stringify([c, ...c.topics.map((t) => get2("books", t.b)).filter(Boolean)])), ids = [];
+      if (ok.length) ok.forEach((x, k) => ids.push(cMove(chav(c.id), x.i, +x.v, x.n === (c.topics[x.i].note || "") ? "" : x.n, Math.floor(m / ok.length) + (k ? 0 : m % ok.length)).id));
+      else ids.push(log({ t: cName(c), m, n: 0, ch: c.id }).id);
+      const n = chav(c.id);
+      put2("sets", { ...n, topics: n.topics.map((t, i) => got[i].v === "" ? { ...t, note: got[i].n } : t) });
+      undo = () => {
+        put2("sets", back[0]);
+        back.slice(1).forEach((b) => put2("books", b));
+        ids.forEach((i) => del2("logs", i));
+      };
+      A.shut();
+      toast("המקום נשמר להמשך", 1);
+    }
+  };
   var cache = {};
   async function openText(o) {
     view = { k: "read", ...o, load: 1 };
@@ -24149,7 +24424,7 @@
   function vRead(v) {
     const s = sets2(), b = v.b && get2("books", v.b), on = b && b.done[v.i], t = v.tx;
     return `<header class="bar">${btn("close", I("back"), "ico", 'aria-label="חזרה"')}<h1>${esc2(v.n)}</h1>${fontBtns()}</header><section class="rd">${v.load ? '<p class="load">טוען את הטקסט…</p>' : v.err ? errBox(v.ref) : `<div class="chips">${btn("tog", "ניקוד וטעמים", "chip" + (s.nik === false ? "" : " on"), 'data-k="nik"')}</div><div class="tx" style="font-size:${s.font}px">${flatText(t).map((x) => `<article id="g${x.p}"><p class="mk">${x.l ? `<sup>${esc2(x.l)}</sup>` : ""}${esc2(s.nik === false ? strip(x.s) : x.s)}</p>${btn("mk", I("mark"), "ico mkb", `data-g="${x.p}" data-n="${esc2(v.n)}" data-r="${esc2(v.ref)}" aria-label="סימנייה"`)}</article>`).join("")}</div>`}
-  ${b ? `<div class="row end">${btn("udone", on ? I("ok") + "נלמד. להמשך" : "סיימתי, להמשיך", "pri")}${v.i > 0 ? btn("bread", "הקודם", "sec", `data-id="${b.id}" data-i="${v.i - 1}"`) : ""}${v.i < total(b) - 1 ? btn("bread", "הבא", "sec", `data-id="${b.id}" data-i="${v.i + 1}"`) : ""}</div>` : ""}${t ? `<p class="src">${esc2(t.ver)} · ${esc2(t.lic || "")} · ספריא</p>` : ""}</section>`;
+  ${b && v.ch ? `<div class="row end">${btn("cdone", "למדנו, להמשיך", "pri")}${v.i > 0 ? btn("cread", "הקודם", "sec", `data-id="${v.ch}" data-t="${v.ti}" data-i="${v.i - 1}"`) : ""}${v.i < total(b) - 1 ? btn("cread", "הבא", "sec", `data-id="${v.ch}" data-t="${v.ti}" data-i="${v.i + 1}"`) : ""}${btn("chav", "לחברותא", "lnk", `data-id="${v.ch}"`)}</div>` : b ? `<div class="row end">${btn("udone", on ? I("ok") + "נלמד. להמשך" : "סיימתי, להמשיך", "pri")}${v.i > 0 ? btn("bread", "הקודם", "sec", `data-id="${b.id}" data-i="${v.i - 1}"`) : ""}${v.i < total(b) - 1 ? btn("bread", "הבא", "sec", `data-id="${b.id}" data-i="${v.i + 1}"`) : ""}</div>` : ""}${t ? `<p class="src">${esc2(t.ver)} · ${esc2(t.lic || "")} · ספריא</p>` : ""}</section>`;
   }
   var monthsOf = (y) => {
     const o = [];
@@ -24270,7 +24545,7 @@ ${dur(s.m)}, ${dayT(s.days)}
     follow: () => `<h2>מסלולי לימוד יומי</h2>${DAILY.map(([id, n]) => `<label class="cb wide"><input type="checkbox" id="fl_${id}" data-fl="${id}" ${sets2().follow.includes(id) ? "checked" : ""}>${n}</label>`).join("")}`,
     rem: () => {
       const s = sets2();
-      return `<h2>חיבור ליומן ותזכורות</h2><p>הקובץ כולל את הסדרים הקבועים, תזכורת שמו״ת בכל יום חמישי, תזכורת השלמה בסוף כל חודש עברי, ותזכורת אחרונה לפני שמחת תורה. אין תזכורות בשבת ובחג.</p><label class="cb wide"><input type="checkbox" id="rw" data-sw="remW" ${s.remW ? "checked" : ""}>תזכורת שבועית</label><label class="cb wide"><input type="checkbox" id="rm" data-sw="remM" ${s.remM ? "checked" : ""}>תזכורת חודשית להשלמה</label><label for="rt">שעת התזכורת</label><input id="rt" type="time" data-st="remT" value="${s.remT}"><div class="row">${btn("ics", "הורדת קובץ היומן", "pri")}${HOSTED ? "" : btn("gcal", "מינוי ביומן גוגל", "sec")}</div><p class="mut">הקובץ (ICS) נפתח ביומן גוגל ובכל יומן שיודע לייבא קובץ כזה. המינוי ביומן גוגל כולל את תזכורות שמו״ת בלבד, בשעה 20:30, ומתעדכן לבד.</p>`;
+      return `<h2>חיבור ליומן ותזכורות</h2><p>הקובץ כולל את הסדרים הקבועים, את החברותות, תזכורת שמו״ת בכל יום חמישי, תזכורת השלמה בסוף כל חודש עברי, ותזכורת אחרונה לפני שמחת תורה. אין תזכורות בשבת ובחג.</p><label class="cb wide"><input type="checkbox" id="rw" data-sw="remW" ${s.remW ? "checked" : ""}>תזכורת שבועית</label><label class="cb wide"><input type="checkbox" id="rm" data-sw="remM" ${s.remM ? "checked" : ""}>תזכורת חודשית להשלמה</label><label for="rt">שעת התזכורת</label><input id="rt" type="time" data-st="remT" value="${s.remT}"><div class="row">${btn("ics", "הורדת קובץ היומן", "pri")}${HOSTED ? "" : btn("gcal", "מינוי ביומן גוגל", "sec")}</div><p class="mut">הקובץ (ICS) נפתח ביומן גוגל ובכל יומן שיודע לייבא קובץ כזה. המינוי ביומן גוגל כולל את תזכורות שמו״ת בלבד, בשעה 20:30, ומתעדכן לבד.</p>`;
     },
     mark: () => `<h2>סימנייה</h2><p>${esc2(sheet.n)}</p><form data-f="mark"><fieldset><legend>סוג</legend>${MC.map(([c, n], i) => `<label class="cb"><input type="radio" name="mkc" id="mk${i}" value="${c}" ${i ? "" : "checked"}><i class="dot" style="background:${c}"></i>${n}</label>`).join("")}</fieldset><label for="mt">הערה</label><input id="mt"><button class="pri">שמירת סימנייה</button></form>`,
     range: () => {
@@ -24394,6 +24669,10 @@ ${dur(s.m)}, ${dayT(s.days)}
     drawSheet();
     const lv = $("#live");
     if (lv) lv.textContent = "רגע…";
+    if (/חברות/.test(t)) {
+      const l = chavs(), c = l.filter((c2) => c2.people.some((p3) => t.includes(p3.n.split(" ")[0]))), r = c.length ? c : l;
+      return r.length ? bot(r.slice(0, 5).map((c2) => cName(c2) + ": " + whenTxt(c2) + ". " + c2.topics.map((x) => x.he + ", " + topicAt(x).txt).join("; ")).join(" | "), r.slice(0, 5).map((c2) => ({ l: cName(c2), f: () => AC.chav({ id: c2.id }) }))) : bot("עוד אין חברותות.", [{ l: "חברותא חדשה", f: () => AC.cnew() }]);
+    }
     const p = parse(t, all2("books")), { h } = now(), cur = currentParsha(h);
     if (p.k === "add" || p.k === "search" || p.k === "nobook") {
       const own = all2("books").find((b) => norm(b.he) === norm(p.q));
@@ -24608,7 +24887,7 @@ ${dur(s.m)}, ${dayT(s.days)}
       scrollTo(0, 0);
     },
     close: () => {
-      view = view?.from || null;
+      view = view?.ch ? { k: "chav", id: view.ch } : null;
       render();
     },
     shut: () => {
@@ -24887,9 +25166,15 @@ ${dur(s.m)}, ${dayT(s.days)}
         while (!x.days.includes(d2.getDay())) d2 = addDays(d2, 1);
         ev.push({ id: "sed-" + x.id, day: dkey2(d2), time: x.f, mins: Math.max(5, mn(x.e) - mn(x.f)), t: x.t, rule: "FREQ=WEEKLY;BYDAY=" + x.days.map((i) => D2[i]).join(",") });
       }
+      for (const c of chavs()) {
+        const x = nextOf(c);
+        if (x) ev.push({ id: c.id, day: dkey2(new Date(x.s)), time: c.f, mins: c.m, t: cName(c), d: c.topics.map((t) => t.he).join(", "), rule: rule(c) });
+      }
       save("סדרי-לימוד-ותזכורות.ics", ics("סדרי לימוד", ev), "text/calendar");
     }
   };
+  Object.assign(A, AC);
+  Object.assign(SH2, FC);
   var val = (i) => $("#" + i)?.value.trim() ?? "";
   var F = {
     find: async (q) => {
@@ -24974,10 +25259,11 @@ ${dur(s.m)}, ${dayT(s.days)}
       }
     }
   };
+  Object.assign(F, FF);
   function render(keep) {
     const y = scrollY;
     document.body.dataset.v = view ? view.k : tab;
-    $("#main").innerHTML = view?.k === "book" ? get2("books", view.id) ? vBook(get2("books", view.id)) : (view = null, vBooks()) : view?.k === "smt" ? vSmtRead(view) : view?.k === "read" ? vRead(view) : { today: vToday, books: vBooks, smt: vSmt, cal: vCal, sum: vSum }[tab]();
+    $("#main").innerHTML = view?.k === "book" ? get2("books", view.id) ? vBook(get2("books", view.id)) : (view = null, vBooks()) : view?.k === "chavs" ? vChavs() : view?.k === "chav" ? chav(view.id) ? vChav(chav(view.id)) : (view = null, vToday()) : view?.k === "smt" ? vSmtRead(view) : view?.k === "read" ? vRead(view) : { today: vToday, books: vBooks, smt: vSmt, cal: vCal, sum: vSum }[tab]();
     $("#nav").innerHTML = TABS.map(([k, n, i]) => btn("go", I(i) + `<span>${n}</span>`, tab === k && !(view && view.k === "x") ? "on" : "", `data-t="${k}"${tab === k ? ' aria-current="page"' : ""}`)).join("");
     if (keep) scrollTo(0, y);
     tick();
@@ -25043,6 +25329,14 @@ ${dur(s.m)}, ${dayT(s.days)}
     }
     if (t.id === "qf" && +$("#qe").value < +t.value) $("#qe").value = t.value;
     if (d2.fl) setS2({ follow: t.checked ? [...sets2().follow, d2.fl] : sets2().follow.filter((x) => x !== d2.fl) });
+    if (d2.ct && t.value) {
+      const b = get2("books", t.value);
+      redraw(() => sheet.c.topics.push({ b: b.id, he: b.he, pos: b.pos || 0, note: "" }));
+    }
+    if (d2.me) {
+      setS2({ me: t.value.trim().slice(0, 60) });
+      drawSheet();
+    }
     if (d2.sw) setS2({ [d2.sw]: t.checked });
     if (d2.st && t.value) setS2({ [d2.st]: t.value });
     if (d2.sn) setS2({ [d2.sn]: Math.max(15, Math.min(60, +t.value || 30)) });
@@ -25062,8 +25356,32 @@ ${dur(s.m)}, ${dayT(s.days)}
       sync(1);
     } });
   }
+  function fromWidget() {
+    const m = /^#al=(\d{4,6})\.([0-7]{1,7})$/.exec(location.hash);
+    history.replaceState(null, "", location.pathname);
+    tab = "smt";
+    view = null;
+    render();
+    if (!m) return;
+    const a = +m[1] + 719163, h = new HD(a), p = [...cycle(h.getFullYear() - 1), ...cycle(h.getFullYear())].find((x) => x.abs === a);
+    if (!p) return;
+    const nw = [...new Set([...m[2]].map(Number))].filter((i) => i && !smtOf(p).includes(i));
+    if (nw.length) {
+      setAliyot(p, nw);
+      toast("עודכן מהווידג׳ט: " + p.he, 1);
+    }
+    A.smtread({ p: p.id });
+  }
   var hash = () => {
     if (location.hash.startsWith("#sync=")) return pair();
+    if (location.hash.startsWith("#chav=")) return joinInv();
+    if (location.hash.startsWith("#al=")) return fromWidget();
+    if (location.hash === "#daf") {
+      history.replaceState(null, "", location.pathname);
+      render();
+      const o = daily("dafyomi", now().h);
+      return openText({ ref: o.ref, n: "הדף היומי: " + o.t });
+    }
     const k = location.hash.slice(1);
     if (TABS.some((t) => t[0] === k)) {
       tab = k;
