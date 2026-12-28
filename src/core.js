@@ -245,7 +245,7 @@ export function ics(name, evs, stamp = new Date()) {
     L.push('BEGIN:VEVENT', 'UID:' + e.id + '@sidrei-limud', 'DTSTAMP:' + dt);
     if (e.time) { L.push('DTSTART;TZID=Asia/Jerusalem:' + icsT(e.day, e.time), 'DURATION:PT' + (e.mins || 15) + 'M') } else L.push('DTSTART;VALUE=DATE:' + e.day, 'DTEND;VALUE=DATE:' + dkey(addDays(kdate(e.day), 1)), 'TRANSP:TRANSPARENT');
     if (e.rule) L.push('RRULE:' + e.rule);
-    L.push('SUMMARY:' + ie(e.t)); if (e.d) L.push('DESCRIPTION:' + ie(e.d));
+    L.push('SUMMARY:' + ie(e.t)); if (e.d) L.push('DESCRIPTION:' + ie(e.d)); if (e.loc) L.push('LOCATION:' + ie(e.loc));
     if (e.time) L.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + ie(e.t), 'TRIGGER:PT0M', 'END:VALARM');
     L.push('END:VEVENT');
   } L.push('END:VCALENDAR'); return L.map(fold).join('\r\n') + '\r\n';

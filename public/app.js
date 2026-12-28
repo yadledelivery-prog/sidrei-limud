@@ -23859,6 +23859,7 @@
       if (e.rule) L.push("RRULE:" + e.rule);
       L.push("SUMMARY:" + ie(e.t));
       if (e.d) L.push("DESCRIPTION:" + ie(e.d));
+      if (e.loc) L.push("LOCATION:" + ie(e.loc));
       if (e.time) L.push("BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + ie(e.t), "TRIGGER:PT0M", "END:VALARM");
       L.push("END:VEVENT");
     }
@@ -24084,6 +24085,16 @@
     const b = get2("books", t.b), u = b && unit(b, Math.min(t.pos || 0, total(b) - 1));
     return { b, u, txt: b ? t.pos >= total(b) ? "הושלם" : u.name + (t.note ? ", " + t.note : "") : "הספר הוסר מהמדף" };
   };
+  var okUrl = (u) => {
+    try {
+      const x = new URL(u);
+      return x.protocol === "https:" ? x.href : "";
+    } catch {
+      return "";
+    }
+  };
+  var whereTxt = (c) => c.w === "meet" ? "מרחוק" + (c.l && !okUrl(c.l) ? ", " + c.l : "") : c.w === "phys" ? "פנים אל פנים" + (c.l ? ", " + c.l : "") : "";
+  var whereBtn = (c, k) => c.w === "meet" ? okUrl(c.l) ? `<a class="btn ${k}" target="_blank" rel="noopener" href="${esc2(okUrl(c.l))}">כניסה לפגישה</a>` : "" : c.w === "phys" && c.l ? `<a class="btn ${k}" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(c.l)}">ניווט</a>` : "";
   var topics = (c) => `<ul class="list">${c.topics.map((t, i) => {
     const o = topicAt(t);
     return `<li><i class="spine" style="background:${colOf(t.he)}"></i><div><b>${esc2(t.he)}</b><small>ממשיכים מ${esc2(o.txt === "הושלם" ? "התחלה: הספר הושלם" : ": " + o.txt)}</small></div>${o.u?.ref ? btn("cread", "פתיחה", "sec", `data-id="${c.id}" data-t="${i}"`) : ""}</li>`;
@@ -24094,7 +24105,7 @@
   };
   function secChav(top) {
     const l = chavs(), live = l.filter((c) => nextOf(c)?.live), rest = l.filter((c) => !live.includes(c)).slice(0, 3);
-    const now2 = live.map((c) => `<section class="live-c"><div class="hd"><h2>${esc2(cName(c))}</h2><span>${esc2(whenTxt(c))}</span></div>${topics(c)}<div class="row">${btn("csess", "סיימנו ללמוד", "pri", `data-id="${c.id}"`)}${btn("chav", "פרטים", "sec", `data-id="${c.id}"`)}</div></section>`).join("");
+    const now2 = live.map((c) => `<section class="live-c"><div class="hd"><h2>${esc2(cName(c))}</h2><span>${esc2(whenTxt(c))}</span></div>${whereTxt(c) ? `<p>${esc2(whereTxt(c))}</p>` : ""}${topics(c)}<div class="row">${c.w === "meet" ? whereBtn(c, "pri") : ""}${btn("csess", "סיימנו ללמוד", c.w === "meet" && okUrl(c.l) ? "sec" : "pri", `data-id="${c.id}"`)}${c.w === "phys" ? whereBtn(c, "sec") : ""}${btn("chav", "פרטים", "sec", `data-id="${c.id}"`)}</div></section>`).join("");
     return top ? now2 : `<section><div class="hd"><h2>חברותות</h2>${btn("cnew", "חברותא חדשה", "lnk")}</div>${rest.length ? `<ul class="list">${rest.map(chavRow).join("")}</ul>${l.length > live.length + 3 ? btn("chavs", "כל החברותות", "lnk") : ""}` : live.length ? "" : '<p class="mut">קובעים זמן, בוחרים שותפים מאנשי הקשר, והאפליקציה זוכרת מאיפה ממשיכים.</p>'}</section>`;
   }
   var chavRow = (c) => `<li>${btn("chav", `<span><b>${esc2(cName(c))}</b><small>${esc2(whenTxt(c))}${c.topics.length ? " · " + esc2(c.topics.map((t) => t.he).join(", ")) : ""}</small></span>`, "bk", `data-id="${c.id}"`)}</li>`;
@@ -24102,14 +24113,15 @@
   function vChav(c) {
     const ls = all2("logs").filter((l) => l.ch === c.id).sort((a, b) => b.at - a.at);
     return `<header class="bar">${btn("close", I("back"), "ico", 'aria-label="חזרה"')}<h1>${esc2(cName(c))}</h1>${btn("cedit", "עריכה", "lnk", `data-id="${c.id}"`)}</header>
-  <section class="tint"><p><b>${esc2(daysTxt(c))}</b>, ${dur(c.m)}</p>${c.days.length ? `<p class="mut">הבאה: ${esc2(whenTxt(c))}</p>` : ""}${topics(c)}<div class="row">${btn("csess", "סיימנו ללמוד", "pri", `data-id="${c.id}"`)}${btn("cinv", "הזמנה ושיתוף המקום", "sec", `data-id="${c.id}"`)}${c.days.length ? `<a class="btn sec" target="_blank" rel="noopener" href="${esc2(gcalUrl(c))}">הוספה ליומן גוגל</a>` : ""}</div></section>
-  <section><h2>שותפים</h2><ul class="list">${c.people.map((p) => `<li><div><b>${esc2(p.n)}</b><small dir="ltr" style="text-align:right">${esc2(p.t || p.e || "")}</small></div>${p.t ? `<a class="btn sec" target="_blank" rel="noopener" href="https://wa.me/${wa(p.t)}">וואטסאפ</a><a class="btn lnk" href="tel:${esc2(p.t.replace(/[^\d+]/g, ""))}">חיוג</a>` : ""}</li>`).join("") || '<li class="mut">עוד אין שותפים</li>'}</ul></section>
+  <section class="tint"><p><b>${esc2(daysTxt(c))}</b>, ${dur(c.m)}</p>${whereTxt(c) ? `<p>${esc2(whereTxt(c))}</p>` : ""}${c.days.length ? `<p class="mut">הבאה: ${esc2(whenTxt(c))}</p>` : ""}${topics(c)}<div class="row">${btn("csess", "סיימנו ללמוד", "pri", `data-id="${c.id}"`)}${btn("cinv", "הזמנה ושיתוף המקום", "sec", `data-id="${c.id}"`)}${whereBtn(c, "sec")}</div>${c.days.length ? `<div class="row"><a class="btn sec" target="_blank" rel="noopener" href="${esc2(gcalUrl(c))}">${mails(c).length ? "זימון ליומן גוגל, כולל " + (mails(c).length === 1 ? "שותף אחד" : mails(c).length + " שותפים") : "הוספה ליומן גוגל"}</a></div><p class="mut">${mails(c).length ? "היומן ייפתח עם השותפים כמוזמנים. בשמירה, גוגל שואלת אם לשלוח להם הזמנה במייל." : "כדי שהשותפים יקבלו זימון ליומן, מוסיפים להם מייל בעריכה."}</p>` : ""}</section>
+  <section><h2>שותפים</h2><ul class="list">${c.people.map((p) => `<li><div><b>${esc2(p.n)}</b><small dir="ltr" style="text-align:right">${esc2([p.t, p.e].filter(Boolean).join(" · "))}</small></div>${p.t ? `<a class="btn sec" target="_blank" rel="noopener" href="https://wa.me/${wa(p.t)}">וואטסאפ</a><a class="btn lnk" href="tel:${esc2(p.t.replace(/[^\d+]/g, ""))}">חיוג</a>` : ""}</li>`).join("") || '<li class="mut">עוד אין שותפים</li>'}</ul></section>
   <section><h2>מה למדנו</h2>${ls.length ? `<ul class="list slim">${ls.slice(0, 40).map((l) => logRow({ ...l, note: [hebDate(new HD(kdate(l.d))).replace(/ \S+$/, ""), l.note].filter(Boolean).join(" · ") })).join("")}</ul>` : '<p class="mut">אחרי הלימוד לוחצים "סיימנו ללמוד", והמקום להמשך נשמר.</p>'}</section>`;
   }
   var wa = (t) => {
     const d2 = t.replace(/\D/g, "");
     return d2.startsWith("00") ? d2.slice(2) : d2.startsWith("0") ? "972" + d2.slice(1) : d2;
   };
+  var mails = (c) => c.people.map((p) => (p.e || "").trim()).filter((e) => /^[^\s@,]+@[^\s@,]+\.[^\s@,]+$/.test(e));
   var RD = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"];
   var rule = (c) => "FREQ=WEEKLY;BYDAY=" + c.days.map((d2) => RD[d2]).join(",");
   function gcalUrl(c) {
@@ -24118,16 +24130,17 @@
     const f = (d2) => {
       d2 = new Date(d2);
       return dkey2(d2) + "T" + String(d2.getHours()).padStart(2, "0") + String(d2.getMinutes()).padStart(2, "0") + "00";
-    }, q = new URLSearchParams({ action: "TEMPLATE", text: cName(c), dates: f(x.s) + "/" + f(x.e), ctz: "Asia/Jerusalem", recur: "RRULE:" + rule(c), details: c.topics.map((t) => t.he).join(", ") }), g = c.people.map((p) => p.e).filter(Boolean);
+    }, q = new URLSearchParams({ action: "TEMPLATE", text: cName(c), dates: f(x.s) + "/" + f(x.e), ctz: "Asia/Jerusalem", recur: "RRULE:" + rule(c), details: c.topics.map((t) => t.he).join(", ") }), g = mails(c);
+    if (c.l) q.set("location", c.l);
     if (g.length) q.set("add", g.join(","));
     return "https://calendar.google.com/calendar/render?" + q;
   }
   var b64 = (o) => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   var un64 = (s) => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (x) => x.charCodeAt(0))));
-  var invLink = (c, skip = -1) => "https://yadledelivery-prog.github.io/sidrei-limud/#chav=" + b64({ i: c.id, n: sets2().me || "", p: c.people.filter((_, i) => i !== skip).map((p) => p.n), d: c.days, f: c.f, m: c.m, t: c.topics.map((t) => [get2("books", t.b)?.key || "", t.he, t.pos || 0, t.note || ""]) });
+  var invLink = (c, skip = -1) => "https://yadledelivery-prog.github.io/sidrei-limud/#chav=" + b64({ i: c.id, n: sets2().me || "", p: c.people.filter((_, i) => i !== skip).map((p) => p.n), d: c.days, f: c.f, m: c.m, w: c.w || "", l: c.l || "", t: c.topics.map((t) => [get2("books", t.b)?.key || "", t.he, t.pos || 0, t.note || ""]) });
   var invText = (c) => {
     const first = c.people.length === 1 ? " " + c.people[0].n.split(" ")[0] : "";
-    return `שלום${first}, החברותא שלנו: ${daysTxt(c)}.
+    return `שלום${first}, החברותא שלנו: ${daysTxt(c)}.${c.w ? "\n" + (c.w === "meet" ? "לומדים מרחוק" + (c.l ? ": " + c.l : "") : "נפגשים" + (c.l ? " ב" + c.l : " פנים אל פנים")) : ""}
 ${c.topics.map((t) => `${t.he}, ממשיכים מ: ${topicAt(t).txt}`).join("\n")}
 
 לפתיחה באפליקציית סדרי לימוד:
@@ -24136,7 +24149,7 @@ ${invLink(c)}`;
   function readInv(s) {
     const o = un64(s), str = (x, n) => String(x ?? "").slice(0, n), p = Array.isArray(o.p) ? o.p.slice(0, 20).map((x) => str(x, 60)).filter(Boolean) : [];
     if (!/^chav_\w{4,40}$/.test(o.i) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(o.f)) throw 0;
-    return { id: o.i, from: str(o.n, 60), p, days: [...new Set((o.d || []).map(Number))].filter((d2) => d2 >= 0 && d2 < 7).sort(), f: o.f, m: Math.max(5, Math.min(480, +o.m || 60)), t: (o.t || []).slice(0, 8).map((t) => ({ key: str(t[0], 120), he: str(t[1], 80), pos: Math.max(0, Math.min(3e3, t[2] | 0)), note: str(t[3], 80) })).filter((t) => t.he) };
+    return { id: o.i, from: str(o.n, 60), p, days: [...new Set((o.d || []).map(Number))].filter((d2) => d2 >= 0 && d2 < 7).sort(), f: o.f, m: Math.max(5, Math.min(480, +o.m || 60)), w: ["meet", "phys"].includes(o.w) ? o.w : "", l: str(o.l, 300), t: (o.t || []).slice(0, 8).map((t) => ({ key: str(t[0], 120), he: str(t[1], 80), pos: Math.max(0, Math.min(3e3, t[2] | 0)), note: str(t[3], 80) })).filter((t) => t.he) };
   }
   function joinInv() {
     const raw = location.hash.slice(6);
@@ -24152,7 +24165,7 @@ ${invLink(c)}`;
       const b = CATALOG.find((x) => x.key === t.key), u = b && unit(b, t.pos);
       return t.he + (u ? ", " + u.name : "") + (t.note ? ", " + t.note : "");
     }).join(". ");
-    open("confirm", { t: old ? "לעדכן את המקום בחברותא?" : "להוסיף את החברותא?", d: `${o.from ? "מאת " + o.from + ". " : ""}${daysTxt(o)}. ${where}`, y: old ? "עדכון" : "הוספה", f: async () => {
+    open("confirm", { t: old ? "לעדכן את המקום בחברותא?" : "להוסיף את החברותא?", d: `${o.from ? "מאת " + o.from + ". " : ""}${daysTxt(o)}. ${whereTxt(o) ? whereTxt(o) + ". " : ""}${where}`, y: old ? "עדכון" : "הוספה", f: async () => {
       toast("רגע…");
       const tp = [];
       for (const t of o.t) {
@@ -24164,7 +24177,7 @@ ${invLink(c)}`;
         if (b) tp.push({ b: b.id, he: b.he, pos: Math.min(t.pos, total(b)), note: t.note });
       }
       const names = [...o.from ? [o.from] : [], ...o.p.filter((n) => n !== sets2().me && n !== o.from)];
-      put2("sets", { ...old || {}, id: o.id, people: old?.people || names.map((n) => ({ n })), days: o.days, f: o.f, m: o.m, topics: tp });
+      put2("sets", { ...old || {}, id: o.id, people: old?.people || names.map((n) => ({ n })), days: o.days, f: o.f, m: o.m, w: o.w || old?.w || "", l: o.w ? o.l : old?.l || "", topics: tp });
       view = { k: "chav", id: o.id };
       render();
       toast(old ? "המקום עודכן" : "החברותא נוספה");
@@ -24173,8 +24186,9 @@ ${invLink(c)}`;
   var FC = {
     cedit: () => {
       const c = sheet.c;
-      return `<h2>${chav(c.id) ? "עריכת חברותא" : "חברותא חדשה"}</h2><form data-f="chav"><fieldset><legend>שותפים</legend><ul class="list">${c.people.map((p, i) => `<li><div><b>${esc2(p.n)}</b><small dir="ltr" style="text-align:right">${esc2(p.t || "")}</small></div>${btn("cpdel", I("x"), "ico", `data-i="${i}" aria-label="הסרת ${esc2(p.n)}"`)}</li>`).join("")}</ul><div class="row">${navigator.contacts?.select ? btn("cpick", "בחירה מאנשי הקשר", "pri") : ""}</div><div class="two"><div><label for="pn">שם</label><input id="pn" autocomplete="off"></div><div><label for="pt">טלפון</label><input id="pt" type="tel" dir="ltr" autocomplete="off"></div></div>${btn("cpadd", I("plus") + "הוספת שותף", "sec")}</fieldset>
+      return `<h2>${chav(c.id) ? "עריכת חברותא" : "חברותא חדשה"}</h2><form data-f="chav"><fieldset><legend>שותפים</legend><ul class="list">${c.people.map((p, i) => `<li><div><b>${esc2(p.n)}</b><div class="two"><div><label for="pt${i}">טלפון</label><input id="pt${i}" type="tel" dir="ltr" autocomplete="off" value="${esc2(p.t || "")}"></div><div><label for="pe${i}">מייל</label><input id="pe${i}" type="email" dir="ltr" autocomplete="off" value="${esc2(p.e || "")}"></div></div></div>${btn("cpdel", I("x"), "ico", `data-i="${i}" aria-label="הסרת ${esc2(p.n)}"`)}</li>`).join("")}</ul><div class="row">${navigator.contacts?.select ? btn("cpick", "בחירה מאנשי הקשר", "pri") : ""}</div><label for="pn">או שם של שותף</label><input id="pn" autocomplete="off">${btn("cpadd", I("plus") + "הוספת שותף", "sec")}</fieldset>
     <fieldset><legend>ימים</legend>${DL.map((d2, i) => `<label class="cb"><input type="checkbox" id="cd${i}" ${c.days.includes(i) ? "checked" : ""}>${d2}</label>`).join("")}</fieldset><div class="two"><div><label for="cf">שעה</label><input id="cf" type="time" required value="${c.f}"></div><div><label for="cl">משך בדקות</label><input id="cl" type="number" min="5" max="480" required value="${c.m}"></div></div>
+    <fieldset><legend>איך לומדים</legend><label class="cb"><input type="radio" name="cw" id="cwp" value="phys" ${c.w !== "meet" ? "checked" : ""}>פנים אל פנים</label><label class="cb"><input type="radio" name="cw" id="cwm" value="meet" ${c.w === "meet" ? "checked" : ""}>מרחוק, בפגישת וידאו</label><label for="cloc">${c.w === "meet" ? "קישור לפגישה" : "מקום"}</label><input id="cloc" ${c.w === "meet" ? 'dir="ltr" inputmode="url" placeholder="https://meet.google.com/…"' : 'placeholder="למשל: בית המדרש, רחוב ומספר"'} value="${esc2(c.l || "")}">${c.w === "meet" ? '<p class="mut"><a href="https://meet.google.com/landing" target="_blank" rel="noopener">פתיחת Google Meet</a>: יוצרים שם פגישה לשימוש מאוחר יותר, מעתיקים את הקישור ומדביקים כאן. גם קישור זום מתאים.</p>' : ""}</fieldset>
     <fieldset><legend>מה לומדים</legend><ul class="list">${c.topics.map((t, i) => {
         const b = get2("books", t.b);
         return `<li><div><b>${esc2(t.he)}</b>${b ? `<label for="tp${i}">ממשיכים מ</label><select id="tp${i}" data-ti="${i}">${[...Array(total(b))].map((_, k) => opt(k, unit(b, k).name, t.pos || 0)).join("")}</select><label for="tn${i}">מקום מדויק</label><input id="tn${i}" value="${esc2(t.note || "")}" placeholder="למשל: עמוד ב, או ס״ק י״ב">` : ""}</div>${btn("ctdel", I("x"), "ico", `data-i="${i}" aria-label="הסרת ${esc2(t.he)}"`)}</li>`;
@@ -24208,9 +24222,17 @@ ${invLink(c)}`;
         t.note = val("tn" + i);
       }
     });
+    c.people.forEach((p, i) => {
+      if ($("#pt" + i)) {
+        p.t = val("pt" + i).slice(0, 25);
+        p.e = val("pe" + i).slice(0, 80);
+      }
+    });
+    c.w = $("#cwm").checked ? "meet" : "phys";
+    c.l = val("cloc").slice(0, 300);
     const n = val("pn");
     if (n) {
-      c.people.push({ n: n.slice(0, 60), t: val("pt").slice(0, 25) });
+      c.people.push({ n: n.slice(0, 60) });
     }
   };
   var redraw = (f) => {
@@ -24315,6 +24337,15 @@ ${invLink(c)}`;
       if (!c.people.length) {
         drawSheet();
         return toast("צריך לפחות שותף אחד");
+      }
+      if (c.w === "meet" && c.l && !okUrl(c.l)) {
+        drawSheet();
+        return toast("קישור הפגישה צריך להתחיל ב־https");
+      }
+      const bad = c.people.find((p) => p.e && !mails({ people: [p] }).length);
+      if (bad) {
+        drawSheet();
+        return toast("המייל של " + bad.n + " לא תקין");
       }
       put2("sets", c);
       sheet = null;
@@ -25168,7 +25199,7 @@ ${dur(s.m)}, ${dayT(s.days)}
       }
       for (const c of chavs()) {
         const x = nextOf(c);
-        if (x) ev.push({ id: c.id, day: dkey2(new Date(x.s)), time: c.f, mins: c.m, t: cName(c), d: c.topics.map((t) => t.he).join(", "), rule: rule(c) });
+        if (x) ev.push({ id: c.id, day: dkey2(new Date(x.s)), time: c.f, mins: c.m, loc: c.l, t: cName(c), d: c.topics.map((t) => t.he).join(", "), rule: rule(c) });
       }
       save("סדרי-לימוד-ותזכורות.ics", ics("סדרי לימוד", ev), "text/calendar");
     }
@@ -25329,6 +25360,14 @@ ${dur(s.m)}, ${dayT(s.days)}
     }
     if (t.id === "qf" && +$("#qe").value < +t.value) $("#qe").value = t.value;
     if (d2.fl) setS2({ follow: t.checked ? [...sets2().follow, d2.fl] : sets2().follow.filter((x) => x !== d2.fl) });
+    if (t.name === "cw") {
+      const c = sheet.c;
+      keepC();
+      if (c.w === "meet" ? !okUrl(c.l) : okUrl(c.l)) c.l = "";
+      const y = $(".sh").scrollTop;
+      drawSheet();
+      $(".sh").scrollTop = y;
+    }
     if (d2.ct && t.value) {
       const b = get2("books", t.value);
       redraw(() => sheet.c.topics.push({ b: b.id, he: b.he, pos: b.pos || 0, note: "" }));
