@@ -1,11 +1,11 @@
 /** סדרי לימוד: סנכרון האפליקציה לגיליון.
  * התקנה: 1) הרצת הפונקציה "התקנה". 2) פריסה חדשה > אפליקציית אינטרנט > הפעלה בתור: אני > גישה: כל אחד.
+ * @OnlyCurrentDoc
  * הקוד בלשונית "הגדרות" משמש מפתח. מי שאין לו הקוד לא מקבל ולא משנה נתונים. */
 const TYPES = ['books', 'logs', 'smt', 'marks', 'sets'], DB = 'מאגר';
 
 function התקנה() {
   const ss = SpreadsheetApp.getActive(), p = PropertiesService.getScriptProperties();
-  p.setProperty('SHEET', ss.getId());
   if (!p.getProperty('KEY')) p.setProperty('KEY', Utilities.getUuid().replace(/-/g, '').slice(0, 24));
   ss.getSheetByName('הגדרות').getRange('B2').setNumberFormat('@').setValue(p.getProperty('KEY'));
   let db = ss.getSheetByName(DB); if (!db) { db = ss.insertSheet(DB); db.appendRow(['סוג', 'מזהה', 'עודכן', 'נתונים']) } db.hideSheet();
@@ -18,7 +18,7 @@ function doPost(e) {
     if (!p.getProperty('KEY') || q.key !== p.getProperty('KEY')) return out({ ok: false, error: 'קוד החיבור שגוי' });
     if (!Array.isArray(q.rows) || q.rows.length > 20000) return out({ ok: false, error: 'בקשה לא תקינה' });
     lock.waitLock(25000);
-    const ss = SpreadsheetApp.openById(p.getProperty('SHEET')), db = ss.getSheetByName(DB), map = {};
+    const ss = SpreadsheetApp.getActive(), db = ss.getSheetByName(DB), map = {};
     if (db.getLastRow() > 1) db.getRange(2, 1, db.getLastRow() - 1, 4).getValues().forEach(r => map[r[0] + '|' + r[1]] = r);
     let ch = false;
     q.rows.forEach(r => { if (TYPES.indexOf(r.t) < 0 || !/^[\w-]{1,80}$/.test(r.id) || String(r.j).length > 49000) return; const k = r.t + '|' + r.id; if (!map[k] || Number(map[k][2]) < Number(r.u)) { JSON.parse(r.j); map[k] = [r.t, r.id, Number(r.u), r.j]; ch = true } });
