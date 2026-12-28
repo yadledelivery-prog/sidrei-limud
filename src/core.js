@@ -213,6 +213,11 @@ export function parse(raw, books) {
   if (/(מתי|מה|איזו).*(שקיעה|זריחה|הנץ|צאת|חצות|זמן|מנחה|פלג)/.test(s)) return { k: 'zman', q: s };
   if (/כמה.*(למדתי|הספקתי)|מה הספקתי|מה למדתי/.test(s)) return { k: 'sum', r: /היום/.test(s) ? 'day' : /חודש/.test(s) ? 'month' : /שנה/.test(s) ? 'year' : 'week' };
   const mins = minutes(s);
+  const ks = /שני[יי]?ם מקרא/.test(s) ? null : /מקרא (ראשון|א|אחד)( |$)/.test(s) ? [0] : /מקרא (שני|ב)( |$)/.test(s) ? [1] : /תרגום/.test(s) ? [2] : null;
+  if (ks && /עלי[יה]|פרשה|(תרגום|מקרא \S+)$/.test(s)) {
+    const i = t.findIndex(x => /^ה?ב?עלי/.test(x)), n = i >= 0 ? numAt(t, i + 1) : null;
+    return { k: 'smt', ks, a: i < 0 && /פרשה/.test(s) ? [1, 2, 3, 4, 5, 6, 7] : n && n[0] >= 1 && n[0] <= 7 ? [n[0]] : [], mins };
+  }
   if (/שני[יי]?ם מקרא|שמות?ת|עלי[יה]|הפרשה/.test(s) && /מקרא|עלי|הפרשה/.test(s)) {
     if (/כל הפרשה|את הפרשה|סיימתי שני/.test(s) && !/עלי/.test(s)) return { k: 'smt', a: [1, 2, 3, 4, 5, 6, 7], mins };
     const i = t.findIndex(x => /^ה?עלי/.test(x)); let n = i >= 0 ? numAt(t.map(x => x.replace(/^ה(?=[א-ת]{4,})/, '')), i + 1) || numAt(t, i - 1) : null;

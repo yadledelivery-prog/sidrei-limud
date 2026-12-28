@@ -27,13 +27,35 @@ function toggleUnit(b, i) {
   const l = all('logs').filter(l => l.b === b.id && l.n === 1 && l.t === b.he + ', ' + C.unit(b, i).name).pop(); if (l) l.m ? put('logs', { ...l, n: 0 }) : del('logs', l.id);
 }
 const smtOf = p => get('smt', p.id)?.a || [];
-function setAliyot(p, list, on = true) {
-  const old = smtOf(p), a = on ? [...new Set([...old, ...list])].sort() : old.filter(x => !list.includes(x)), r = get('smt', p.id);
-  put('smt', { id: p.id, a, he: p.he, d: a.length === 7 ? (r?.d || today()) : '' });
-  const ids = []; if (on) { const nw = list.filter(x => !old.includes(x)); if (nw.length) ids.push(log({ s: p.id, t: 'שמו״ת ' + p.he + (nw.length === 7 ? '' : ', עלייה ' + nw.map(gem).join(', ')), n: nw.length, al: nw }).id) }
-  else all('logs').filter(l => l.s === p.id).forEach(l => { const al = (l.al || []).filter(x => !list.includes(x)); al.length ? put('logs', { ...l, al, n: al.length, t: 'שמו״ת ' + p.he + ', עלייה ' + al.map(gem).join(', ') }) : del('logs', l.id) });
-  undo = () => { put('smt', { id: p.id, a: old, he: p.he, d: old.length === 7 ? r?.d : '' }); ids.forEach(i => del('logs', i)) };
+// כל עלייה נספרת בשלושה חלקים: q = [מקרא א׳, מקרא ב׳, תרגום]. a = העליות שהושלמו בשלושתם. רשומה ישנה בלי q נחשבת שלמה בכל החלקים
+const N7 = [1, 2, 3, 4, 5, 6, 7], KS = ['מקרא א׳', 'מקרא ב׳', 'תרגום'];
+const partsOf = p => { const r = get('smt', p.id); return r?.q || KS.map(() => r?.a || []) };
+const vav = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' ו' + l[l.length - 1];
+const leftTxt = p => partsOf(p).map((x, k) => x.length === 7 ? '' : KS[k] + (x.length ? ` (${7 - x.length} עליות)` : '')).filter(Boolean).join(', ');
+function logTxt(p, q) {
+  const al = x => x.length === 7 ? '' : 'עלייה ' + x.map(gem).join(', '), h = 'שמו״ת ' + p.he;
+  if (q.every(x => String(x) === String(q[0]))) return h + (q[0].length && q[0].length < 7 ? ', ' + al(q[0]) : '');
+  return h + ': ' + q.map((x, k) => x.length ? KS[k] + (x.length < 7 ? ' ' + al(x) : '') : '').filter(Boolean).join('; ');
 }
+const snapSmt = ps => { const id = new Set(ps.map(p => p.id)), r = ps.map(p => JSON.stringify(get('smt', p.id) || { id: p.id, a: [], q: [[], [], []], he: p.he, d: '' })), f = () => all('logs').filter(l => id.has(l.s)), L = f().map(l => JSON.stringify(l)); return () => { const keep = new Set(L.map(x => JSON.parse(x).id)); f().forEach(l => keep.has(l.id) || del('logs', l.id)); L.forEach(x => put('logs', JSON.parse(x))); r.forEach(x => put('smt', JSON.parse(x))) } };
+function putParts(p, q, d) { const r = get('smt', p.id), a = N7.filter(i => q.every(x => x.includes(i))); put('smt', { id: p.id, a, q, he: p.he, d: a.length === 7 ? (r?.d || d || today()) : '' }); return a }
+function unlog(p, list, ks) {
+  all('logs').filter(l => l.s === p.id).forEach(l => { const o = l.q || KS.map(() => l.al || []), q = o.map((x, k) => ks.includes(k) ? x.filter(i => !list.includes(i)) : x); if (String(o.map(x => x.length)) === String(q.map(x => x.length))) return; const al = (l.al || []).filter(i => !list.includes(i)); q.some(x => x.length) || l.m ? put('logs', { ...l, q, al, n: al.length, t: logTxt(p, q) }) : del('logs', l.id) });
+}
+function setParts(p, list, ks, on = true) {
+  const old = partsOf(p), was = smtOf(p), back = snapSmt([p]), nw = KS.map((_, k) => ks.includes(k) ? list.filter(i => !old[k].includes(i)) : []);
+  const a = putParts(p, old.map((x, k) => !ks.includes(k) ? x : on ? [...new Set([...x, ...list])].sort() : x.filter(i => !list.includes(i))));
+  if (!on) unlog(p, list, ks); else if (nw.some(x => x.length)) {
+    const l = all('logs').find(l => l.s === p.id && l.d === today() && l.q), q = nw.map((x, k) => [...new Set([...(l?.q[k] || []), ...x])].sort()), al = [...(l?.al || []), ...a.filter(i => !was.includes(i))], o = { s: p.id, t: logTxt(p, q), q, al, n: al.length };
+    l ? put('logs', { ...l, ...o, at: Date.now() }) : log(o);
+  }
+  undo = back;
+}
+const setAliyot = (p, list, on = true) => setParts(p, list, [0, 1, 2], on);
+// מה מסמנים בסיום עלייה, לפי מה שקוראים עכשיו
+const mode = () => sets().smtM || 'all';
+function need(p, i) { const q = partsOf(p), m = KS.map((_, k) => k).filter(k => !q[k].includes(i)); return mode() === 't' ? m.filter(k => k === 2) : mode() === 'm' ? m.filter(k => k < 2).slice(0, sets().twice ? 2 : 1) : m }
+const doneToast = p => { const l = leftTxt(p); toast(l ? `פרשת ${p.he}, נשאר: ${l}` : `פרשת ${p.he} הושלמה. יישר כוח!`, 1) };
 const dailyDone = (k, id) => get('logs', 'd_' + k + '_' + id);
 function toast(t, u) { const e = $('#toast'); e.innerHTML = `<span>${esc(t)}</span>${u ? btn('undo', 'ביטול') : ''}`; e.className = 'on'; clearTimeout(toast.k); toast.k = setTimeout(() => e.className = '', 5000) }
 
@@ -46,7 +68,11 @@ function arc(z) {
   return `<svg class="arc" viewBox="0 0 ${W} ${H + 24}" role="img" aria-label="מהלך היום: הנץ ${hhmm(r)}, שקיעה ${hhmm(s)}"><path d="M${pts.join('L')}Z" class="sky"/><path d="M${pts.join('L')}" class="ln"/>${mk}<circle cx="${x(t)}" cy="${y(t)}" r="${day ? 13 : 9}" class="${day ? 'sunc' : 'moon'}"/></svg>`;
 }
 const nextZ = z => z.find(x => x.t > new Date());
-function alTiles(p) { const a = smtOf(p); return `<div class="al">${[1, 2, 3, 4, 5, 6, 7].map(i => btn('al', `<b>${gem(i).replace('׳', '')}</b>${a.includes(i) ? I('ok') : ''}`, a.includes(i) ? 'on' : '', `data-p="${p.id}" data-i="${i}" aria-pressed="${a.includes(i)}" aria-label="עלייה ${gem(i)}"`)).join('')}</div>` }
+function alTiles(p) {
+  const q = partsOf(p), { h } = now(), dy = p === C.currentParsha(h) ? h.getDay() + 1 : 0;
+  return `<div class="pg"><span></span>${N7.map(i => `<b class="${i === dy ? 'td' : ''}">${gem(i).replace('׳', '')}</b>`).join('')}${KS.map((n, k) => btn('ptall', n, 'lnk', `data-p="${p.id}" data-k="${k}" aria-label="${n}, כל הפרשה"`) + N7.map(i => { const on = q[k].includes(i); return btn('pt', on ? I('ok') : '', on ? 'on' : '', `data-p="${p.id}" data-k="${k}" data-i="${i}" aria-pressed="${on}" aria-label="${n}, עלייה ${gem(i)}"`) }).join('')).join('')}</div>`;
+}
+const b3 = (q, i) => `<i class="b3">${q.map(x => `<u style="--f:${i ? +x.includes(i) : x.length / 7}"></u>`).join('')}</i>`;
 function behind(h) { const s = sets(), c = C.cycle(C.cycleYear(h)); return c.filter(p => p.abs < h.abs() && smtOf(p).length < 7 && !(s.smtFrom && p.abs < s.smtFrom)) }
 function weekStrip() {
   const n = new Date(), st = C.addDays(n, -n.getDay()), v = DL.map((l, i) => { const k = dkey(C.addDays(st, i)); return [l, all('logs').filter(x => x.d === k).reduce((a, x) => a + (x.m || 0), 0), all('logs').filter(x => x.d === k).length, k === dkey(n)] }), mx = Math.max(60, ...v.map(x => x[1]));
@@ -89,10 +115,10 @@ function paceTxt(b) { const n = Object.keys(b.done).length, v = Object.values(b.
 // ---------- שניים מקרא ----------
 function vSmt() {
   const { h } = now(), y = C.cycleYear(h), c = C.cycle(y), cur = C.currentParsha(h), bh = behind(h), s = sets(), dn = c.filter(p => smtOf(p).length === 7).length, end = c[c.length - 1];
-  let bk = ''; const row = p => { const a = smtOf(p).length, late = bh.includes(p), wk = late && h.abs() - p.abs <= 4; const b = C.BOOK_HE[C.aliyot(p.names)[0].k], hd = b !== bk ? `<li class="sep">${bk = b}</li>` : ''; return hd + `<li class="${p === cur ? 'now' : ''}">${btn('smtall', a === 7 ? I('ok') : a ? a + '/7' : '', 'ck' + (a === 7 ? ' on' : ''), `data-p="${p.id}" aria-label="השלמת כל פרשת ${esc(p.he)}"`)}<div><b>${esc(p.he)}</b><small>${p === end ? 'שמחת תורה' : esc(C.hebDate(new HD(p.abs)).replace(/ \S+$/, ''))}${p === cur ? ' · השבוע' : wk ? ' · יש אומרים עד רביעי בשבת' : late ? ' · להשלמה' : ''}</small></div>${btn('smtread', 'פתיחה', p === cur || late ? 'sec' : 'lnk', `data-p="${p.id}"`)}</li>` };
-  return `<header class="bar"><h1>שניים מקרא ואחד תרגום</h1></header><section class="tint"><div class="prog"><b>${dn}<small>/${c.length}</small></b><div><em><u style="width:${dn / c.length * 100}%"></u></em><p>מחזור ${C.hebYear(y)}, עד שמחת תורה: עוד ${end.abs - h.abs()} ימים</p></div></div>${alTiles(cur)}<div class="row">${btn('smtread', 'ללמוד את ' + esc(cur.he), 'pri', `data-p="${cur.id}"`)}${btn('rem', 'תזכורות ביומן', 'sec')}</div></section>
-  ${bh.length ? `<section class="late"><h2>להשלמה: ${bh.length === 1 ? 'פרשה אחת' : bh.length + ' פרשיות'}</h2><p>${esc(bh.map(p => p.he).join(', '))}</p><div class="row">${btn('smtread', 'להשלים את ' + esc(bh[0].he), 'pri', `data-p="${bh[0].id}"`)}${btn('smtprev', 'כבר למדתי את כולן', 'sec')}${s.smtFrom ? '' : btn('smtfrom', 'להתחיל מהשבוע', 'lnk')}</div></section>` : ''}
-  <section><details class="hal"><summary>מה כתוב בשולחן ערוך (או״ח רפ״ה)</summary><p>חייב אדם לקרות לעצמו בכל שבוע את פרשת השבוע, שניים מקרא ואחד תרגום. פירוש רש״י חשוב כתרגום, וירא שמים יקרא את שניהם. מיום ראשון ואילך נחשב "עם הציבור".</p><p>המובחר: להשלים קודם הסעודה בשבת. בדיעבד: עד המנחה; ויש אומרים עד רביעי בשבת; ויש אומרים עד שמיני עצרת, דהיינו בשמחת תורה, שאז משלימים הציבור.</p>${btn('read', 'לקריאה בפנים', 'sec', 'data-r="Shulchan Arukh, Orach Chayim.285" data-n="שולחן ערוך או״ח רפ״ה"')}</details><ul class="list par">${c.map(row).join('')}</ul></section>`;
+  let bk = ''; const row = p => { const a = smtOf(p).length, late = bh.includes(p), wk = late && h.abs() - p.abs <= 4; const b = C.BOOK_HE[C.aliyot(p.names)[0].k], hd = b !== bk ? `<li class="sep">${bk = b}</li>` : ''; return hd + `<li class="${p === cur ? 'now' : ''}">${btn('par', a === 7 ? I('ok') : partsOf(p).some(x => x.length) ? b3(partsOf(p)) : '', 'ck' + (a === 7 ? ' on' : ''), `data-p="${p.id}" aria-label="סימון פרשת ${esc(p.he)}"`)}<div><b>${esc(p.he)}</b><small>${p === end ? 'שמחת תורה' : esc(C.hebDate(new HD(p.abs)).replace(/ \S+$/, ''))}${p === cur ? ' · השבוע' : wk ? ' · יש אומרים עד רביעי בשבת' : late ? ' · להשלמה' : ''}</small>${a < 7 && partsOf(p).some(x => x.length) ? `<small>נשאר: ${leftTxt(p)}</small>` : ''}</div>${btn('smtread', 'פתיחה', p === cur || late ? 'sec' : 'lnk', `data-p="${p.id}"`)}</li>` };
+  return `<header class="bar"><h1>שניים מקרא ואחד תרגום</h1></header><section class="tint"><div class="prog"><b>${dn}<small>/${c.length}</small></b><div><em><u style="width:${dn / c.length * 100}%"></u></em><p>מחזור ${C.hebYear(y)}, עד שמחת תורה: עוד ${end.abs - h.abs()} ימים</p></div></div><p class="mut">${KS.map((n, k) => `${n}: ${c.filter(p => partsOf(p)[k].length === 7).length}`).join(' · ')}</p><h2 class="cp">פרשת ${esc(cur.he)}</h2>${alTiles(cur)}<div class="row">${btn('smtread', 'ללמוד את ' + esc(cur.he), 'pri', `data-p="${cur.id}"`)}${btn('rem', 'תזכורות ביומן', 'sec')}</div></section>
+  ${bh.length ? `<section class="late"><h2>להשלמה: ${bh.length === 1 ? 'פרשה אחת' : bh.length + ' פרשיות'}</h2><p>${esc(bh.map(p => p.he).join(', '))}</p>${new Set(bh.map(leftTxt)).size === 1 ? `<p><b>נשאר${bh.length > 1 ? ' בכל אחת' : ''}:</b> ${leftTxt(bh[0])}</p>` : ''}<div class="row">${btn('smtread', 'להשלים את ' + esc(bh[0].he), 'pri', `data-p="${bh[0].id}"`)}${btn('bulk', 'עדכון כמה פרשיות יחד', 'sec')}${s.smtFrom ? '' : btn('smtfrom', 'להתחיל מהשבוע', 'lnk')}</div></section>` : ''}
+  <section><details class="hal"><summary>מה כתוב בשולחן ערוך (או״ח רפ״ה)</summary><p>חייב אדם לקרות לעצמו בכל שבוע את פרשת השבוע, שניים מקרא ואחד תרגום. פירוש רש״י חשוב כתרגום, וירא שמים יקרא את שניהם. מיום ראשון ואילך נחשב "עם הציבור".</p><p>המובחר: להשלים קודם הסעודה בשבת. בדיעבד: עד המנחה; ויש אומרים עד רביעי בשבת; ויש אומרים עד שמיני עצרת, דהיינו בשמחת תורה, שאז משלימים הציבור.</p>${btn('read', 'לקריאה בפנים', 'sec', 'data-r="Shulchan Arukh, Orach Chayim.285" data-n="שולחן ערוך או״ח רפ״ה"')}</details>${bh.length ? '' : `<div class="row">${btn('bulk', 'עדכון כמה פרשיות יחד', 'sec')}</div>`}<ul class="list par">${c.map(row).join('')}</ul></section>`;
 }
 
 // ---------- חברותות ----------
@@ -198,10 +224,12 @@ const noT = s => s.replace(/[\u0591-\u05AF\u05BD\u05C0]/g, '').replace(/׀/g, ''
 const errBox = ref => `<div class="empty"><p>${HOSTED ? 'הטקסטים עצמם נפתחים באפליקציה המלאה. כאן אפשר לסמן, לרשום ולפתוח את המקור בספריא.' : 'לא הצלחתי לטעון את הטקסט מספריא. כדאי לבדוק את החיבור ולנסות שוב.'}</p><div class="row">${HOSTED ? '' : btn('retry', 'ניסיון נוסף', 'pri')}<a class="btn sec" target="_blank" rel="noopener" href="https://www.sefaria.org.il/${encodeURI(ref.replace(/ /g, '_')).replace(/\?/g, '%3F')}?lang=he">פתיחה באתר ספריא</a></div></div>`;
 const fontBtns = () => `${btn('font', 'א−', 'ico', 'data-d="-2" aria-label="הקטנת כתב"')}${btn('font', 'א+', 'ico', 'data-d="2" aria-label="הגדלת כתב"')}`;
 function vSmtRead(v) {
-  const s = sets(), on = smtOf(v.p).includes(v.i), tg = (k, l) => btn('tog', l, 'chip' + (s[k] ? ' on' : ''), `data-k="${k}" aria-pressed="${!!s[k]}"`);
-  return `<header class="bar">${btn('close', I('back'), 'ico', 'aria-label="חזרה"')}<h1>${esc(v.p.he)}, עלייה ${gem(v.i)}</h1>${fontBtns()}</header><section class="rd"><div class="al">${[1, 2, 3, 4, 5, 6, 7].map(i => btn('smtgo', `<b>${gem(i).replace('׳', '')}</b>${smtOf(v.p).includes(i) ? I('ok') : ''}`, (smtOf(v.p).includes(i) ? 'on' : '') + (i === v.i ? ' cur' : ''), `data-i="${i}" aria-label="עלייה ${gem(i)}"`)).join('')}</div><p class="mut">${esc(C.rangeHe(v.a))} · ${v.a.v} פסוקים</p><div class="chips">${tg('twice', 'מקרא פעמיים')}${tg('taam', 'טעמים')}${tg('rashi', 'רש״י')}</div>
-  ${v.load ? '<p class="load">טוען את הטקסט…</p>' : v.err ? errBox(v.a.k + '.' + v.a.b.replace(':', '.')) : `<div class="tx" style="font-size:${s.font}px">${Object.keys(v.m).map(k => { const [c, n] = k.split(':'), t = esc(s.taam ? v.m[k] : noT(v.m[k])); return `<article id="g${c}_${n}"><p class="mk"><sup>${n === '1' ? gem(+c) + ' ' : ''}${gem(+n)}</sup>${t}</p>${s.twice ? `<p class="mk two">${t}</p>` : ''}<p class="tg">${esc(v.t[k] || '')}</p>${s.rashi && v.rs[k] ? `<p class="rs">${esc(v.rs[k])}</p>` : ''}${btn('mk', I('mark'), 'ico mkb', `data-g="${c}_${n}" data-n="${esc(v.p.he + ' ' + gem(+c) + ', ' + gem(+n))}" data-r="${v.a.k}.${c}.${n}" aria-label="סימנייה"`)}</article>` }).join('')}</div>`}
-  <div class="row end">${btn('smtdone', on ? I('ok') + 'סומן. לעלייה הבאה' : 'סיימתי את עלייה ' + gem(v.i), 'pri')}</div><p class="src">מקרא על פי המסורה, תרגום אונקלוס ורש״י: ספריא</p></section>`;
+  const s = sets(), q = partsOf(v.p), md = mode(), ks = need(v.p, v.i), tg = (k, l) => btn('tog', l, 'chip' + (s[k] ? ' on' : ''), `data-k="${k}" aria-pressed="${!!s[k]}"`);
+  return `<header class="bar">${btn('close', I('back'), 'ico', 'aria-label="חזרה"')}<h1>${esc(v.p.he)}, עלייה ${gem(v.i)}</h1>${fontBtns()}</header><section class="rd"><div class="al">${N7.map(i => btn('smtgo', `<b>${gem(i).replace('׳', '')}</b>${smtOf(v.p).includes(i) ? I('ok') : b3(q, i)}`, (smtOf(v.p).includes(i) ? 'on' : '') + (i === v.i ? ' cur' : ''), `data-i="${i}" aria-label="עלייה ${gem(i)}"`)).join('')}</div><p class="mut">${esc(C.rangeHe(v.a))} · ${v.a.v} פסוקים</p>
+  <div class="seg s3" role="group" aria-label="מה קוראים עכשיו">${[['all', 'הכול'], ['m', 'מקרא'], ['t', 'תרגום']].map(([k, n]) => btn('smtm', n, md === k ? 'on' : '', `data-m="${k}" aria-pressed="${md === k}"`)).join('')}</div><div class="chips">${md === 't' ? '' : tg('twice', 'מקרא פעמיים') + tg('taam', 'טעמים')}${tg('rashi', 'רש״י')}</div>
+  ${v.load ? '<p class="load">טוען את הטקסט…</p>' : v.err ? errBox(v.a.k + '.' + v.a.b.replace(':', '.')) : `<div class="tx" style="font-size:${s.font}px">${Object.keys(v.m).map(k => { const [c, n] = k.split(':'), t = esc(s.taam ? v.m[k] : noT(v.m[k])), sup = `<sup>${n === '1' ? gem(+c) + ' ' : ''}${gem(+n)}</sup>`; return `<article id="g${c}_${n}">${md === 't' ? '' : `<p class="mk">${sup}${t}</p>${s.twice ? `<p class="mk two">${t}</p>` : ''}`}${md === 'm' ? '' : `<p class="tg">${md === 't' ? sup : ''}${esc(v.t[k] || '')}</p>`}${s.rashi && v.rs[k] ? `<p class="rs">${esc(v.rs[k])}</p>` : ''}${btn('mk', I('mark'), 'ico mkb', `data-g="${c}_${n}" data-n="${esc(v.p.he + ' ' + gem(+c) + ', ' + gem(+n))}" data-r="${v.a.k}.${c}.${n}" aria-label="סימנייה"`)}</article>` }).join('')}</div>`}
+  <h3>סימון עלייה ${gem(v.i)}</h3><div class="chips">${KS.map((n, k) => { const on = q[k].includes(v.i); return btn('pt', (on ? I('ok') : '') + n, 'chip' + (on ? ' on' : ''), `data-p="${v.p.id}" data-k="${k}" data-i="${v.i}" aria-pressed="${on}"`) }).join('')}</div>
+  <div class="row end">${btn('smtdone', ks.length ? 'סיימתי ' + vav(ks.map(k => KS[k])) : 'לעלייה הבאה', 'pri')}</div><p class="src">מקרא על פי המסורה, תרגום אונקלוס ורש״י: ספריא</p></section>`;
 }
 function flatText(t) {
   const o = [], daf = t.addr[0] === 'Talmud', f = t.first || [];
@@ -283,6 +311,8 @@ const SH = {
   settings: () => { const s = sets(); return `<h2>הגדרות</h2><label for="ct">מקום לזמני היום</label><select id="ct">${C.CITIES.map(c => opt(c[0], c[0], s.city)).join('')}${C.CITIES.some(c => c[0] === s.city) ? '' : opt(s.city, s.city, s.city)}</select>${HOSTED ? '' : btn('geo', 'לפי המיקום שלי', 'lnk')}<label for="cm">הדלקת נרות, דקות לפני השקיעה</label><input id="cm" type="number" min="15" max="60" data-sn="candle" value="${s.candle}"><label class="cb wide"><input type="checkbox" id="md" data-sw="modern" ${s.modern ? 'checked' : ''}>להציג ימים לאומיים בלוח</label>
   <h3>סנכרון לגיליון</h3>${HOSTED ? '<p class="mut">כאן הנתונים נשמרים בחשבון Claude שלך. הסנכרון לגיליון עובד באפליקציה המלאה.</p>' : `<form data-f="sync"><label for="su">כתובת הסנכרון</label><input id="su" dir="ltr" inputmode="url" value="${esc(cfg().url || '')}" placeholder="https://script.google.com/macros/s/…/exec"><label for="sk">קוד החיבור</label><input id="sk" dir="ltr" autocomplete="off" value="${esc(cfg().key || '')}"><button class="pri">חיבור וסנכרון</button></form><p class="mut" id="sst">${esc(syncMsg)}</p>`}
   <h3>גיבוי</h3><div class="row">${btn('bkc', 'העתקת גיבוי', 'sec')}${btn('bks', 'הורדת גיבוי', 'sec')}</div><details><summary>שחזור מגיבוי</summary><form data-f="restore"><label for="bt">הדבקת הגיבוי</label><textarea id="bt" rows="4" dir="ltr"></textarea><label for="bf">או בחירת קובץ</label><input id="bf" type="file" accept=".json,application/json"><button class="pri">שחזור</button></form></details><p class="src">טקסטים: ספריא. לוח וזמנים: Hebcal. הקוד פתוח ברישיון GPL.</p>` },
+  par: () => { const p = pById(sheet.p), full = smtOf(p).length === 7; return `<h2>פרשת ${esc(p.he)}</h2><p class="mut">נגיעה בשם השורה מסמנת אותה לכל הפרשה.</p>${alTiles(p)}<div class="row">${btn('smtread', 'פתיחת הטקסט', 'pri', `data-p="${p.id}"`)}${btn('smtall', full ? 'הסרת כל הסימון' : 'הכול הושלם', 'sec', `data-p="${p.id}"`)}</div>` },
+  bulk: () => { const { h } = now(), c = C.cycle(C.cycleYear(h)), cur = C.currentParsha(h); return `<h2>עדכון כמה פרשיות יחד</h2><form data-f="bulk"><div class="two"><div><label for="bf0">מפרשת</label><select id="bf0">${c.map(p => opt(p.id, p.he, c[0].id)).join('')}</select></div><div><label for="bt0">עד פרשת</label><select id="bt0">${c.map(p => opt(p.id, p.he, cur.id)).join('')}</select></div></div><fieldset><legend>מה כבר קראת בכולן</legend>${KS.map((n, k) => `<label class="cb wide"><input type="checkbox" id="bq${k}" ${sheet.q[k] ? 'checked' : ''}>${n}</label>`).join('')}</fieldset><p class="mut">זה מחליף את הסימון הקיים בפרשיות האלה. מה שלא מסומן כאן יופיע להשלמה.</p><button class="pri">עדכון</button></form>` },
   confirm: () => `<h2>${esc(sheet.t)}</h2><p>${esc(sheet.d || '')}</p><div class="row">${btn('yes', sheet.y || 'אישור', 'pri')}${btn('shut', 'ביטול', 'sec')}</div>`,
   chat: () => `<h2>רישום בדיבור</h2><div class="chat" id="chat">${chat.length ? chat.map((m, i) => `<div class="${m.me ? 'me' : 'bot'}">${esc(m.t)}${m.o ? `<div class="chips">${m.o.map((o, j) => btn('chatopt', esc(o.l), 'chip', `data-m="${i}" data-j="${j}"`)).join('')}</div>` : ''}</div>`).join('') : `<div class="bot">אפשר לומר או לכתוב, למשל:<div class="chips">${['תוסיף ספר מסילת ישרים', 'סיימתי עלייה ראשונה', 'למדתי ברכות דף ה עד ז חצי שעה', 'מה הדף היומי', 'כמה למדתי השבוע'].map(t => btn('say', t, 'chip', `data-s="${esc(t)}"`)).join('')}</div></div>`}</div><p class="live" id="live" aria-live="polite"></p><form data-f="chat" class="in"><input id="ci" placeholder="לכתוב כאן" autocomplete="off" aria-label="הודעה">${SR ? btn('mic', I('mic'), 'mic' + (rec ? ' rec' : ''), `aria-label="${rec ? 'עצירת הקלטה' : 'דיבור'}"`) : ''}<button class="pri">שליחה</button></form>${SR ? '' : '<p class="mut">הדפדפן הזה לא תומך בהקלטה. אפשר להשתמש במיקרופון של המקלדת.</p>'}`,
 };
@@ -336,7 +366,10 @@ async function say(t) {
     if (j < 0 && i >= 0) return bot(`אין ${p.b.unit} ${gem(p.to)} ב${p.b.he}. אפשר לנסות שוב.`);
     const l = markUnits(p.b, i < 0 ? [] : seq(i, j), p.mins); return bot('נרשם: ' + l.t + (p.mins ? ', ' + dur(p.mins) : ''), [undoO()]);
   }
-  if (p.k === 'smt') { if (!p.a.length) return bot('איזו עלייה?', [1, 2, 3, 4, 5, 6, 7].map(i => ({ l: gem(i), f: () => { setAliyot(cur, [i]); bot(`נרשמה עלייה ${gem(i)} בפרשת ${cur.he}.`, [undoO()]) } }))); setAliyot(cur, p.a); if (p.mins) { const l = all('logs').filter(l => l.s === cur.id).pop(); if (l) put('logs', { ...l, m: p.mins }) } return bot(p.a.length === 7 ? `יישר כוח! פרשת ${cur.he} הושלמה.` : `נרשמה עלייה ${gem(p.a[0])} בפרשת ${cur.he}.`, [undoO()]) }
+  if (p.k === 'smt') {
+    const ks = p.ks || [0, 1, 2], w = p.ks ? KS[ks[0]] + ', ' : '', rec1 = a => { setParts(cur, a, ks); if (p.mins) { const l = all('logs').find(l => l.s === cur.id && l.d === today()); if (l) put('logs', { ...l, m: (l.m || 0) + p.mins }); else log({ s: cur.id, t: logTxt(cur, [[], [], []]), q: [[], [], []], al: [], m: p.mins }) } const f = leftTxt(cur); bot(a.length < 7 ? `נרשם: ${w}עלייה ${gem(a[0])} בפרשת ${cur.he}.` : f ? `נרשם: ${w}כל פרשת ${cur.he}. נשאר: ${f}.` : `יישר כוח! פרשת ${cur.he} הושלמה.`, [undoO()]) };
+    return p.a.length ? rec1(p.a) : bot(p.ks ? `${KS[ks[0]]} של איזו עלייה?` : 'איזו עלייה?', [...N7.map(i => ({ l: gem(i), f: () => rec1([i]) })), { l: 'כל הפרשה', f: () => rec1(N7) }]);
+  }
   if (p.k === 'mark') { const i = p.from ? idxOf(p.b, p.from) : p.b.pos || 0; if (i < 0) return bot('לא מצאתי את המקום הזה בספר.'); addMark(p.b, i); const u = C.unit(p.b, i); return bot('סימנייה נשמרה: ' + p.b.he + ', ' + u.name) }
   if (p.k === 'daf') { const o = C.daily('dafyomi', h); return bot('הדף היומי: ' + o.t, [{ l: 'פתיחה', f: () => { sheet = null; drawSheet(); openText({ ref: o.ref, n: 'הדף היומי: ' + o.t }) } }]) }
   if (p.k === 'zman') { const z = C.zmanim(sets(), new Date()), k = [['שקיעה', 'שקיעה'], ['זריחה', 'הנץ'], ['הנץ', 'הנץ'], ['צאת', 'צאת'], ['חצות', 'חצות'], ['קטנה', 'מנחה קטנה'], ['מנחה', 'מנחה גדולה'], ['פלג', 'פלג'], ['שמע|קש', 'סוף זמן ק״ש (גר״א)'], ['תפילה', 'סוף זמן תפילה']].find(x => new RegExp(x[0]).test(p.q)), o = z.find(x => k && x.n.startsWith(k[1])) || nextZ(z) || z[11]; return bot(`${o.n}: ${hhmm(o.t)} (${sets().city})`) }
@@ -376,16 +409,23 @@ const pm = m => `<div class="pp"><h1>${esc(mName(m))} ${C.hebYear(m.getFullYear(
 const pById = id => { const y = +id.split('_')[0]; return C.cycle(y).find(p => p.id === id) };
 
 // ---------- פעולות ----------
+const both = () => { render(1); if (sheet?.k === 'par') drawSheet() };
 const A = {
   go: d => { tab = d.t; view = null; render(); scrollTo(0, 0) }, close: () => { view = view?.ch ? { k: 'chav', id: view.ch } : null; render() }, shut: () => { rec?.stop(); sheet = null; drawSheet(); render(1) },
   settings: () => open('settings'), add: () => open('add'), quick: () => open('quick'), sedEdit: () => open('sed'), follow: () => open('follow'), rem: () => open('rem'), chat: () => open('chat'),
   undo: () => { undo?.(); undo = null; $('#toast').className = ''; render(1) },
-  al: d => { const p = pById(d.p), i = +d.i, on = smtOf(p).includes(i); setAliyot(p, [i], !on); render(1); if (!on && smtOf(p).length === 7) toast(`פרשת ${p.he} הושלמה. יישר כוח!`, 1) },
-  smtall: d => { const p = pById(d.p), full = smtOf(p).length === 7; setAliyot(p, [1, 2, 3, 4, 5, 6, 7], !full); render(1); toast(full ? 'הסימון הוסר' : `פרשת ${p.he} סומנה כהושלמה`, 1) },
-  smtprev: () => { const l = behind(now().h); const old = l.map(p => ({ id: p.id, a: smtOf(p), he: p.he, d: '' })); l.forEach(p => put('smt', { id: p.id, a: [1, 2, 3, 4, 5, 6, 7], he: p.he, d: dkey(new HD(p.abs).greg()) })); undo = () => old.forEach(o => put('smt', o)); render(1); toast(l.length + ' פרשיות סומנו כהושלמו', 1) },
+  pt: d => { const p = pById(d.p), i = +d.i, k = +d.k, on = partsOf(p)[k].includes(i); setParts(p, [i], [k], !on); both(); if (!on && partsOf(p)[k].length === 7) doneToast(p) },
+  ptall: d => { const p = pById(d.p), k = +d.k, full = partsOf(p)[k].length === 7; setParts(p, N7, [k], !full); both(); toast(full ? `הסימון הוסר: ${KS[k]}` : `סומן: ${KS[k]}, כל פרשת ${p.he}`, 1) },
+  par: d => open('par', { p: d.p }), bulk: () => open('bulk', { q: [1, 1, 1] }),
+  smtall: d => { const p = pById(d.p), full = smtOf(p).length === 7; setAliyot(p, N7, !full); both(); toast(full ? 'הסימון הוסר' : `פרשת ${p.he} סומנה כהושלמה`, 1) },
+  smtm: d => { setS({ smtM: d.m }); render(1) },
   smtfrom: () => { setS({ smtFrom: C.currentParsha(now().h).abs }); undo = () => setS({ smtFrom: 0 }); render(1); toast('ההשלמות נספרות מהשבוע ואילך', 1) },
-  smtread: d => { const p = pById(d.p), a = smtOf(p); scrollTo(0, 0); openSmt(p, [1, 2, 3, 4, 5, 6, 7].find(i => !a.includes(i)) || 1) }, smtgo: d => { scrollTo(0, 0); openSmt(view.p, +d.i) },
-  smtdone: () => { const { p, i } = view; if (!smtOf(p).includes(i)) setAliyot(p, [i]); const nx = [1, 2, 3, 4, 5, 6, 7].find(x => x > i && !smtOf(p).includes(x)) || [1, 2, 3, 4, 5, 6, 7].find(x => !smtOf(p).includes(x)); scrollTo(0, 0); if (nx) openSmt(p, nx); else { view = null; render(); toast(`פרשת ${p.he} הושלמה. יישר כוח!`) } },
+  smtread: d => { const p = pById(d.p); sheet = null; drawSheet(); scrollTo(0, 0); openSmt(p, N7.find(i => need(p, i).length) || N7.find(i => !smtOf(p).includes(i)) || 1) }, smtgo: d => { scrollTo(0, 0); openSmt(view.p, +d.i) },
+  smtdone: () => {
+    const { p, i } = view, ks = need(p, i), k = ks[ks.length - 1]; if (ks.length) setParts(p, [i], ks);
+    const go1 = x => ks.length && mode() !== 'all' ? !partsOf(p)[k].includes(x) : need(p, x).length, nx = N7.find(x => x > i && go1(x)) || N7.find(go1); scrollTo(0, 0);
+    if (nx && nx !== i) openSmt(p, nx); else { view = null; render(); doneToast(p) }
+  },
   daily: d => { const id = 'd_' + d.k + '_' + d.id.replace(/[^\w-]/g, '_'), o = C.daily(d.id, new HD(C.kdate(d.k))); dailyDone(d.k, d.id) ? del('logs', id) : put('logs', { id, d: today(), at: Date.now(), t: C.DAILY.find(x => x[0] === d.id)[1] + ': ' + o.t, n: 1, m: 0, dy: d.id }); render(1) },
   read: d => { const b = d.b && get('books', d.b); sheet = null; drawSheet(); scrollTo(0, 0); if (b && d.i !== '') return openUnit(b, +d.i, d.g); if (!d.r) return toast('לספר הזה אין טקסט מקושר'); openText({ ref: d.r, n: d.n, g: d.g }) },
   book: d => { view = { k: 'book', id: d.id }; render(); scrollTo(0, 0); $('.gr .cur')?.scrollIntoView({ block: 'center' }); scrollTo(0, 0) }, next: d => { const b = get('books', d.id), l = markUnits(b, [b.pos || 0]); render(1); toast('נרשם: ' + l.t, 1) },
@@ -421,6 +461,12 @@ const F = {
   find: async q => { q = typeof q === 'string' ? q : val('bq'); if (!q) return; sheet = { k: 'add', q, busy: 1 }; drawSheet(); const r = await C.findBooks(q); if (sheet?.k !== 'add') return; sheet = { k: 'add', q, res: r.list, off: r.off }; drawSheet() },
   manual: () => { const n = Math.min(3000, +val('mc')); if (!val('mn') || !(n > 0)) return; const u = val('mu'), b = put('books', { id: C.uid(), key: '', he: val('mn'), unit: u, secs: [{ t: '', he: val('mn'), s: u === 'דף' ? 2 : 1, n }], done: {}, added: today() }); go({ k: 'book', id: b.id }) },
   quick: () => { const m = Math.max(0, Math.min(1440, +val('qm') || 0)), d = val('qd').replace(/-/g, '') || today(), note = val('qn'); if (sheet.log) put('logs', { ...sheet.log, t: val('qt') || sheet.log.t, m, d, note }); else { const b = get('books', val('qb')); if (b) { const f = val('qf'); const l = markUnits(b, f === '' ? [] : seq(+f, Math.max(+f, +val('qe'))), m); if (d !== l.d || note) { put('logs', { ...l, d, note }); if (d !== l.d && f !== '') { const nb = { ...get('books', b.id) }; nb.done = { ...nb.done }; seq(+f, Math.max(+f, +val('qe'))).forEach(i => { if (!b.done[i]) nb.done[i] = d }); put('books', nb) } } } else { if (!val('qt') && !m) return toast('חסר מה נלמד או כמה זמן'); const l = log({ t: val('qt') || 'לימוד', m, d, note, n: 1 }); undo = () => del('logs', l.id) } } A.shut(); toast('נרשם', !sheet?.log && undo) },
+  bulk: () => {
+    const c = C.cycle(C.cycleYear(now().h)), x = c.findIndex(p => p.id === val('bf0')), y = c.findIndex(p => p.id === val('bt0')); if (y < x) return toast('הפרשה האחרונה צריכה להיות אחרי הראשונה');
+    const on = KS.map((_, k) => $('#bq' + k).checked), ps = c.slice(x, y + 1), back = snapSmt(ps), t = today();
+    for (const p of ps) { const d = dkey(new HD(p.abs).greg()); unlog(p, N7, [0, 1, 2].filter(k => !on[k])); putParts(p, on.map(o => o ? [...N7] : []), d < t ? d : t) }
+    undo = back; A.shut(); scrollTo(0, 0); toast(ps.length === 1 ? 'הפרשה עודכנה' : ps.length + ' פרשיות עודכנו', 1);
+  },
   sed: () => { const days = DL.map((_, i) => i).filter(i => $('#sd' + i).checked); if (!days.length) return toast('צריך לבחור לפחות יום אחד'); if (val('se') <= val('sf')) return toast('שעת הסיום צריכה להיות אחרי ההתחלה'); setS({ sed: [...(sets().sed || []), { id: C.uid(), t: val('st'), f: val('sf'), e: val('se'), days }] }); drawSheet() },
   mark: () => { put('marks', { id: C.uid(), t: sheet.n, r: sheet.r, g: sheet.g, ...(sheet.b ? { b: sheet.b, i: sheet.i } : {}), c: $('[name=mkc]:checked').value, note: val('mt'), at: Date.now() }); A.shut(); toast('הסימנייה נשמרה') },
   chat: () => { const t = val('ci'); if (t) say(t) },
@@ -454,9 +500,11 @@ function pair() {
 function fromWidget() {
   const m = /^#al=(\d{4,6})\.([0-7]{1,7})$/.exec(location.hash); history.replaceState(null, '', location.pathname); tab = 'smt'; view = null; render(); if (!m) return;
   const a = +m[1] + 719163, h = new HD(a), p = [...C.cycle(h.getFullYear() - 1), ...C.cycle(h.getFullYear())].find(x => x.abs === a); if (!p) return;
-  const nw = [...new Set([...m[2]].map(Number))].filter(i => i && !smtOf(p).includes(i)); if (nw.length) { setAliyot(p, nw); toast('עודכן מהווידג׳ט: ' + p.he, 1) } A.smtread({ p: p.id });
+  const nw = [...new Set([...m[2]].map(Number))].filter(i => i && !smtOf(p).includes(i)); if (!nw.length) return A.smtread({ p: p.id });
+  const f = () => { setAliyot(p, nw); toast('עודכן מהווידג׳ט: ' + p.he, 1); A.smtread({ p: p.id }) }; if (!partsOf(p).some(x => x.length > smtOf(p).length)) return f();
+  open('confirm', { t: `לסמן בפרשת ${p.he} עלייה ${nw.map(gem).join(', ')} כהושלמה?`, d: 'הסימון בווידג׳ט כולל את שני המקראות ואת התרגום.', y: 'סימון', f });
 }
-const hash = () => { if (location.hash.startsWith('#sync=')) return pair(); if (location.hash.startsWith('#chav=')) return joinInv(); if (location.hash.startsWith('#al=')) return fromWidget();
+const hash = () => { if (location.hash.startsWith('#sync=')) return pair(); if (location.hash.startsWith('#chav=')) return joinInv(); if (location.hash.startsWith('#al=')) return fromWidget(); const bk = /^#smt=([01])\.([01])\.([01])$/.exec(location.hash); if (bk) { history.replaceState(null, '', location.pathname); tab = 'smt'; view = null; render(); return open('bulk', { q: bk.slice(1).map(Number) }) }
   if (location.hash === '#daf') { history.replaceState(null, '', location.pathname); render(); const o = C.daily('dafyomi', now().h); return openText({ ref: o.ref, n: 'הדף היומי: ' + o.t }) } const k = location.hash.slice(1); if (TABS.some(t => t[0] === k)) { tab = k; view = null } render(); if (k === 'voice') open('chat') };
 addEventListener('hashchange', hash); addEventListener('focus', () => sync()); addEventListener('online', () => sync());
 hash(); if (HOSTED) initDb(); else { sync(); if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js') }
