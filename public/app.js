@@ -593,29 +593,29 @@
     ף: 80,
     ץ: 90
   };
-  function num2digits(num) {
+  function num2digits(num2) {
     const digits = [];
-    while (num > 0) {
-      if (num === 15 || num === 16) {
-        digits.push(9, num - 9);
+    while (num2 > 0) {
+      if (num2 === 15 || num2 === 16) {
+        digits.push(9, num2 - 9);
         break;
       }
       let incr = 100;
       let i;
-      for (i = 400; i > num; i -= incr) {
+      for (i = 400; i > num2; i -= incr) {
         if (i === incr) {
           incr = incr / 10;
         }
       }
       digits.push(i);
-      num -= i;
+      num2 -= i;
     }
     return digits;
   }
-  function gematriya(num) {
-    const num1 = parseInt(String(num), 10);
+  function gematriya(num2) {
+    const num1 = parseInt(String(num2), 10);
     if (!num1 || num1 < 0) {
-      throw new TypeError(`invalid number: ${num}`);
+      throw new TypeError(`invalid number: ${num2}`);
     }
     let str = "";
     const thousands = Math.floor(num1 / 1e3);
@@ -642,40 +642,40 @@
     if (typeof str !== "string") {
       throw new TypeError(`bad gematriya str: ${str}`);
     }
-    let num = 0;
+    let num2 = 0;
     const gereshIdx = str.indexOf(GERESH);
     if (gereshIdx !== -1 && gereshIdx !== str.length - 1) {
       const thousands = str.substring(0, gereshIdx);
-      num += gematriyaStrToNum(thousands) * 1e3;
+      num2 += gematriyaStrToNum(thousands) * 1e3;
       str = str.substring(gereshIdx);
     }
     for (const ch of str) {
       const n = heb2num[ch] ?? sofit2num[ch];
       if (typeof n === "number") {
-        num += n;
+        num2 += n;
       }
     }
-    return num;
+    return num2;
   }
 
   // ../sedarim/node_modules/@hebcal/hdate/dist/esm/pad.js
-  function pad4(num) {
-    if (num < 0) {
-      return "-00" + pad4(-num);
-    } else if (num < 10) {
-      return "000" + num;
-    } else if (num < 100) {
-      return "00" + num;
-    } else if (num < 1e3) {
-      return "0" + num;
+  function pad4(num2) {
+    if (num2 < 0) {
+      return "-00" + pad4(-num2);
+    } else if (num2 < 10) {
+      return "000" + num2;
+    } else if (num2 < 100) {
+      return "00" + num2;
+    } else if (num2 < 1e3) {
+      return "0" + num2;
     }
-    return String(num);
+    return String(num2);
   }
-  function pad2(num) {
-    if (num >= 0 && num < 10) {
-      return "0" + num;
+  function pad2(num2) {
+    if (num2 >= 0 && num2 < 10) {
+      return "0" + num2;
     }
-    return String(num);
+    return String(num2);
   }
 
   // ../sedarim/node_modules/@hebcal/hdate/dist/esm/dateFormat.js
@@ -2180,8 +2180,8 @@
   };
 
   // ../sedarim/node_modules/temporal-utils/dist/errorMessages.js
-  var expectedPositive = (entityName, num) => `Non-positive ${entityName}: ${num}`;
-  var expectedFinite = (entityName, num) => `Non-finite ${entityName}: ${num}`;
+  var expectedPositive = (entityName, num2) => `Non-positive ${entityName}: ${num2}`;
+  var expectedFinite = (entityName, num2) => `Non-finite ${entityName}: ${num2}`;
   var forbiddenBigIntToNumber = (entityName) => `Cannot convert bigint to ${entityName}`;
   var invalidObject = "Invalid object";
   var numberOutOfRange = (entityName, val2, min, max) => invalidEntity(entityName, val2) + `; must be between ${min}-${max}`;
@@ -2215,14 +2215,14 @@
   function toPositiveIntegerWithTruncation(arg, entityName) {
     return requireNumberIsPositive(toIntegerWithTrunc(arg, entityName), entityName);
   }
-  function requireNumberIsPositive(num, entityName = "number") {
-    if (num <= 0) {
-      throw new RangeError(expectedPositive(entityName, num));
+  function requireNumberIsPositive(num2, entityName = "number") {
+    if (num2 <= 0) {
+      throw new RangeError(expectedPositive(entityName, num2));
     }
-    return num;
+    return num2;
   }
-  function constrainToRange(num, min, max) {
-    return Math.min(Math.max(num, min), max);
+  function constrainToRange(num2, min, max) {
+    return Math.min(Math.max(num2, min), max);
   }
   function isObjectLike(arg) {
     return arg !== null && (typeof arg === "object" || typeof arg === "function");
@@ -2264,9 +2264,9 @@
       return void 0 === propVal && throwTypeError(missingField(propName2)), propVal;
     })(props, propName), min, max, overflow);
   }
-  function clampEntity(entityName, num, min, max, overflow, choices) {
-    const clamped = constrainToRange2(num, min, max);
-    return overflow && num !== clamped && throwRangeError(((entityName2, val2, min2, max2, choices2) => choices2 ? numberOutOfRange(entityName2, choices2[val2], choices2[min2], choices2[max2]) : numberOutOfRange(entityName2, val2, min2, max2))(entityName, num, min, max, choices)), clamped;
+  function clampEntity(entityName, num2, min, max, overflow, choices) {
+    const clamped = constrainToRange2(num2, min, max);
+    return overflow && num2 !== clamped && throwRangeError(((entityName2, val2, min2, max2, choices2) => choices2 ? numberOutOfRange(entityName2, choices2[val2], choices2[min2], choices2[max2]) : numberOutOfRange(entityName2, val2, min2, max2))(entityName, num2, min, max, choices)), clamped;
   }
   function memoize(generator, MapClass = Map, maxSize = 1e4) {
     const map = new MapClass();
@@ -2360,8 +2360,8 @@
   function parseInt0(s) {
     return void 0 === s ? 0 : parseInt(s);
   }
-  function padNumber(digits, num) {
-    return String(num).padStart(digits, "0");
+  function padNumber(digits, num2) {
+    return String(num2).padStart(digits, "0");
   }
   var padNumber2 = /* @__PURE__ */ bindArgs(padNumber, 2);
   function compareNumbers(a, b) {
@@ -2370,31 +2370,31 @@
   function compareBigInts(a, b) {
     return a < b ? -1 : a > b ? 1 : 0;
   }
-  function divFloorBigInt(num, denom) {
-    const whole = num / denom;
-    return num % denom < 0n ? whole - 1n : whole;
+  function divFloorBigInt(num2, denom) {
+    const whole = num2 / denom;
+    return num2 % denom < 0n ? whole - 1n : whole;
   }
-  function divModFloorBigInt(num, divisor) {
-    const quotient2 = divFloorBigInt(num, divisor);
-    return [quotient2, num - quotient2 * divisor];
+  function divModFloorBigInt(num2, divisor) {
+    const quotient2 = divFloorBigInt(num2, divisor);
+    return [quotient2, num2 - quotient2 * divisor];
   }
-  function divModFloor(num, divisor) {
-    return [Math.floor(num / divisor), modFloor(num, divisor)];
+  function divModFloor(num2, divisor) {
+    return [Math.floor(num2 / divisor), modFloor(num2, divisor)];
   }
-  function modFloor(num, divisor) {
-    return (num % divisor + divisor) % divisor;
+  function modFloor(num2, divisor) {
+    return (num2 % divisor + divisor) % divisor;
   }
-  function divTrunc(num, divisor) {
-    return Math.trunc(num / divisor) || 0;
+  function divTrunc(num2, divisor) {
+    return Math.trunc(num2 / divisor) || 0;
   }
-  function modTrunc(num, divisor) {
-    return num % divisor || 0;
+  function modTrunc(num2, divisor) {
+    return num2 % divisor || 0;
   }
   function fabricateNearHalfFraction(halfCompare, sign = 1) {
     return sign * (0.5 + halfCompare / 5);
   }
-  function hasHalf(num) {
-    return 0.5 === Math.abs(num % 1);
+  function hasHalf(num2) {
+    return 0.5 === Math.abs(num2 % 1);
   }
   var isoCalendarId = "iso8601";
   var gregoryCalendarId = "gregory";
@@ -2733,8 +2733,8 @@
   function requireType(typeName, arg, entityName = typeName) {
     return typeof arg !== typeName && throwTypeError(invalidEntity2(entityName, arg)), arg;
   }
-  function requireNumberIsInteger(num, entityName = "number") {
-    return Number.isInteger(num) || throwRangeError(((entityName2, num2) => `Non-integer ${entityName2}: ${num2}`)(entityName, num)), num || 0;
+  function requireNumberIsInteger(num2, entityName = "number") {
+    return Number.isInteger(num2) || throwRangeError(((entityName2, num3) => `Non-integer ${entityName2}: ${num3}`)(entityName, num2)), num2 || 0;
   }
   function toString(arg) {
     return "symbol" == typeof arg && throwTypeError("Cannot convert Symbol to string"), String(arg);
@@ -2800,7 +2800,7 @@
     halfExpand: 7,
     halfEven: 8
   };
-  var roundingModeFuncs = [Math.floor, (num) => hasHalf(num) ? Math.floor(num) : Math.round(num), Math.ceil, (num) => hasHalf(num) ? Math.ceil(num) : Math.round(num), Math.trunc, (num) => hasHalf(num) ? Math.trunc(num) || 0 : Math.round(num), (num) => num < 0 ? Math.floor(num) : Math.ceil(num), (num) => Math.sign(num) * Math.round(Math.abs(num)) || 0, (num) => hasHalf(num) ? (num = Math.trunc(num) || 0) + num % 2 : Math.round(num)];
+  var roundingModeFuncs = [Math.floor, (num2) => hasHalf(num2) ? Math.floor(num2) : Math.round(num2), Math.ceil, (num2) => hasHalf(num2) ? Math.ceil(num2) : Math.round(num2), Math.trunc, (num2) => hasHalf(num2) ? Math.trunc(num2) || 0 : Math.round(num2), (num2) => num2 < 0 ? Math.floor(num2) : Math.ceil(num2), (num2) => Math.sign(num2) * Math.round(Math.abs(num2)) || 0, (num2) => hasHalf(num2) ? (num2 = Math.trunc(num2) || 0) + num2 % 2 : Math.round(num2)];
   var directionMap = {
     previous: -1,
     next: 1
@@ -2919,11 +2919,11 @@
   function isoDateTimeAndOffsetToEpochNano(isoDateTime, offsetNano) {
     return checkEpochNanoInBounds(isoDateToEpochNano(isoDateTime) + BigInt(timeFieldsToNano(isoDateTime) - offsetNano));
   }
-  function roundNumberToInc(num, roundingInc, roundingMode) {
-    return roundWithMode(num / roundingInc, roundingMode) * roundingInc || 0;
+  function roundNumberToInc(num2, roundingInc, roundingMode) {
+    return roundWithMode(num2 / roundingInc, roundingMode) * roundingInc || 0;
   }
-  function roundWithMode(num, roundingMode) {
-    return roundingModeFuncs[roundingMode](num);
+  function roundWithMode(num2, roundingMode) {
+    return roundingModeFuncs[roundingMode](num2);
   }
   function totalRelativeUnit(wholeValue, sign, endEpochNano, moveValueToEpochNano) {
     const { me: startValue, _: epochNano0, ee: epochNano1 } = clampRelativeUnitValue(wholeValue, sign, moveValueToEpochNano, endEpochNano);
@@ -4014,8 +4014,8 @@
     let s = padNumber(9, totalNano);
     return s = void 0 === subsecDigits ? s.replace(trailingZerosRE, "") : s.slice(0, subsecDigits), s ? "." + s : "";
   }
-  function getSignStr(num) {
-    return num < 0 ? "-" : "+";
+  function getSignStr(num2) {
+    return num2 < 0 ? "-" : "+";
   }
   var icuRegExp = /^(AC|AE|AG|AR|AS|BE|BS|CA|CN|CS|CT|EA|EC|IE|IS|JS|MI|NE|NS|PL|PN|PR|PS|SS|VS)T$/;
   var badCharactersRegExp = /[^\w\/:+-]+/;
@@ -10158,9 +10158,9 @@
         return this.findInternal(parsha);
       }
       if (typeof parsha === "string") {
-        const num = parsha2id.get(parsha);
-        if (typeof num === "number") {
-          return this.find(num);
+        const num2 = parsha2id.get(parsha);
+        if (typeof num2 === "number") {
+          return this.find(num2);
         }
         if (parsha.includes("-")) {
           if (parsha === CHMPESACH || parsha === CHMSUKOT) {
@@ -10234,9 +10234,9 @@
           return this.find(p1 + 1);
         }
       } else {
-        const num = parsha2id.get(parsha);
-        if (num) {
-          const p1 = -num;
+        const num2 = parsha2id.get(parsha);
+        if (num2) {
+          const p1 = -num2;
           if (isValidDouble(p1)) {
             return this.find(p1);
           } else {
@@ -13088,8 +13088,8 @@
     const verse2 = p1[0] === p22[0] ? p22[1] : p22.join(":");
     return begin + "-" + verse2;
   }
-  function gematriyaNN(num) {
-    const s = gematriya(num);
+  function gematriyaNN(num2) {
+    const s = gematriya(num2);
     return s.replaceAll(/[׳״]/g, "");
   }
   function sefariaUrl(book, chapter) {
@@ -20288,11 +20288,11 @@
     renderVerses(locale) {
       const r = parseVerses(this.memo);
       const isHebrew = Locale.isHebrewLocale(locale);
-      const num = (s) => isHebrew ? s.split(":").map(gematriyaNN).join(":") : s;
+      const num2 = (s) => isHebrew ? s.split(":").map(gematriyaNN).join(":") : s;
       const book = (s) => Locale.gettext(s, locale) + " ";
-      let str = (r.book === this.daf.getName() ? "" : book(r.book)) + num(r.start);
+      let str = (r.book === this.daf.getName() ? "" : book(r.book)) + num2(r.start);
       if (r.end) {
-        str += "-" + (r.endBook ? book(r.endBook) : "") + num(r.end);
+        str += "-" + (r.endBook ? book(r.endBook) : "") + num2(r.end);
       }
       return str;
     }
@@ -21186,8 +21186,8 @@
       return book + ", " + Locale.gettext(reading.section, locale);
     }
     const chap = reading.chap;
-    const num = Locale.isHebrewLocale(locale) ? gematriyaNN(chap) : String(chap);
-    return book + " " + num;
+    const num2 = Locale.isHebrewLocale(locale) ? gematriyaNN(chap) : String(chap);
+    return book + " " + num2;
   }
   var TanyaYomiEvent = class extends DailyLearningEvent {
     reading;
@@ -21627,8 +21627,8 @@
   Locale.addTranslations("he-x-NoNikud", he_x_NoNikud_po_default);
 
   // ../sedarim/node_modules/@hebcal/leyning/dist/esm/format.js
-  function gematriya2(num) {
-    const str = gematriya(num);
+  function gematriya2(num2) {
+    const str = gematriya(num2);
     return str.replaceAll(/[׳״]/g, "");
   }
   function formatVerseToHebrew(chapVerse) {
@@ -21977,8 +21977,8 @@
     let end = start;
     const parts = [];
     for (let i = 0; i < nums.length; i++) {
-      const num = nums[i];
-      const aliyah = aliyot2[num];
+      const num2 = nums[i];
+      const aliyah = aliyot2[num2];
       if (i === nums.length - 1 && aliyah.k === start.k && !isChapVerseBefore(aliyah.b, start.b) && !isChapVerseBefore(end.e, aliyah.e)) {
         continue;
       }
@@ -23352,13 +23352,13 @@
     const raw = lookupParsha(parsha);
     const fullkriyah = {};
     const book = BOOK[raw.book];
-    for (const [num, src] of Object.entries(raw.fullkriyah)) {
+    for (const [num2, src] of Object.entries(raw.fullkriyah)) {
       const aliyah = { k: book, b: src[0], e: src[1] };
       if (src.length === 3) {
         aliyah.reason = src[2];
       }
       calculateNumVerses(aliyah);
-      fullkriyah[num] = aliyah;
+      fullkriyah[num2] = aliyah;
     }
     const name = parshaToString(parsha);
     const parshaNameArray = raw.combined ? [raw.p1, raw.p2] : [name];
@@ -23410,11 +23410,11 @@
     const book = BOOK[raw.book];
     const weekday = {};
     for (let i = 1; i <= 3; i++) {
-      const num = String(i);
-      const src = aliyot2[num];
+      const num2 = String(i);
+      const src = aliyot2[num2];
       const aliyah = { k: book, b: src[0], e: src[1] };
       calculateNumVerses(aliyah);
-      weekday[num] = aliyah;
+      weekday[num2] = aliyah;
     }
     return translateAliyahOrArray(weekday, language);
   }
@@ -23890,6 +23890,536 @@
       push(new HDate(20, months.TISHREI, hy + 1), "st-" + hy, "שמו״ת: להשלים הכול עד שמחת תורה", "וי״א עד שמיני עצרת, דהיינו בשמחת תורה, שאז משלימים הציבור (שו״ע או״ח רפ״ה, ד)");
     }
     return out;
+  }
+
+  // src/yashar.js
+  var D2 = `
+# Genesis, Bereshit
+Genesis 1:26|נעשה אדם בצלמנו|1
+Genesis 1:28|פרו ורבו בארץ ומלאו את הארץ|1
+Genesis 2:16|ויצום ויאמר אליהם מכל עץ הגן|2
+Genesis 2:21|לא טוב היות האדם לבדו|2
+Genesis 3:4|ויסת הנחש ויפתה את האשה|2
+Genesis 3:23|אלהים ביום ההוא מגן עדן|1
+Genesis 4:1|ותקרא את שם הבכור קין|2
+Genesis 4:3|ויבא קין מפרי האדמה|4
+Genesis 4:8|ויעבור הצאן על מקום החרישה|1
+Genesis 4:8|מי יבקש דמך ממני|2
+Genesis 4:8|ויקח את ברזל כלי המחרשה|1
+Genesis 4:8|ויהי אחרי כן וינחם קין|2
+Genesis 4:22|ותקרא את שמו תובל קין|1
+Genesis 4:23|ולמך זקן בא בימים|4
+Genesis 4:23|ויהי כאשר מת קין וילכו למך|2
+Genesis 4:23|ויאמר למך לנשיו עדה וצילה|3
+Genesis 4:26|וילכו בני האדם ויעבדו אלוקים אחרים|2
+Genesis 4:26|עליהם את מי נהר גיחון|1
+Genesis 5:22|ויתהלך חנוך את האלוקים אחרי|1
+Genesis 5:23|וימלוך חנוך על בני האדם בדבר|1
+Genesis 5:24|ויהי ביום השביעי ויעל חנוך|1
+Genesis 5:29|נחה האדמה ושקטה|2
+Genesis 6:2|ויעשו להם איש אלוקו ויגזלו|1
+Genesis 6:5|וירא אלוקים את כל הארץ והנה נשחתה|1
+Genesis 6:8|ונח מצא חן בעיני|1
+# Genesis, Noach
+Genesis 6:9|הנני נותן לכם מועד עשרים ומאת שנה|3
+Genesis 6:22|ויקם נח ויעש את התיבה|1
+Genesis 7:2|ונח יצא וישב לו תחת הפתח|5
+Genesis 7:10|ויהי לשבעת ימים בשנת שש מאות|2
+Genesis 7:17|ויקראו כולם אל נח לאמור פתח|3
+Genesis 7:17|ויגשו כל בני האדם לשבור התיבה|3
+Genesis 7:18|ותלך התיבה על פני המים|2
+Genesis 8:1|ויצעק על הדבר הזה|2
+Genesis 8:1|בקול נח ויזכרהו|1
+Genesis 8:16|לצאת, ויצאו כולם מן התיבה|1
+Genesis 9:1|פרו ורבו, ומלאו את כל הארץ|1
+Genesis 10:8|ותלד בן ויקראו את שמו נמרוד|3
+Genesis 10:9|ויגדל נמרוד ויהי בן עשרים שנה|2
+Genesis 10:10|וימלוך נמרוד בארץ על כל בני נח|1
+Genesis 11:4|הבה נבנה לנו עיר ובתוכה|1
+Genesis 11:4|ויהי כאשר תיפול לבנה מידם|1
+Genesis 11:7|ויהי מהיום ההוא והלאה שכחו|3
+Genesis 11:27|ויקרא תרח את שם בנו הנולד|1
+Genesis 11:28|ותרח לקח את אברם בנו בסתר|1
+Genesis 11:28|מבן שלוש שנים, וילך|1
+Genesis 11:28|ויהי כראות אברם את כל הדברים האלה ואת|2
+Genesis 11:28|ויאסרו את ידיהם ואת רגליהם בחבלי|4
+Genesis 11:29|ויקחו נחור ואברם אחיו להם נשים|2
+Genesis 11:31|קומו ונלכה כולנו יחד ארצה כנען|1
+# Genesis, Lech Lecha
+Genesis 12:4|ויקם אברם ויקח את שרי אישתו|2
+Genesis 12:10|רעב כבד בכל ארץ כנען|1
+Genesis 12:11|ויתהלכו אברם ושרי אשתו על שפת|3
+Genesis 12:14|אך לקח את שרי ויתנה בתיבה|1
+Genesis 12:14|ויאמר אברם התיבה הזאת לא תפתח|3
+Genesis 12:17|מלאך להציל את שרי|1
+Genesis 12:17|והמלך ניגש לדבר את שרי|1
+Genesis 12:20|ויקח המלך גם את נערה אחת|2
+Genesis 13:1|ויקם אברם ויעל ממצרים|1
+Genesis 13:7|ויריבו רועי מקנה לוט|2
+Genesis 13:9|היפרד נא מעליי|1
+Genesis 13:11|וילך לוט מעם אברם|1
+Genesis 14:1|בעת ההיא שלח כדרלעמר|1
+Genesis 14:12|וגם את לוט בן אחי אברם לקחו|4
+Genesis 14:18|וגם אדוני צדק מלך ירושלם|2
+Genesis 14:22|ויען אברם את מלכי סדום|1
+Genesis 15:1|אל אברם עוד בחברון|1
+Genesis 15:7|ונתתי לזרעך את כל הארצות|1
+Genesis 16:3|ותיקח את הגר שפחתה אשר נתן|2
+Genesis 16:4|ותקרא הגר כי הרתה|1
+Genesis 16:6|ותענה שרי, ותברח|3
+Genesis 16:15|ויהי מקץ ימים ותלד הגר|2
+Genesis 17:2|ואתנה בריתי ביני|1
+Genesis 17:10|וזאת הברית אשר נתתי|2
+Genesis 17:23|ויקם אברהם ויעש את כל אשר ציוה|2
+# Genesis, Vayera
+Genesis 18:1|באלוני ממרא, וישלח אליו שלושה|2
+Genesis 18:10|ויאמרו אליו שוב אשוב|1
+Genesis 18:20|כל אנשי סדום ועמורה וכל חמשת הערים|2
+Genesis 18:20|והיה כבוא אביון אל ארצם|3
+Genesis 18:21|ותרא פלטית בת לוט את האיש|2
+Genesis 18:21|ויבערו את האש ברחוב העיר|1
+Genesis 19:1|ויקומו המלאכים ההם מפתח אוהל|4
+Genesis 19:24|על סדום ועמורה ועל כל הערים האל גפרית|3
+Genesis 19:28|וישקף וירא והנה עלה עשן|1
+Genesis 19:30|וינוס לוט ושתי בנותיו|1
+Genesis 20:1|ויהי בעת ההיא ויסע אברהם מאלוני ממרא|1
+Genesis 20:2|וישלח אבימלך את שריו ויקחו|1
+Genesis 20:3|ויחלום והנה מלאך|1
+Genesis 20:14|ויקח אבימלך צאן ובקר ועבדים|1
+Genesis 20:17|ויתפלל אברהם בעד אבימלך|1
+Genesis 21:1|ויפקוד אלוקים את שרה|3
+Genesis 21:8|ויעש אברהם משתה גדול ביום הגמל|2
+Genesis 21:9|וירא ישמעאל את יצחק יושב לנגדו|4
+Genesis 21:14|ותלך לה הגר עם בנה|1
+Genesis 21:25|ויגזלו להם את הבאר הגדול|1
+Genesis 21:28|ויקח אברהם שבע כבשות|3
+Genesis 21:33|ויטע אברהם אשל גדול|3
+Genesis 22:1|ויתפאר ישמעאל על יצחק|2
+Genesis 22:1|קח נא את יצחק והעלהו לפניי עולה|1
+Genesis 22:2|ולך לך אל ארץ המוריה|1
+Genesis 22:3|ויהי בלכת אברהם עם יצחק בנו בדרך|2
+Genesis 22:4|ויהי ביום השלישי וישא אברהם|2
+Genesis 22:9|ויאמר יצחק אל אביו אבי קשרני|1
+Genesis 22:9|ויהי לב אברהם ויצחק שמח|1
+Genesis 22:12|אל תשלח ידך אל הנער|2
+Genesis 23:1|שקר דברתי אלייך|2
+Genesis 23:2|וילכו אברהם ויצחק אליה חברונה|2
+# Genesis, Chayei Sara
+Genesis 23:16|וישקול אברהם לעפרון ארבע מאות|1
+Genesis 23:19|ויקבור אברהם את שרה בכבוד|2
+Genesis 24:1|ויעברו ימי בכיתה|1
+Genesis 24:2|אז קרא אברהם אל אליעזר|3
+Genesis 24:10|ויקם אליעזר ויקח עשרה גמלים|2
+Genesis 24:12|ויתפלל אליעזר עבד אברהם|3
+Genesis 24:33|ויספר להם אליעזר את כל|2
+Genesis 24:54|ויקם אליעזר בבוקר הוא|2
+Genesis 24:67|ויקח יצחק את רבקה ותהי|2
+Genesis 25:1|ויוסף ויקח אישה אחרת לעת|1
+Genesis 25:12|ואחר לקח ישמעאל אישה מארץ כנען|2
+Genesis 25:18|וילכו וישכנו אצל מדבר פארן|1
+# Genesis, Toldot
+Genesis 25:5|ויתן אברהם את כל אשר לו אל יצחק|1
+Genesis 25:8|וימת ויאסף אל עמיו בשיבה|1
+Genesis 25:8|ולא קם עוד ירא אלוקים כאברהם|1
+Genesis 25:21|ותאמר רבקה אל יצחק הלא שמעתי|2
+Genesis 25:21|וישמע יצחק אל דברי אישתו, ויקומו|2
+Genesis 25:22|ויהי בשבעה חודשים ויתרוצצו|1
+Genesis 25:23|שני ילדים בבטנך|1
+Genesis 25:27|ויהי עשו איש מחשבות ומרמות|2
+Genesis 25:29|ויתחבא עשו אל נמרוד ויארוב|1
+Genesis 25:29|ויקם עליו עשו פתאום מהמארב|1
+Genesis 25:29|ויקח עשו את בגדי נמרוד|1
+Genesis 25:32|וירא עשו כי קצרה נפשו למות|3
+Genesis 26:1|על הארץ בשנה ההיא רעב|3
+Genesis 26:7|ויהי כבוא יצחק גררה|2
+Genesis 26:8|וישקף אבימלך בעד החלון|1
+Genesis 26:9|ויאמר המלך אל יצחק, מה הדבר|1
+Genesis 26:12|ויזרע יצחק בארץ ההיא|2
+Genesis 26:17|קום צא מן המקום הזה ושוב אל ארצך|2
+Genesis 26:28|כי זכר אבימלך את השבועה|1
+Genesis 26:34|בת איש כנעני, ושמה יהודית|2
+Genesis 27:1|ועיניו כבדו מזוקן|3
+Genesis 27:14|וימהר יעקב ויעש כאשר ציותה|1
+Genesis 27:18|ויאמר יצחק אל יעקב מי אתה|1
+Genesis 27:30|ויקם יצחק ויאכל וישת|1
+Genesis 27:36|ויאמר עשו הכי קרא יעקב שמו|1
+Genesis 27:41|ימי אבי קרבו למות|1
+Genesis 27:43|קום ברח לך חרנה|2
+Genesis 28:1|ויקרא יצחק אל יעקב ויצוהו|1
+Genesis 28:5|ויהי בצאת יעקב ללכת חרנה|2
+Genesis 28:5|הנה כל אשר לי ואשר נתנו|3
+Genesis 28:9|בעת ההיא בראות עשו כי ברך|1
+# Genesis, Vayetzei
+Genesis 28:10|ויצא יעקב וילך אל דרכו חרנה|3
+Genesis 28:16|וייקץ יעקב משנתו|1
+Genesis 29:1|ויקם יעקב מן המקום ההוא שמח|1
+Genesis 29:10|וירא יעקב את רחל בת לבן|3
+Genesis 29:18|ויאמר יעקב אל לבן אעבדך|1
+Genesis 29:23|ויכבה לבן את כל הנרות|1
+Genesis 29:23|ויצחקו לפני יעקב בלילה|2
+Genesis 29:25|ויהי הבוקר ויאר היום|2
+Genesis 29:26|ויען לבן את יעקב לאמור|3
+Genesis 29:31|כי שנואה לאה ויפתח|2
+Genesis 30:1|ותהי רחל עקרה בעת ההיא|3
+Genesis 30:22|ותתפלל רחל אל|2
+Genesis 30:22|וישמע אלוקים בקול רחל|3
+Genesis 30:25|בעת ההיא שלחה רבקה|2
+Genesis 30:31|זה הדבר אשר תיתן לי בשכרי|1
+Genesis 30:43|ויעש יעקב כן אל צאן לבן|1
+Genesis 31:3|בימים ההם מקץ שש שנים|1
+Genesis 31:17|ויקם יעקב בעת ההיא וישא|2
+Genesis 31:19|ותגנוב רחל את התרפים ההם|1
+Genesis 31:23|ויקם לבן בעת ההיא|1
+Genesis 31:33|ויבקש לבן את התרפים, וימשש|1
+Genesis 31:44|לכה נכרתה יחד ברית|3
+Genesis 32:1|וישכם לבן ויקם בבוקר|2
+Genesis 32:2|ותמהר ותשלח רבקה אנשים|3
+# Genesis, Vayishlach
+Genesis 32:7|וישובו המלאכים ויבואו אל יעקב|1
+Genesis 32:12|הצילני נא גם מיד עשו|1
+Genesis 32:8|ויחץ את העם אשר איתו|1
+Genesis 32:14|שלושה מלאכים ממלאכי מרום|2
+Genesis 32:14|וירא עשו את כל הרעה|2
+Genesis 32:17|ויתנם ביד עשרה מעבדיו|2
+Genesis 32:25|ויהי כאשר העביר את כל אשר לו|2
+Genesis 32:32|ויעקב עבר את הנחל בעלות|2
+Genesis 33:4|וירא עשו את יעקב רץ|1
+Genesis 33:5|ויאמר עשו אל יעקב מי אלה|2
+Genesis 33:11|ויקח עשו את המנחה ההיא|1
+Genesis 33:14|ויעקב אמר כדבר הזה אל עשו|2
+Genesis 33:18|ויסע יעקב מגבול הארץ|3
+Genesis 34:1|ויהי בצאתן ותצאן רחל ולאה|2
+Genesis 34:2|וירא שכם את דינה בת יעקב, ויהי|2
+Genesis 34:13|ויענו שמעון ולוי את חמור ואת שכם|1
+Genesis 34:24|וימולו להם כל זכר|1
+Genesis 34:25|וישבעו שמעון ולוי|1
+Genesis 34:26|ואת חמור ואת שכם בנו הרגו|1
+Genesis 34:30|ויקצוף עליהם יעקב מאוד|1
+Genesis 34:31|ולמה תחריש אתה|1
+Genesis 35:1|קום עלה בית אל ושב שם|2
+Genesis 35:5|וימלא לבבם פחד ויראה|1
+Genesis 35:8|מתה דבורה בת עוץ|2
+Genesis 35:16|וילכו בדרך ויהי עוד|2
+Genesis 35:18|ויקרא יעקב את שם בנו הנולד|1
+Genesis 35:22|ויהי אחרי מות רחל, ויתן|4
+Genesis 35:27|ויסע יעקב ובניו וכל אשר לו ויבוא|1
+Genesis 36:6|ועשו אחיו ובניו וכל אשר לו|1
+Genesis 36:22|היא תמנע אשר באה|1
+Genesis 36:24|הוא ענה אשר מצא את הימים|1
+Genesis 36:24|ויהי היום ויוליכם אל מדבר|2
+Genesis 36:24|ויבואו החיות האלה ויעלו|3
+# Genesis, Vayeshev
+Genesis 35:29|ויגוע וימת ויאסף אל עמיו|2
+Genesis 35:29|ויקברו יעקב ועשו את יצחק|2
+Genesis 37:3|וגם יעקב אביו אהב|3
+Genesis 37:6|חלום חלמתי והנה כולנו|2
+Genesis 37:10|ויגער יעקב ביוסף|3
+Genesis 37:13|ויקרא יעקב אל יוסף בנו ויצוהו|1
+Genesis 37:15|וימצאהו מלאך|3
+Genesis 37:19|הנה בעל החלומות בא|4
+Genesis 37:24|ויקחוהו וישליכו אותו הבורה|2
+Genesis 37:25|וישמעו כל אחיו את צעקתו|1
+Genesis 37:28|וימכרו אליהם את יוסף|1
+Genesis 37:28|וימכרו המדינים את יוסף לישמעאלים|1
+Genesis 37:28|וימהר וירץ יוסף אל קבר אמו|1
+Genesis 37:28|ועתה בני יוסף בני חכה|2
+Genesis 37:29|ויקרע ראובן את בגדיו|1
+Genesis 37:31|וימהרו ויקחו את כתונת יוסף|2
+Genesis 37:33|וירא יעקב את כתונת יוסף|2
+Genesis 38:1|ויט עד איש עדולמי|2
+Genesis 38:11|ויהי כאשר מת אונן|2
+Genesis 38:13|ותשמע תמר כי עלה יהודה|2
+Genesis 38:27|ויהי בעת לידתה|2
+Genesis 39:1|וישקול פוטיפר אל המדנים|1
+Genesis 39:4|ויקח פוטיפר את יוסף ויביאהו|3
+Genesis 39:7|ותיתן בידם אתרוגים|3
+Genesis 39:8|הן אדוני לא ידע איתי|2
+Genesis 39:11|ויהי בצאת המצריים אל היאור|2
+Genesis 39:12|והיא תפשה את בגדו ממול|2
+Genesis 39:20|את פי הילד, וידבר|2
+Genesis 39:20|והיה אם מלפני הבגד|2
+Genesis 39:20|ויקח את יוסף ויתנהו אל בית הסוהר|1
+Genesis 40:1|וימצאו שרי פרעה זבובים|1
+Genesis 40:3|בשנה העשירית למאסר|3
+Genesis 40:23|ושר המשקים אשר פתר לו|2
+# Genesis, Miketz
+Genesis 41:1|בעת ההיא ופרעה מלך מצרים יושב|1
+Genesis 41:8|שבע בנות יולדו לך|1
+Genesis 41:8|שבע ערים תבנה|1
+Genesis 41:8|כי לא פתרו את החלומות על נכון|1
+Genesis 41:9|ויהי אחרי כן ויבוא מירוד|1
+Genesis 41:14|ויריצוהו מן הבור|1
+Genesis 41:15|ופותר אין לפתור אותו|1
+Genesis 41:26|שבע הפרות ושבע השיבולים הטובות|3
+Genesis 41:32|זה לך אות על כל דבריי|3
+Genesis 41:37|ותלד המלכה בן ביום ההוא|2
+Genesis 41:39|אשר לא ימלוך איש במצרים ולא משנה|1
+Genesis 41:39|את יוסף וילמדהו כל לשון|1
+Genesis 41:42|וילבש המלך את יוסף לבוש|2
+Genesis 41:43|ברוך מקים מעפר|1
+Genesis 41:45|וישלח המלך אל פוטיפרע|1
+Genesis 41:48|והביא עמו עפר שדהו|1
+Genesis 41:54|ותבואנה אחריהם שבע שני הרעב|1
+Genesis 41:55|וימצאו את כל האוכל אשר באוצרותיהם|1
+Genesis 42:3|כל איש אשר יבוא לשבור אוכל אל|2
+Genesis 42:5|ויהי בקרבם מצרימה ויתפרדו|1
+Genesis 42:7|וירא יוסף את אחיו ויכירם|1
+Genesis 42:24|ויקם מנשה בן יוסף ויגש|1
+Genesis 42:24|אין זאת כי אם מכת בית אבי|1
+Genesis 42:37|ויאמר ראובן אל אביו, את שני|1
+Genesis 43:2|ויבואו ילדי בני יעקב יחד|1
+Genesis 43:8|תנה הנער בידי ונקומה|2
+Genesis 43:11|מאת עבדך יעקב בן יצחק|1
+Genesis 43:23|ויאמר שמעון אל אחיו, טובה רבה|2
+Genesis 43:26|ויקרא יוסף את הספר ויכר|1
+Genesis 43:33|ידעתי בגביע הזה כי ראובן|2
+Genesis 43:34|ויוציא להם יוסף יין|1
+Genesis 44:1|אני הוא יוסף אחיך|2
+Genesis 44:6|ויקם פקיד יוסף וירדפם|1
+Genesis 44:11|וימהרו ויורידו איש את שקו|2
+Genesis 44:16|מה נאמר לאדוני מה נדבר|1
+# Genesis, Vayigash
+Genesis 44:18|ויגש אליו יהודה וישבור|1
+Genesis 44:18|ועתה ישמע נא המלך את דברי|1
+Genesis 44:20|ולמה עזבתם את אחיכם ותמכרו|1
+Genesis 44:31|ותהי לפניו במקום ההוא אבן|2
+Genesis 44:32|אנוכי ערבתי את הנער|1
+Genesis 45:3|למה תראו כה וכה|2
+Genesis 45:3|ויבהלו אחיו ממנו בשמעם|2
+Genesis 45:16|והקול נשמע בית פרעה|1
+Genesis 45:18|להביא את כל אשר להם ויבואו|1
+Genesis 45:22|ויתן לכל אחד מאחיו חליפות|2
+Genesis 45:24|אל תרגזו בדרך|1
+Genesis 45:26|וימצאו את שרח בת אשר|1
+Genesis 45:26|ותיטיב הכינור ותנגן|1
+Genesis 45:27|בתי אל ימשול מות בך|1
+Genesis 45:27|התבשר כי יוסף אחינו|1
+Genesis 45:28|רב לי אשר עוד יוסף בני חי|1
+Genesis 46:3|קום רד מצרימה עם כל ביתך|1
+Genesis 46:5|ויקם יעקב ובניו וכל ביתו ויצאו|1
+Genesis 46:28|וישלח יעקב את יהודה לפניו|1
+Genesis 46:29|ויהי כאשר קרב יוסף אל אביו|1
+Genesis 46:29|והנה יעקב רץ וימהר|3
+Genesis 47:2|ויקח מאחיו את ראובן|1
+Genesis 47:7|ואחרי כן הביא יוסף את אביו|1
+Genesis 47:12|ויכלכל יוסף את אביו ואת אחיו|2
+Genesis 47:14|וילקט יוסף את כל הכסף|1
+Genesis 47:20|ויקן יוסף את מצרים|2
+Genesis 47:27|וישבו יעקב ובניו בארץ מצרים בארץ גושן|1
+# Genesis, Vayechi
+Genesis 47:28|ויחי יעקב בארץ מצרים שבע עשרה|5
+Genesis 48:10|קראו לי לכל בניכם|2
+Genesis 49:1|ויהי ממחרת ויקרא יעקב עוד|2
+Genesis 49:8|ידעתי בני כי גביר לאחיך|2
+Genesis 49:22|ואתה יוסף בני שא נא|1
+Genesis 49:29|יהודה יששכר וזבולון ישאו|4
+Genesis 49:29|ואתם בניי כבדו איש|1
+Genesis 49:33|ויכל יעקב לצוות את בניו ויאסוף|1
+Genesis 50:4|ויאמר יוסף אל פרעה אעלה|2
+Genesis 50:10|ויבואו עד גורן האטד|1
+Genesis 50:11|ויקחו גם המה וישימו את כתריהם|1
+Genesis 50:13|לא יקבר יעקב בה|1
+Genesis 50:13|ונפתלי קל ברגליו|1
+Genesis 50:13|ויהי בהבינו הדברים אשר|2
+Genesis 50:13|ויקברו בני יעקב את יעקב אביהם|1
+Genesis 50:22|ויוסף מלך על כל הארץ בעת|1
+# Exodus
+Genesis 50:24|ויאמר יוסף אל אחיו ואל כל בית אביו|3
+Genesis 50:26|ויהי אחרי כן וימת יוסף|2
+Genesis 50:26|וישימו את יוסף בארון|1
+Exodus 1:1|וישבו יוסף וכל אחיו במצרים לבטח|1
+Exodus 1:1|ויהי אחרי מות לוי כאשר ראו|1
+Exodus 1:8|ויקם דור אחר תחתם|1
+Exodus 1:9|הנה עם בני ישראל רב ועצום ממנו|1
+Exodus 1:10|כי אם ירבו בני ישראל בארץ והיו לנו לשטן|1
+Exodus 1:11|ויבנו בני ישראל את פיתום|1
+Exodus 1:14|וימררו המצרים את חיי בני ישראל|1
+Exodus 1:12|אך כאשר יענו אותם|1
+Exodus 1:15|וישלח פרעה ויקרא למיילדות|3
+Exodus 1:17|ותיראן המיילדות|1
+Exodus 1:18|ויוגד למלך את הדבר הזה וישלח ויקרא למיילדות|3
+Exodus 1:20|והמיילדות יצאו מלפני פרעה|1
+Exodus 1:22|אין זה כי אם רעה גדולה אשר תצמח|2
+Exodus 1:22|כל זכר היולד לעברים מהיום הזה|1
+Exodus 2:1|ותהי רוח אלוקים על מרים|2
+Exodus 2:2|ויהי מקצה שבעה חודשים לעת הרותה|2
+Exodus 2:3|ותמהר האישה טרם בוא השוטרים|2
+Exodus 2:5|ותרד גם בתיה בת פרעה|3
+Exodus 2:7|ותאמר אל בת פרעה, האלך|4
+Exodus 2:11|ינתן נא לעבדיך בני ישראל|1
+Exodus 2:11|כה אמר המלך עשו מלאכתכם ועבודתכם|1
+Exodus 2:12|ויהי כשמוע משה את הדבר הרע הזה|1
+Exodus 2:13|ויהי כיום השני ויצא משה|2
+Exodus 2:15|וישמע פרעה את הדבר הזה ויצו להרוג|1
+Exodus 2:15|וימלוך משה על כל בני כוש ביום ההוא|1
+Exodus 2:15|וילך משה מדינה כי ירא|3
+Exodus 2:21|ויהי כראות רעואל את המטה ביד משה|1
+Exodus 2:24|וישמע אלוקים את קול בני ישראל ואת נאקתם|1
+Exodus 3:1|ובימים ההם ומשה היה רועה|5
+Exodus 4:2|והמטה הזה, הוא המטה הנברא|1
+Exodus 4:17|לעשות אותות ומופתים במצרים לעיני|1
+Exodus 4:18|ויאמר לו יתרו לך לשלום|1
+Exodus 4:20|ויקם משה ללכת מצרימה|3
+Exodus 4:25|ותמהר ציפורה ותיקח|1
+Exodus 4:27|לך נא לקראת משה המדברה|1
+Exodus 4:29|ומשה ואהרון באו מצרימה אל עדת|1
+Exodus 5:1|ויהי בבואם אל שער המלך ושני כפירי|2
+Exodus 5:2|ויהי בהקרא ספר אלילי|2
+Exodus 5:2|ויפן פרעה אל משה ואל אהרון|1
+Exodus 5:6|ויגרש אותם מלפניו|1
+Exodus 5:22|למה הרעות לעמך|2
+Exodus 6:2|שנתיים ימים ויוסף|1
+Exodus 6:20|איש היה בארץ מצרים מזרע לוי|4
+Exodus 6:29|וילך משה ויבוא בית פרעה וידבר אליו|1
+Exodus 7:10|וימהר אהרון וישלך את המטה|3
+Exodus 7:12|ויהי בשובם למטות ויבלע|1
+Exodus 7:20|ביד אהרון, ויהפוך|3
+Exodus 8:2|וישרוץ כל מימיהם צפרדעים|2
+Exodus 8:13|את עפרם לכינים|2
+Exodus 8:20|את כל חית השדה, ויבואו וישחיתו|1
+Exodus 8:20|ויהי בהיחבא מצרים מפני הערוב|5
+Exodus 9:6|וישלח אלוקים את הדבר, ויבוא|3
+Exodus 9:10|וישלח אלוקים דלקת אש|1
+Exodus 9:23|ברד כבד מאוד, ויך|3
+Exodus 10:2|ולמען דעת האותות והמופתים הנוראים|1
+Exodus 10:13|ויבא ארבה כבד מצרימה|3
+Exodus 10:22|וישלח אלוקים חושך במצרים|1
+Exodus 10:23|והחושך חזק מאוד במצרים|2
+Exodus 11:4|ויעבור ימי החושך|1
+Exodus 12:28|כן עשו בלילה ההוא|1
+Exodus 12:29|ויהי בחצי הלילה ויצא|2
+Exodus 12:30|ותצא בתיה בת פרעה עם המלך|4
+Exodus 12:31|קומו וקחו את אחיכם כל בני ישראל|1
+Exodus 12:35|וישאלו בני ישראל ממצרים כלי כסף|1
+Exodus 12:37|ויסעו בני ישראל מרעמסס סוכותה|3
+Exodus 13:17|ויערכו האנשים האלה את בני אפרים מלחמה|3
+Exodus 13:19|וימהר משה ויקם וילך אל נחל מצרים|2
+Exodus 14:5|ויהי ביום השלישי אחרי קבור מצרים|2
+Exodus 14:5|וישמע פרעה את הדבר הזה ויהפך לבבו|1
+Exodus 14:6|ויקם פרעה ויאסור מרכבתו|2
+Exodus 14:10|וישאו בני ישראל את עיניהם ויראו והנה כל מצרים|1
+Exodus 14:13|הראש האחת בני ראובן|8
+Exodus 14:15|מה תצעק אליי|4
+Exodus 14:28|ויהי בבוא בני ישראל הימה|4
+Exodus 15:1|אז ישיר משה ובני ישראל|1
+Exodus 15:23|ויסעו בני ישראל ויחנו במרה|2
+Exodus 15:27|ויסעו ממרה ויבואו אילימה|2
+Exodus 16:15|את המן אל בני ישראל לאכול|2
+Exodus 17:8|ויבוא עליהם עמלק בן אליפז|4
+Exodus 17:14|כתוב לך את הדבר הזה זיכרון|2
+Exodus 18:1|בעת ההיא בא רעואל המדיני חותן משה|4
+Exodus 19:1|ויסעו בני ישראל מרפידים ויחנו במדבר סיני|1
+Exodus 20:1|ויהי בחודש השלישי לצאת בני ישראל|2
+Exodus 24:16|על הר סיני ויקרא אל משה|2
+Exodus 25:8|משכן לשכן שמו בתוכם|1
+Exodus 31:18|את עשרת הדברים אשר ציוה את בני ישראל|1
+Exodus 32:1|ובני ישראל ראו כי בושש משה|3
+Exodus 32:7|לך רד כי שחת העם|3
+Exodus 32:19|ויהי כאשר קרב משה אל המחנה|2
+Exodus 32:30|אולי אכפרה בעד חטאתכם|3
+Exodus 34:1|לפסול שני לוחות אבנים להעלותם|2
+Exodus 34:28|וירד משה מן ההר ושני לוחות בידו|3
+Exodus 35:4|ויגד משה אל בני ישראל את דברי|1
+Exodus 35:21|ויקומו כל העם כאיש אחד|2
+Exodus 36:4|ויבואו כל החכמים העושים במלאכה|1
+Exodus 36:8|ויעשו כל חכם לב את המשכן|1
+Exodus 39:32|ותכל כל עבודת משכן|1
+Exodus 39:33|ויביאו את המשכן אל משה|2
+Deuteronomy 25:17|זכור את אשר עשה לך עמלק|3
+# Leviticus
+Exodus 40:17|ויהי ביום השמיני באחד לחודש|2
+Leviticus 8:6|ויהי בחודש השנים עשר|1
+Leviticus 8:33|פתח אוהל מועד תשבו|2
+Leviticus 9:2|ויקרא משה אל אהרון ואל בניו ויקריבו|1
+Leviticus 10:1|לקחו שני בני אהרון נדב|1
+Numbers 7:1|אז החלו נשיאי בני ישראל|2
+Numbers 7:84|ככה יעשו יום יום שנים עשר נשיאי|1
+Numbers 9:2|ויצו משה את בני ישראל לעשות הפסח|3
+# Numbers
+Numbers 1:1|ובחודש השני באחד לחודש|3
+Numbers 1:46|ויהיו כל פקידי בני ישראל|2
+Numbers 3:39|ומספר כל זכר לבני ישראל|2
+Numbers 10:11|ובעשרים יום לחודש נעלה הענן|1
+Numbers 11:4|בעת ההיא נסעו בני ישראל למסעיהם|2
+Numbers 11:33|ויך בהם מכה רבה, ויקברו|2
+Numbers 12:10|ויהי בהיות בני ישראל בחצרות|2
+Numbers 13:2|לשלח שנים עשר אנשים מבני ישראל|2
+Numbers 13:25|ויבואו אל משה ואל אהרון מקץ ארבעים יום|2
+Numbers 14:6|ויהושע בן נון וכלב בן יפונה היו|3
+Numbers 14:22|את תלונות בני ישראל ויקצוף|1
+Numbers 14:29|אם לא במדבר הזה יתמו|2
+Numbers 16:1|לקח קורח בן יצהר|1
+Numbers 16:32|ותפתח הארץ את פיה ותבלע|1
+Numbers 20:1|ויבואו כל העדה מדבר צין|2
+Numbers 20:14|שלח משה מלאכים אל הדד|3
+Numbers 20:24|אמור אל אהרון אחיך יאסף|3
+Numbers 21:1|וישמע הכנעני מלך ערד|1
+Numbers 21:2|וידר ישראל נדר לאמור|2
+Numbers 21:10|ויסעו בני ישראל מהר ההר ויחנו באובות|2
+Numbers 21:21|וישלחו בני ישראל מלאכים אל סיחון|3
+Numbers 21:33|ויאמר עוג בלבו|3
+Numbers 21:35|וירד אליו משה עם מתי מספר|1
+Numbers 22:3|ויקץ מואב מפני בני ישראל|1
+Numbers 22:5|וישמעו זקני מואב את הדבר הזה וייטב|3
+Numbers 22:12|לא תאור את העם|1
+Numbers 22:41|ויסת בלק בלעם לקלל|1
+Numbers 24:25|וירא בלק כי לא שמע בלעם|1
+Numbers 25:1|ויהי בשבת בני ישראל בנחל השיטים|1
+Numbers 25:7|וירא פנחס בן אלעזר|2
+Numbers 26:2|שאו את כל ראש עדת בני ישראל|1
+Numbers 26:64|ובאלה לא היה איש מפקודי|2
+Numbers 31:2|לנקום מאת מדין את נקמת אחיהם|4
+Numbers 31:13|ויצאו משה ואלעזר וכל נשיאי העדה|1
+Numbers 31:27|ויחצו את כל שלל מדין|2
+Numbers 32:33|ויקחו בני ישראל את ארץ שני מלכי|1
+Numbers 33:38|ויעל אהרון כדבר|2
+Deuteronomy 1:22|לשלח שנים עשר אנשים מבני ישראל|2
+Deuteronomy 2:5|אל תתגר מלחמה בבני עשו|2
+Deuteronomy 2:33|את סיחון מלך האמורי ביד ישראל|1
+Deuteronomy 3:1|ויצא עוג מלך הבשן לקראת ישראל|1
+# Deuteronomy
+Deuteronomy 31:7|חזק ואמץ כי אתה תנחיל|1
+Deuteronomy 31:14|הן קרבו ימיך למות|2
+Deuteronomy 32:49|עלה אל ער העברים|1
+Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
+`;
+  var BASE = "Sefer HaYashar (midrash), Book of ";
+  var num = (v) => {
+    const [c, n] = v.split(":").map(Number);
+    return c * 1e3 + n;
+  };
+  var LIST = [];
+  {
+    let sec = "";
+    for (const l of D2.trim().split("\n")) {
+      if (l[0] === "#") {
+        sec = BASE + l.slice(2);
+        continue;
+      }
+      const [r, q, n] = l.split("|"), [k, v] = r.split(" ");
+      LIST.push({ sec, k, v: num(v), r, q, n: +n });
+    }
+  }
+  var reka = (a) => LIST.filter((x) => x.k === a.k && x.v >= num(a.b) && x.v <= num(a.e));
+  var allReka = () => LIST;
+  var MK = /[\u0591-\u05C7]/;
+  function cut(full, { q, n }) {
+    let s = "";
+    const at = [];
+    for (let i2 = 0; i2 < full.length; i2++) if (!MK.test(full[i2])) {
+      s += full[i2];
+      at.push(i2);
+    }
+    const i = s.indexOf(q);
+    if (i < 0) return null;
+    const stop = (c) => c === "." || c === ":" || c === "\n";
+    let a = i, z = i;
+    while (a > 0 && !stop(s[a - 1])) a--;
+    for (let k = 0; k < n && z < s.length; k++) {
+      while (z < s.length && !stop(s[z])) z++;
+      if (k < n - 1) while (z < s.length && (stop(s[z]) || s[z] === " ")) z++;
+    }
+    return { t: full.slice(at[a], (at[z] ?? full.length - 1) + 1).replace(/\s*\n\s*/g, " ").trim(), a, z, dup: s.indexOf(q, i + 1) >= 0 };
   }
 
   // src/app.js
@@ -24439,11 +24969,37 @@ ${invLink(c)}`;
     put2("books", { ...b, pos: i });
     return openText({ ref: u.ref, n: b.he + ", " + u.name, b: b.id, i, g });
   }
+  var YS = {};
+  var yText = async (sec) => YS[sec] ??= (await text(sec)).text.flat(9).map(plain).filter(Boolean).join("\n");
+  async function loadReka(a) {
+    const o = [];
+    let last;
+    for (const x of reka(a)) {
+      const c = cut(await yText(x.sec), x);
+      if (!c) continue;
+      if (last && last.sec === x.sec && c.a < last.z && c.a >= last.a) continue;
+      o.push(c.t);
+      last = { sec: x.sec, a: c.a, z: c.z };
+    }
+    return o;
+  }
+  function vReka(v) {
+    const l = reka(v.a), s = sets2();
+    if (s.reka === false) return btn("rekat", "להציג רקע מספר הישר", "lnk");
+    if (!l.length) return '<p class="mut">לעלייה הזאת לא נבחר קטע רקע מספר הישר.</p>';
+    return `<div class="rk"><div class="hd"><h2>רקע: ספר הישר</h2>${btn("rekat", "הסתרה", "lnk")}</div>${!v.rk ? '<p class="load">טוען את הרקע…</p>' : v.rk.length ? `<div style="font-size:${Math.max(17, s.font - 4)}px">${v.rk.map((t) => `<p>${esc2(t)}</p>`).join('<span class="gap" aria-label="דילוג">…</span>')}</div><p class="src">קטעים נבחרים כלשונם, ולא הנוסח המלא. ספר הישר הוא מדרש, ולא פשט. דפוס ליוורנו 1870, ספריא.</p>${btn("read", "לנוסח המלא", "lnk", `data-r="${esc2(l[0].sec)}" data-n="ספר הישר"`)}` : '<p class="mut">הרקע לא נטען. כדאי לבדוק את החיבור.</p>'}</div>`;
+  }
   async function openSmt(p, i) {
     const a = aliyot(p.names)[i - 1], r = a.b.replace(":", ".") + "-" + a.e.replace(":", ".");
     view = { k: "smt", p, i, a, load: 1 };
     render();
     const me = view;
+    if (sets2().reka !== false && !HOSTED && reka(a).length) loadReka(a).catch(() => []).then((rk) => {
+      if (view?.k === "smt" && view.p === p && view.i === i) {
+        view.rk = me.rk = rk;
+        render(1);
+      }
+    });
     try {
       const L = async (pre) => cache[pre + a.k + r] ??= verseMap((await text(pre + a.k + "." + r)).text, a);
       const [m, t] = await Promise.all([L(""), L("Onkelos ")]);
@@ -24464,7 +25020,7 @@ ${invLink(c)}`;
     const s = sets2(), q = partsOf(v.p), md = mode(), ks = need(v.p, v.i), tg = (k, l) => btn("tog", l, "chip" + (s[k] ? " on" : ""), `data-k="${k}" aria-pressed="${!!s[k]}"`);
     return `<header class="bar">${btn("close", I("back"), "ico", 'aria-label="חזרה"')}<h1>${esc2(v.p.he)}, עלייה ${gem2(v.i)}</h1>${fontBtns()}</header><section class="rd"><div class="al">${N7.map((i) => btn("smtgo", `<b>${gem2(i).replace("׳", "")}</b>${smtOf(v.p).includes(i) ? I("ok") : b3(q, i)}`, (smtOf(v.p).includes(i) ? "on" : "") + (i === v.i ? " cur" : ""), `data-i="${i}" aria-label="עלייה ${gem2(i)}"`)).join("")}</div><p class="mut">${esc2(rangeHe(v.a))} · ${v.a.v} פסוקים</p>
   <div class="seg s3" role="group" aria-label="מה קוראים עכשיו">${[["all", "הכול"], ["m", "מקרא"], ["t", "תרגום"]].map(([k, n]) => btn("smtm", n, md === k ? "on" : "", `data-m="${k}" aria-pressed="${md === k}"`)).join("")}</div><div class="chips">${md === "t" ? "" : tg("twice", "מקרא פעמיים") + tg("taam", "טעמים")}${tg("rashi", "רש״י")}</div>
-  ${v.load ? '<p class="load">טוען את הטקסט…</p>' : v.err ? errBox(v.a.k + "." + v.a.b.replace(":", ".")) : `<div class="tx" style="font-size:${s.font}px">${Object.keys(v.m).map((k) => {
+  ${HOSTED ? "" : vReka(v)}${v.load ? '<p class="load">טוען את הטקסט…</p>' : v.err ? errBox(v.a.k + "." + v.a.b.replace(":", ".")) : `<div class="tx" style="font-size:${s.font}px">${Object.keys(v.m).map((k) => {
       const [c, n] = k.split(":"), t = esc2(s.taam ? v.m[k] : noT(v.m[k])), sup = `<sup>${n === "1" ? gem2(+c) + " " : ""}${gem2(+n)}</sup>`;
       return `<article id="g${c}_${n}">${md === "t" ? "" : `<p class="mk">${sup}${t}</p>${s.twice ? `<p class="mk two">${t}</p>` : ""}`}${md === "m" ? "" : `<p class="tg">${md === "t" ? sup : ""}${esc2(v.t[k] || "")}</p>`}${s.rashi && v.rs[k] ? `<p class="rs">${esc2(v.rs[k])}</p>` : ""}${btn("mk", I("mark"), "ico mkb", `data-g="${c}_${n}" data-n="${esc2(v.p.he + " " + gem2(+c) + ", " + gem2(+n))}" data-r="${v.a.k}.${c}.${n}" aria-label="סימנייה"`)}</article>`;
     }).join("")}</div>`}
@@ -25026,6 +25582,10 @@ ${dur(s.m)}, ${dayT(s.days)}
       both();
       toast(full ? "הסימון הוסר" : `פרשת ${p.he} סומנה כהושלמה`, 1);
     },
+    rekat: () => {
+      setS2({ reka: sets2().reka === false });
+      sets2().reka === false ? render(1) : openSmt(view.p, view.i);
+    },
     smtm: (d2) => {
       setS2({ smtM: d2.m });
       render(1);
@@ -25262,12 +25822,12 @@ ${dur(s.m)}, ${dayT(s.days)}
     bks: () => save("גיבוי-סדרי-לימוד.json", backup(), "application/json"),
     gcal: () => window.open("https://calendar.google.com/calendar/r?cid=" + encodeURIComponent(new URL("shnayim-mikra.ics", location.href).href.replace(/^https:/, "webcal:")), "_blank", "noopener"),
     ics: () => {
-      const s = sets2(), { h } = now(), y = cycleYear2(h), o = { from: h.abs(), time: s.remT, week: s.remW, month: s.remM }, ev = [...smtReminders(y, o), ...smtReminders(y + 1, o)], D2 = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"], mn = (t) => t.split(":")[0] * 60 + +t.split(":")[1];
+      const s = sets2(), { h } = now(), y = cycleYear2(h), o = { from: h.abs(), time: s.remT, week: s.remW, month: s.remM }, ev = [...smtReminders(y, o), ...smtReminders(y + 1, o)], D3 = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"], mn = (t) => t.split(":")[0] * 60 + +t.split(":")[1];
       for (const x of s.sed || []) {
         if (!x.days.length) continue;
         let d2 = /* @__PURE__ */ new Date();
         while (!x.days.includes(d2.getDay())) d2 = addDays(d2, 1);
-        ev.push({ id: "sed-" + x.id, day: dkey2(d2), time: x.f, mins: Math.max(5, mn(x.e) - mn(x.f)), t: x.t, rule: "FREQ=WEEKLY;BYDAY=" + x.days.map((i) => D2[i]).join(",") });
+        ev.push({ id: "sed-" + x.id, day: dkey2(d2), time: x.f, mins: Math.max(5, mn(x.e) - mn(x.f)), t: x.t, rule: "FREQ=WEEKLY;BYDAY=" + x.days.map((i) => D3[i]).join(",") });
       }
       for (const c of chavs()) {
         const x = nextOf(c);
@@ -25500,7 +26060,31 @@ ${dur(s.m)}, ${dayT(s.days)}
     if (!partsOf(p).some((x) => x.length > smtOf(p).length)) return f();
     open("confirm", { t: `לסמן בפרשת ${p.he} עלייה ${nw.map(gem2).join(", ")} כהושלמה?`, d: "הסימון בווידג׳ט כולל את שני המקראות ואת התרגום.", y: "סימון", f });
   }
+  async function yCheck() {
+    history.replaceState(null, "", location.pathname);
+    view = null;
+    render();
+    const bad = [];
+    let ok = 0, w = 0, max = 0;
+    for (const x of allReka()) {
+      try {
+        const c = cut(await yText(x.sec), x);
+        if (!c) bad.push("חסר " + x.r + " " + x.q);
+        else {
+          ok++;
+          const n = c.t.split(" ").length;
+          w += n;
+          if (c.dup) bad.push("כפול " + x.r + " " + x.q);
+          if (n > 150) bad.push("ארוך " + n + " " + x.r + " " + x.q);
+        }
+      } catch (e) {
+        bad.push("לא נטען " + x.sec);
+      }
+    }
+    $("#main").innerHTML = `<section><h1>נמצאו ${ok} מתוך ${allReka().length}, ${w} מילים</h1><p>${bad.map(esc2).join("<br>") || "הכול תקין"}</p></section>`;
+  }
   var hash = () => {
+    if (location.hash === "#yashar-check" && !HOSTED) return yCheck();
     if (location.hash.startsWith("#sync=")) return pair();
     if (location.hash.startsWith("#chav=")) return joinInv();
     if (location.hash.startsWith("#al=")) return fromWidget();

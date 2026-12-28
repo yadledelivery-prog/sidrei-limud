@@ -1,4 +1,5 @@
 import * as C from './core.js';
+import * as Y from './yashar.js';
 const { esc, gem, sets, all, get, put, del, setS, dkey, hhmm } = C;
 const $ = q => document.querySelector(q), HOSTED = !!(window.claude && window.claude.use);
 const HD = C.HDate, DAYS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'], DL = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'];
@@ -212,8 +213,18 @@ const cache = {};
 const hNum = (ty, n) => ty === 'Talmud' ? gem(Math.ceil(n / 2) + (0)) : gem(n);
 async function openText(o) { view = { k: 'read', ...o, load: 1 }; render(); try { const t = cache[o.ref] ??= await C.text(o.ref); if (view?.ref !== o.ref) return; view = { ...view, load: 0, tx: t } } catch (e) { delete cache[o.ref]; if (view?.ref !== o.ref) return; view = { ...view, load: 0, err: 1 } } render(1); if (o.g) document.getElementById('g' + o.g)?.scrollIntoView({ block: 'center' }) }
 function openUnit(b, i, g) { const u = C.unit(b, i); put('books', { ...b, pos: i }); return openText({ ref: u.ref, n: b.he + ', ' + u.name, b: b.id, i, g }) }
+const YS = {}; // טקסט מלא של מדורי ספר הישר שכבר נטענו
+const yText = async sec => YS[sec] ??= (await C.text(sec)).text.flat(9).map(C.plain).filter(Boolean).join('\n');
+async function loadReka(a) { // מחזיר את הקטעים כלשונם, ומסמן בשלוש נקודות מקום שבו דילגנו
+  const o = []; let last; for (const x of Y.reka(a)) { const c = Y.cut(await yText(x.sec), x); if (!c) continue; if (last && last.sec === x.sec && c.a < last.z && c.a >= last.a) continue; o.push(c.t); last = { sec: x.sec, a: c.a, z: c.z } } return o;
+}
+function vReka(v) {
+  const l = Y.reka(v.a), s = sets(); if (s.reka === false) return btn('rekat', 'להציג רקע מספר הישר', 'lnk'); if (!l.length) return '<p class="mut">לעלייה הזאת לא נבחר קטע רקע מספר הישר.</p>';
+  return `<div class="rk"><div class="hd"><h2>רקע: ספר הישר</h2>${btn('rekat', 'הסתרה', 'lnk')}</div>${!v.rk ? '<p class="load">טוען את הרקע…</p>' : v.rk.length ? `<div style="font-size:${Math.max(17, s.font - 4)}px">${v.rk.map(t => `<p>${esc(t)}</p>`).join('<span class="gap" aria-label="דילוג">…</span>')}</div><p class="src">קטעים נבחרים כלשונם, ולא הנוסח המלא. ספר הישר הוא מדרש, ולא פשט. דפוס ליוורנו 1870, ספריא.</p>${btn('read', 'לנוסח המלא', 'lnk', `data-r="${esc(l[0].sec)}" data-n="ספר הישר"`)}` : '<p class="mut">הרקע לא נטען. כדאי לבדוק את החיבור.</p>'}</div>`;
+}
 async function openSmt(p, i) {
   const a = C.aliyot(p.names)[i - 1], r = a.b.replace(':', '.') + '-' + a.e.replace(':', '.'); view = { k: 'smt', p, i, a, load: 1 }; render(); const me = view;
+  if (sets().reka !== false && !HOSTED && Y.reka(a).length) loadReka(a).catch(() => []).then(rk => { if (view?.k === 'smt' && view.p === p && view.i === i) { view.rk = me.rk = rk; render(1) } });
   try {
     const L = async pre => cache[pre + a.k + r] ??= C.verseMap((await C.text(pre + a.k + '.' + r)).text, a);
     const [m, t] = await Promise.all([L(''), L('Onkelos ')]); let rs = {}; if (sets().rashi) rs = await L('Rashi on ').catch(() => ({}));
@@ -227,7 +238,7 @@ function vSmtRead(v) {
   const s = sets(), q = partsOf(v.p), md = mode(), ks = need(v.p, v.i), tg = (k, l) => btn('tog', l, 'chip' + (s[k] ? ' on' : ''), `data-k="${k}" aria-pressed="${!!s[k]}"`);
   return `<header class="bar">${btn('close', I('back'), 'ico', 'aria-label="חזרה"')}<h1>${esc(v.p.he)}, עלייה ${gem(v.i)}</h1>${fontBtns()}</header><section class="rd"><div class="al">${N7.map(i => btn('smtgo', `<b>${gem(i).replace('׳', '')}</b>${smtOf(v.p).includes(i) ? I('ok') : b3(q, i)}`, (smtOf(v.p).includes(i) ? 'on' : '') + (i === v.i ? ' cur' : ''), `data-i="${i}" aria-label="עלייה ${gem(i)}"`)).join('')}</div><p class="mut">${esc(C.rangeHe(v.a))} · ${v.a.v} פסוקים</p>
   <div class="seg s3" role="group" aria-label="מה קוראים עכשיו">${[['all', 'הכול'], ['m', 'מקרא'], ['t', 'תרגום']].map(([k, n]) => btn('smtm', n, md === k ? 'on' : '', `data-m="${k}" aria-pressed="${md === k}"`)).join('')}</div><div class="chips">${md === 't' ? '' : tg('twice', 'מקרא פעמיים') + tg('taam', 'טעמים')}${tg('rashi', 'רש״י')}</div>
-  ${v.load ? '<p class="load">טוען את הטקסט…</p>' : v.err ? errBox(v.a.k + '.' + v.a.b.replace(':', '.')) : `<div class="tx" style="font-size:${s.font}px">${Object.keys(v.m).map(k => { const [c, n] = k.split(':'), t = esc(s.taam ? v.m[k] : noT(v.m[k])), sup = `<sup>${n === '1' ? gem(+c) + ' ' : ''}${gem(+n)}</sup>`; return `<article id="g${c}_${n}">${md === 't' ? '' : `<p class="mk">${sup}${t}</p>${s.twice ? `<p class="mk two">${t}</p>` : ''}`}${md === 'm' ? '' : `<p class="tg">${md === 't' ? sup : ''}${esc(v.t[k] || '')}</p>`}${s.rashi && v.rs[k] ? `<p class="rs">${esc(v.rs[k])}</p>` : ''}${btn('mk', I('mark'), 'ico mkb', `data-g="${c}_${n}" data-n="${esc(v.p.he + ' ' + gem(+c) + ', ' + gem(+n))}" data-r="${v.a.k}.${c}.${n}" aria-label="סימנייה"`)}</article>` }).join('')}</div>`}
+  ${HOSTED ? '' : vReka(v)}${v.load ? '<p class="load">טוען את הטקסט…</p>' : v.err ? errBox(v.a.k + '.' + v.a.b.replace(':', '.')) : `<div class="tx" style="font-size:${s.font}px">${Object.keys(v.m).map(k => { const [c, n] = k.split(':'), t = esc(s.taam ? v.m[k] : noT(v.m[k])), sup = `<sup>${n === '1' ? gem(+c) + ' ' : ''}${gem(+n)}</sup>`; return `<article id="g${c}_${n}">${md === 't' ? '' : `<p class="mk">${sup}${t}</p>${s.twice ? `<p class="mk two">${t}</p>` : ''}`}${md === 'm' ? '' : `<p class="tg">${md === 't' ? sup : ''}${esc(v.t[k] || '')}</p>`}${s.rashi && v.rs[k] ? `<p class="rs">${esc(v.rs[k])}</p>` : ''}${btn('mk', I('mark'), 'ico mkb', `data-g="${c}_${n}" data-n="${esc(v.p.he + ' ' + gem(+c) + ', ' + gem(+n))}" data-r="${v.a.k}.${c}.${n}" aria-label="סימנייה"`)}</article>` }).join('')}</div>`}
   <h3>סימון עלייה ${gem(v.i)}</h3><div class="chips">${KS.map((n, k) => { const on = q[k].includes(v.i); return btn('pt', (on ? I('ok') : '') + n, 'chip' + (on ? ' on' : ''), `data-p="${v.p.id}" data-k="${k}" data-i="${v.i}" aria-pressed="${on}"`) }).join('')}</div>
   <div class="row end">${btn('smtdone', ks.length ? 'סיימתי ' + vav(ks.map(k => KS[k])) : 'לעלייה הבאה', 'pri')}</div><p class="src">מקרא על פי המסורה, תרגום אונקלוס ורש״י: ספריא</p></section>`;
 }
@@ -418,6 +429,7 @@ const A = {
   ptall: d => { const p = pById(d.p), k = +d.k, full = partsOf(p)[k].length === 7; setParts(p, N7, [k], !full); both(); toast(full ? `הסימון הוסר: ${KS[k]}` : `סומן: ${KS[k]}, כל פרשת ${p.he}`, 1) },
   par: d => open('par', { p: d.p }), bulk: () => open('bulk', { q: [1, 1, 1] }),
   smtall: d => { const p = pById(d.p), full = smtOf(p).length === 7; setAliyot(p, N7, !full); both(); toast(full ? 'הסימון הוסר' : `פרשת ${p.he} סומנה כהושלמה`, 1) },
+  rekat: () => { setS({ reka: sets().reka === false }); sets().reka === false ? render(1) : openSmt(view.p, view.i) },
   smtm: d => { setS({ smtM: d.m }); render(1) },
   smtfrom: () => { setS({ smtFrom: C.currentParsha(now().h).abs }); undo = () => setS({ smtFrom: 0 }); render(1); toast('ההשלמות נספרות מהשבוע ואילך', 1) },
   smtread: d => { const p = pById(d.p); sheet = null; drawSheet(); scrollTo(0, 0); openSmt(p, N7.find(i => need(p, i).length) || N7.find(i => !smtOf(p).includes(i)) || 1) }, smtgo: d => { scrollTo(0, 0); openSmt(view.p, +d.i) },
@@ -504,7 +516,9 @@ function fromWidget() {
   const f = () => { setAliyot(p, nw); toast('עודכן מהווידג׳ט: ' + p.he, 1); A.smtread({ p: p.id }) }; if (!partsOf(p).some(x => x.length > smtOf(p).length)) return f();
   open('confirm', { t: `לסמן בפרשת ${p.he} עלייה ${nw.map(gem).join(', ')} כהושלמה?`, d: 'הסימון בווידג׳ט כולל את שני המקראות ואת התרגום.', y: 'סימון', f });
 }
-const hash = () => { if (location.hash.startsWith('#sync=')) return pair(); if (location.hash.startsWith('#chav=')) return joinInv(); if (location.hash.startsWith('#al=')) return fromWidget(); const bk = /^#smt=([01])\.([01])\.([01])$/.exec(location.hash); if (bk) { history.replaceState(null, '', location.pathname); tab = 'smt'; view = null; render(); return open('bulk', { q: bk.slice(1).map(Number) }) }
+// בדיקת מראי המקום של הרקע: #yashar-check
+async function yCheck() { history.replaceState(null, '', location.pathname); view = null; render(); const bad = []; let ok = 0, w = 0, max = 0; for (const x of Y.allReka()) { try { const c = Y.cut(await yText(x.sec), x); if (!c) bad.push('חסר ' + x.r + ' ' + x.q); else { ok++; const n = c.t.split(' ').length; w += n; if (c.dup) bad.push('כפול ' + x.r + ' ' + x.q); if (n > 150) bad.push('ארוך ' + n + ' ' + x.r + ' ' + x.q) } } catch (e) { bad.push('לא נטען ' + x.sec) } } $('#main').innerHTML = `<section><h1>נמצאו ${ok} מתוך ${Y.allReka().length}, ${w} מילים</h1><p>${bad.map(esc).join('<br>') || 'הכול תקין'}</p></section>` }
+const hash = () => { if (location.hash === '#yashar-check' && !HOSTED) return yCheck(); if (location.hash.startsWith('#sync=')) return pair(); if (location.hash.startsWith('#chav=')) return joinInv(); if (location.hash.startsWith('#al=')) return fromWidget(); const bk = /^#smt=([01])\.([01])\.([01])$/.exec(location.hash); if (bk) { history.replaceState(null, '', location.pathname); tab = 'smt'; view = null; render(); return open('bulk', { q: bk.slice(1).map(Number) }) }
   if (location.hash === '#daf') { history.replaceState(null, '', location.pathname); render(); const o = C.daily('dafyomi', now().h); return openText({ ref: o.ref, n: 'הדף היומי: ' + o.t }) } const k = location.hash.slice(1); if (TABS.some(t => t[0] === k)) { tab = k; view = null } render(); if (k === 'voice') open('chat') };
 addEventListener('hashchange', hash); addEventListener('focus', () => sync()); addEventListener('online', () => sync());
 hash(); if (HOSTED) initDb(); else { sync(); if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js') }
