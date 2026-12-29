@@ -52,6 +52,8 @@
     numAt: () => numAt,
     onSave: () => onSave,
     parse: () => parse,
+    parshaDay: () => parshaDay,
+    parshaEnd: () => parshaEnd,
     plain: () => plain,
     plainB: () => plainB,
     put: () => put,
@@ -23512,6 +23514,11 @@
     const h = new HDate(now2);
     return { h: night2 ? h.next() : h, night: night2 };
   }
+  function parshaDay(set, now2 = /* @__PURE__ */ new Date()) {
+    const h = new HDate(now2);
+    return now2 >= new Zmanim(location2(set), now2, false).tzeit(8.5) ? h.next() : h;
+  }
+  var parshaEnd = (set, p) => new Zmanim(location2(set), new HDate(p.abs).greg(), false).tzeit(8.5);
   var PARSHA_HE = {};
   var heb = (n) => {
     const l = getLeyningForParsha(n);
@@ -24829,6 +24836,7 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
   var dur = (m) => !m ? "0 דק׳" : m < 60 ? m + " דק׳" : Math.floor(m / 60) + ":" + String(m % 60).padStart(2, "0") + " שע׳";
   var today2 = () => dkey2(/* @__PURE__ */ new Date());
   var now = () => hebNow(sets2());
+  var pday = () => parshaDay(sets2());
   var ic = { sun: "M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1", books: "M4 4h4v16H4zM8 4h4v16H8zM13 5l4-1 4 15-4 1z", scroll: "M5 3v18M19 3v18M5 6h14v12H5M3 3h4M17 3h4M3 21h4M17 21h4M9 10h6M9 14h6", cal: "M3 5h18v16H3zM3 10h18M8 2v5M16 2v5", sum: "M4 20V10M10 20V4M16 20v-7M22 20H2", mic: "M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3M5 11a7 7 0 0 0 14 0M12 18v4", gear: "M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6M4 12h2M18 12h2M12 4v2M12 18v2M6.5 6.5l1.4 1.4M16.1 16.1l1.4 1.4M6.5 17.5l1.4-1.4M16.1 7.9l1.4-1.4", mark: "M6 3h12v18l-6-4-6 4z", x: "M5 5l14 14M19 5L5 19", ok: "M4 12l5 5L20 6", back: "M9 5l7 7-7 7", fwd: "M15 5l-7 7 7 7", plus: "M12 4v16M4 12h16", play: "M7 4l13 8-13 8z" };
   var I = (n, f) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"${f ? ' style="fill:currentColor"' : ""}><path d="${ic[n]}"/></svg>`;
   var btn = (a, l, c = "", x = "") => `<button type="button" class="${c}" data-a="${a}" ${x}>${l}</button>`;
@@ -24976,7 +24984,7 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
   }
   var nextZ = (z) => z.find((x) => x.t > /* @__PURE__ */ new Date());
   function alTiles(p) {
-    const q = partsOf(p), { h } = now(), dy = p === currentParsha(h) ? h.getDay() + 1 : 0;
+    const q = partsOf(p), dy = p === currentParsha(pday()) ? pday().getDay() + 1 : 0;
     return `<div class="pg"><span></span>${N7.map((i) => `<b class="${i === dy ? "td" : ""}">${gem2(i).replace("׳", "")}</b>`).join("")}${KS.map((n, k) => btn("ptall", n, "lnk", `data-p="${p.id}" data-k="${k}" aria-label="${n}, כל הפרשה"`) + N7.map((i) => {
       const on2 = q[k].includes(i);
       return btn("pt", on2 ? I("ok") : "", on2 ? "on" : "", `data-p="${p.id}" data-k="${k}" data-i="${i}" aria-pressed="${on2}" aria-label="${n}, עלייה ${gem2(i)}"`);
@@ -24991,6 +24999,16 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
     }).join("")}</ul>${btn("par", "סימון לפי עליות", "lnk", `data-p="${p.id}"`)}`;
   }
   var b3 = (q, i) => `<i class="b3">${q.map((x) => `<u style="--f:${i ? +x.includes(i) : x.length / 7}"></u>`).join("")}</i>`;
+  var locked = (p) => p.abs > currentParsha(pday()).abs;
+  function opensAt(p) {
+    const y = +p.id.split("_")[0], c = cycle(y), q = c[c.indexOf(p) - 1] || cycle(y - 1).at(-1);
+    return parshaEnd(sets2(), q);
+  }
+  var opensTxt = (p) => {
+    const d2 = opensAt(p);
+    return `${d2.getDay() === 6 ? "במוצאי שבת" : "ביום " + DAYS[d2.getDay()]}, ${d2.getDate()}/${d2.getMonth() + 1}, בשעה ${hhmm2(d2)}`;
+  };
+  var lockMsg = (p) => toast(`פרשת ${p.he} תיפתח ${opensTxt(p)}`);
   function behind(h) {
     const s = sets2(), c = cycle(cycleYear2(h));
     return c.filter((p) => p.abs < h.abs() && smtOf(p).length < 7 && !(s.smtFrom && p.abs < s.smtFrom));
@@ -25031,7 +25049,7 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
     return `<p class="msh">${n.w.map(([, b], i) => `<span class="${i === c ? "cur" : ""}"><i class="w${i}"></i>${WN[i]}${i === c ? ", עד " + hhmm2(new Date(b)) : ""}</span>`).join("")}</p>`;
   };
   function vToday() {
-    const s = sets2(), d2 = /* @__PURE__ */ new Date(), { h, night: night2 } = now(), z = zmanim(s, d2), nz2 = nextZ(z), p = currentParsha(h), bh = behind(h), logs = all2("logs").filter((l) => l.d === today2()).sort((a, b) => b.at - a.at), tm = timer();
+    const s = sets2(), d2 = /* @__PURE__ */ new Date(), { h, night: night2 } = now(), z = zmanim(s, d2), nz2 = nextZ(z), p = currentParsha(pday()), bh = behind(pday()), logs = all2("logs").filter((l) => l.d === today2()).sort((a, b) => b.at - a.at), tm = timer();
     const act = all2("books").filter((b) => !b.fin).sort((a, b) => (b.u || 0) - (a.u || 0)).slice(0, 4), sed = (s.sed || []).filter((x) => x.days.includes(d2.getDay()));
     const mo = h.getMonth(), dy = h.getDate(), rh = mo === months.ELUL && dy >= 15 || mo === months.TISHREI && dy <= 10;
     if (s.home === "ring") return heroHtml(s, d2, h, night2, z, nz2, p) + `<div class="top2">${nightBar()}${minBar()}</div>` + vRing(p, h, nz2) + `<div class="top2 lo">${hizuk()}</div>`;
@@ -25220,7 +25238,7 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
     return x ? `<p class="mb">המניין הבא: ${esc2(x.t)} ב־<b>${x.f}</b>${x.l ? ", " + esc2(x.l) : ""}</p>` : "";
   };
   function vNight() {
-    const d2 = dayOf(), l = dayLogs(d2), m = l.reduce((a, x) => a + (x.m || 0), 0), w = d2.getDay(), s = sets2(), left = (s.sed || []).filter((x) => x.days.includes(w) && !l.some((y) => y.sd === x.id)), p = currentParsha(now().h), lt = leftTxt(p), tm = addDays(d2, 1), tw = tm.getDay();
+    const d2 = dayOf(), l = dayLogs(d2), m = l.reduce((a, x) => a + (x.m || 0), 0), w = d2.getDay(), s = sets2(), left = (s.sed || []).filter((x) => x.days.includes(w) && !l.some((y) => y.sd === x.id)), p = currentParsha(pday()), lt = leftTxt(p), tm = addDays(d2, 1), tw = tm.getDay();
     const nx = [...mins().filter((x) => x.days.includes(tw)).map((x) => [x.f, x.t]), ...(s.sed || []).filter((x) => x.days.includes(tw)).map((x) => [x.f, x.t]), ...chavs().flatMap((c) => occs(c, 3).filter((x) => dkey2(new Date(x.s)) === dkey2(tm)).map((x) => [hhmm2(new Date(x.s)), cName(c)]))].sort((a, b) => a[0].localeCompare(b[0])).slice(0, 4);
     return `<header class="bar">${btn("close", I("back"), "ico", 'aria-label="חזרה"')}<h1>סיכום יום ${DAYS[w]}</h1></header><section class="tint"><h2>${l.length ? "מה הספקת היום" : "היום לא נרשם לימוד"}</h2>${l.length ? `<p>${m ? `<b>${dur(m)}</b> של לימוד, ` : ""}${l.length === 1 ? "רישום אחד" : l.length + " רישומים"}</p><ul class="list slim">${l.map(logRow).join("")}</ul>` : "<p>אם למדת ולא רשמת, אפשר להוסיף עכשיו.</p>"}<div class="row">${btn("quick", I("plus") + "רישום ששכחתי", "sec")}</div>${hizuk(l.length ? "night" : "long")}</section>
   <section><h2>לפני השינה</h2><div class="row">${btn("shma", "קריאת שמע על המיטה", "pri")}${btn("tik", "תיקון חצות", "sec")}</div><p class="mut">חצות הלילה בשעה ${hhmm2(midnight(d2))}</p></section>
@@ -25296,8 +25314,8 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
   var mem = () => get2("sets", "aimem")?.l || [];
   var setMem = (l) => put2("sets", { id: "aimem", l: l.slice(-40) });
   function aiCtx() {
-    const { h } = now(), p = currentParsha(h), wk = range3("week", 0), st = stats(wk.a, wk.z), s = sets2();
-    return [`היום: יום ${DAYS[(/* @__PURE__ */ new Date()).getDay()]}, ${hebDate(h)}, השעה ${hhmm2(/* @__PURE__ */ new Date())}, ${s.city}`, `פרשת ${p.he}. נשאר: ${leftTxt(p) || "הכול הושלם"}. פרשיות להשלמה: ${behind(h).length}`, "ספרים: " + (all2("books").slice(0, 15).map((b) => `${b.he} (${unit(b, b.pos || 0)?.name || ""}, ${pct(b)}%)`).join("; ") || "אין"), "נלמד היום: " + (dayLogs(dayOf()).map((l) => l.t).slice(0, 15).join("; ") || "עוד לא נרשם"), `השבוע: ${dur(st.m)}, ${dayT(st.days)}`, "סדרים: " + ((s.sed || []).map((x) => `${x.t} ${x.f}-${x.e}`).join("; ") || "אין"), "מניינים: " + (mins().map((x) => `${x.t} ${x.f}`).join("; ") || "אין"), "חברותות: " + (chavs().map((c) => `${whenTxt(c)}: ${c.topics.map((t) => t.he + " " + topicAt(t).txt).join(", ")}`).join("; ") || "אין")].join("\n");
+    const { h } = now(), p = currentParsha(pday()), wk = range3("week", 0), st = stats(wk.a, wk.z), s = sets2();
+    return [`היום: יום ${DAYS[(/* @__PURE__ */ new Date()).getDay()]}, ${hebDate(h)}, השעה ${hhmm2(/* @__PURE__ */ new Date())}, ${s.city}`, `פרשת ${p.he}. נשאר: ${leftTxt(p) || "הכול הושלם"}. פרשיות להשלמה: ${behind(pday()).length}`, "ספרים: " + (all2("books").slice(0, 15).map((b) => `${b.he} (${unit(b, b.pos || 0)?.name || ""}, ${pct(b)}%)`).join("; ") || "אין"), "נלמד היום: " + (dayLogs(dayOf()).map((l) => l.t).slice(0, 15).join("; ") || "עוד לא נרשם"), `השבוע: ${dur(st.m)}, ${dayT(st.days)}`, "סדרים: " + ((s.sed || []).map((x) => `${x.t} ${x.f}-${x.e}`).join("; ") || "אין"), "מניינים: " + (mins().map((x) => `${x.t} ${x.f}`).join("; ") || "אין"), "חברותות: " + (chavs().map((c) => `${whenTxt(c)}: ${c.topics.map((t) => t.he + " " + topicAt(t).txt).join(", ")}`).join("; ") || "אין")].join("\n");
   }
   async function askAi() {
     try {
@@ -25461,12 +25479,14 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
     return left > 0 && left < 5e3 ? ". בקצב הזה הסיום ב" + esc2(hebDate(new HD(addDays(/* @__PURE__ */ new Date(), left)))) : "";
   }
   function vSmt() {
-    const { h } = now(), y = cycleYear2(h), c = cycle(y), cur = currentParsha(h), bh = behind(h), s = sets2(), dn = c.filter((p) => smtOf(p).length === 7).length, end = c[c.length - 1];
+    const h = pday(), y = cycleYear2(h), c = cycle(y), cur = currentParsha(pday()), bh = behind(pday()), s = sets2(), dn = c.filter((p) => smtOf(p).length === 7).length, end = c[c.length - 1];
+    const nxt = c[c.indexOf(cur) + 1];
     let bk = "";
     const row = (p) => {
       const a = smtOf(p).length, late = bh.includes(p), wk = late && h.abs() - p.abs <= 4;
       const b = BOOK_HE[aliyot(p.names)[0].k], hd = b !== bk ? `<li class="sep">${bk = b}</li>` : "";
-      return hd + `<li class="${p === cur ? "now" : ""}">${btn("par", a === 7 ? I("ok") : partsOf(p).some((x) => x.length) ? b3(partsOf(p)) : "", "ck" + (a === 7 ? " on" : ""), `data-p="${p.id}" aria-label="סימון פרשת ${esc2(p.he)}"`)}<div><b>${esc2(p.he)}</b><small>${p === end ? "שמחת תורה" : esc2(hebDate(new HD(p.abs)).replace(/ \S+$/, ""))}${p === cur ? " · השבוע" : wk ? " · יש אומרים עד רביעי בשבת" : late ? " · להשלמה" : ""}</small>${a < 7 && partsOf(p).some((x) => x.length) ? `<small>נשאר: ${leftTxt(p)}</small>` : ""}</div>${btn("smtread", "פתיחה", p === cur || late ? "sec" : "lnk", `data-p="${p.id}"`)}</li>`;
+      const lk = p.abs > cur.abs, any = partsOf(p).some((x) => x.length);
+      return hd + `<li class="${p === cur ? "now" : lk ? "lk" : ""}">${lk && !any ? '<span class="nock"></span>' : btn("par", a === 7 ? I("ok") : partsOf(p).some((x) => x.length) ? b3(partsOf(p)) : "", "ck" + (a === 7 ? " on" : ""), `data-p="${p.id}" aria-label="סימון פרשת ${esc2(p.he)}"`)}<div><b>${esc2(p.he)}</b><small>${p === end ? "שמחת תורה" : esc2(hebDate(new HD(p.abs)).replace(/ \S+$/, ""))}${p === cur ? " · השבוע" : wk ? " · יש אומרים עד רביעי בשבת" : late ? " · להשלמה" : ""}</small>${a < 7 && partsOf(p).some((x) => x.length) ? `<small>נשאר: ${leftTxt(p)}</small>` : ""}</div>${lk ? p === nxt ? `<small class="opn">תיפתח ${opensTxt(p)}</small>` : "" : btn("smtread", "פתיחה", p === cur || late ? "sec" : "lnk", `data-p="${p.id}"`)}</li>`;
     };
     return `<header class="bar"><h1>שניים מקרא ואחד תרגום</h1></header><section class="tint"><div class="prog"><b>${dn}<small>/${c.length}</small></b><div><em><u style="width:${dn / c.length * 100}%"></u></em><p>מחזור ${hebYear(y)}, עד שמחת תורה: עוד ${end.abs - h.abs()} ימים</p></div></div><p class="mut">${KS.map((n, k) => `${n}: ${c.filter((p) => partsOf(p)[k].length === 7).length}`).join(" · ")}</p><h2 class="cp">פרשת ${esc2(cur.he)}</h2>${steps(cur)}<div class="row">${btn("smtread", (smtOf(cur).length === 7 ? "לפתוח שוב את " : "ללמוד את ") + esc2(cur.he), smtOf(cur).length === 7 ? "sec" : "pri", `data-p="${cur.id}"`)}${btn("rem", "תזכורות ביומן", "sec")}</div></section>
   ${bh.length ? `<section class="late"><h2>להשלמה: ${bh.length === 1 ? "פרשה אחת" : bh.length + " פרשיות"}</h2><p>${esc2(bh.map((p) => p.he).join(", "))}</p>${new Set(bh.map(leftTxt)).size === 1 ? `<p><b>נשאר${bh.length > 1 ? " בכל אחת" : ""}:</b> ${leftTxt(bh[0])}</p>` : ""}<div class="row">${btn("smtread", "להשלים את " + esc2(bh[0].he), "pri", `data-p="${bh[0].id}"`)}${btn("bulk", "עדכון כמה פרשיות יחד", "sec")}${s.smtFrom ? "" : btn("smtfrom", "להתחיל מהשבוע", "lnk")}</div></section>` : ""}
@@ -26481,10 +26501,10 @@ ${dur(s.m)}, ${dayT(s.days)}
     },
     par: () => {
       const p = pById(sheet.p), full = smtOf(p).length === 7;
-      return `<h2>פרשת ${esc2(p.he)}</h2><p class="mut">נגיעה בשם השורה מסמנת אותה לכל הפרשה.</p>${alTiles(p)}<div class="row">${btn("smtread", "פתיחת הטקסט", "pri", `data-p="${p.id}"`)}${btn("smtall", full ? "הסרת כל הסימון" : "הכול הושלם", "sec", `data-p="${p.id}"`)}</div>`;
+      return `<h2>פרשת ${esc2(p.he)}</h2><p class="mut">נגיעה בשם השורה מסמנת אותה לכל הפרשה.</p>${alTiles(p)}<div class="row">${locked(p) ? "" : btn("smtread", "פתיחת הטקסט", "pri", `data-p="${p.id}"`)}${btn("smtall", full ? "הסרת כל הסימון" : "הכול הושלם", "sec", `data-p="${p.id}"`)}</div>`;
     },
     bulk: () => {
-      const { h } = now(), c = cycle(cycleYear2(h)), cur = currentParsha(h);
+      const cur = currentParsha(pday()), c = cycle(cycleYear2(pday())).filter((p) => p.abs <= cur.abs);
       return `<h2>עדכון כמה פרשיות יחד</h2><form data-f="bulk"><div class="two"><div><label for="bf0">מפרשת</label><select id="bf0">${c.map((p) => opt(p.id, p.he, c[0].id)).join("")}</select></div><div><label for="bt0">עד פרשת</label><select id="bt0">${c.map((p) => opt(p.id, p.he, cur.id)).join("")}</select></div></div><fieldset><legend>מה כבר קראת בכולן</legend>${KS.map((n, k) => `<label class="cb wide"><input type="checkbox" id="bq${k}" ${sheet.q[k] ? "checked" : ""}>${n}</label>`).join("")}</fieldset><p class="mut">זה מחליף את הסימון הקיים בפרשיות האלה. מה שלא מסומן כאן יופיע להשלמה.</p><button class="pri">עדכון</button></form>`;
     },
     confirm: () => `<h2>${esc2(sheet.t)}</h2><p>${esc2(sheet.d || "")}</p><div class="row">${btn("yes", sheet.y || "אישור", "pri")}${btn("shut", "ביטול", "sec")}</div>`,
@@ -26597,7 +26617,7 @@ ${dur(s.m)}, ${dayT(s.days)}
       const l = chavs(), c = l.filter((c2) => c2.people.some((p3) => t.includes(p3.n.split(" ")[0]))), r = c.length ? c : l;
       return r.length ? bot(r.slice(0, 5).map((c2) => cName(c2) + ": " + whenTxt(c2) + ". " + c2.topics.map((x) => x.he + ", " + topicAt(x).txt).join("; ")).join(" | "), r.slice(0, 5).map((c2) => ({ l: cName(c2), f: () => AC.chav({ id: c2.id }) }))) : bot("עוד אין חברותות.", [{ l: "חברותא חדשה", f: () => AC.cnew() }]);
     }
-    const p = parse(t, all2("books")), { h } = now(), cur = currentParsha(h);
+    const p = parse(t, all2("books")), { h } = now(), cur = currentParsha(pday());
     if (p.k === "search" && !sys && !HOSTED && key()) return askAi();
     if (p.k === "add" || p.k === "search" || p.k === "nobook") {
       const own = all2("books").find((b) => norm(b.he) === norm(p.q));
@@ -26706,7 +26726,7 @@ ${dur(s.m)}, ${dayT(s.days)}
     }
   }
   function wdgData() {
-    const { h } = now(), p = currentParsha(h), q = partsOf(p), k = q.findIndex((x) => x.length < 7), s = sets2(), z = LS("sl-wx");
+    const { h } = now(), p = currentParsha(pday()), q = partsOf(p), k = q.findIndex((x) => x.length < 7), s = sets2(), z = LS("sl-wx");
     return {
       la: s.lat,
       lo: s.lon,
@@ -27097,6 +27117,7 @@ ${dur(s.m)}, ${dayT(s.days)}
       cv2.page = null;
       drawCall();
       if (!v) return;
+      if (v.k === "smt" && locked(pById(v.p))) return lockMsg(pById(v.p));
       sheet = null;
       drawSheet();
       scrollTo(0, 0);
@@ -27194,13 +27215,14 @@ ${dur(s.m)}, ${dayT(s.days)}
       render(1);
     },
     smtfrom: () => {
-      setS2({ smtFrom: currentParsha(now().h).abs });
+      setS2({ smtFrom: currentParsha(pday()).abs });
       undo = () => setS2({ smtFrom: 0 });
       render(1);
       toast("ההשלמות נספרות מהשבוע ואילך", 1);
     },
     smtread: (d2) => {
       const p = pById(d2.p);
+      if (locked(p)) return lockMsg(p);
       sheet = null;
       drawSheet();
       scrollTo(0, 0);
@@ -27496,7 +27518,7 @@ ${dur(s.m)}, ${dayT(s.days)}
       toast("נרשם", !sheet?.log && undo);
     },
     bulk: () => {
-      const c = cycle(cycleYear2(now().h)), x = c.findIndex((p) => p.id === val("bf0")), y = c.findIndex((p) => p.id === val("bt0"));
+      const c = cycle(cycleYear2(pday())), x = c.findIndex((p) => p.id === val("bf0")), y = c.findIndex((p) => p.id === val("bt0"));
       if (y < x) return toast("הפרשה האחרונה צריכה להיות אחרי הראשונה");
       const on2 = KS.map((_, k) => $("#bq" + k).checked), ps = c.slice(x, y + 1), back = snapSmt(ps), t = today2();
       for (const p of ps) {
@@ -27680,7 +27702,7 @@ ${dur(s.m)}, ${dayT(s.days)}
   }
   setInterval(tick, 1e3);
   setInterval(() => {
-    if (tab === "today" && !view && !sheet) render(1);
+    if ((tab === "today" || tab === "smt") && !view && !sheet) render(1);
   }, 6e4);
   var press;
   var long;
@@ -27783,6 +27805,7 @@ ${dur(s.m)}, ${dayT(s.days)}
     if (!m) return;
     const a = +m[1] + 719163, h = new HD(a), p = [...cycle(h.getFullYear() - 1), ...cycle(h.getFullYear())].find((x) => x.abs === a);
     if (!p) return;
+    if (locked(p)) return lockMsg(p);
     const nw = [...new Set([...m[2]].map(Number))].filter((i) => i && !smtOf(p).includes(i));
     if (!nw.length) return A.smtread({ p: p.id });
     const f = () => {

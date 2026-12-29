@@ -42,6 +42,13 @@ export function hebNow(set, now = new Date()) {
   return { h: night ? h.next() : h, night };
 }
 
+/** היום לעניין הפרשה: מתחלף בצאת הכוכבים במקום שנבחר ולא בשקיעה, ולכן פרשה חדשה נפתחת בצאת השבת */
+export function parshaDay(set, now = new Date()) {
+  const h = new HDate(now); return now >= new Zmanim(location(set), now, false).tzeit(8.5) ? h.next() : h;
+}
+/** צאת השבת שבה פרשה מתחלפת */
+export const parshaEnd = (set, p) => new Zmanim(location(set), new HDate(p.abs).greg(), false).tzeit(8.5);
+
 // ---------- שניים מקרא ----------
 export const PARSHA_HE = {};
 const heb = n => { const l = getLeyningForParsha(n); return strip(l.name.he) };
