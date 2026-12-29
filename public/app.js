@@ -24050,7 +24050,7 @@
   }
 
   // src/gsync.js
-  var CLIENT = "";
+  var CLIENT = "127815394798-ph3e5f7ej7v2rjd6504jd8cfmnjnrse5.apps.googleusercontent.com";
   var SCOPE = "https://www.googleapis.com/auth/drive.file";
   var DB = "מאגר";
   var SH2 = "https://sheets.googleapis.com/v4/spreadsheets";

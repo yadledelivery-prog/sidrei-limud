@@ -1,5 +1,5 @@
 // גיליון אישי לכל משתמש: כניסה עם Google, והרשאה רק לקובץ שהאפליקציה יוצרת (drive.file). אין שרת באמצע
-export const CLIENT = ''; // מזהה הלקוח מ־Google Cloud. מזהה ציבורי, לא סוד
+export const CLIENT = '127815394798-ph3e5f7ej7v2rjd6504jd8cfmnjnrse5.apps.googleusercontent.com'; // מזהה ציבורי, לא סוד
 const SCOPE = 'https://www.googleapis.com/auth/drive.file', DB = 'מאגר', SH = 'https://sheets.googleapis.com/v4/spreadsheets', DR = 'https://www.googleapis.com/drive/v3/files';
 const TYPES = ['books', 'logs', 'smt', 'marks', 'sets'], TABS = [['ספרים', ['ספר', 'יחידה', 'נלמדו', 'סך הכול', 'נוסף', 'הסתיים']], ['יומן לימוד', ['תאריך', 'מה נלמד', 'יחידות', 'דקות', 'הערה']], ['שניים מקרא', ['שנה', 'פרשה', 'עליות שהושלמו', 'מצב', 'תאריך']], ['סימניות', ['מקום', 'הערה', 'מראה מקום', 'נשמר']], [DB, ['סוג', 'מזהה', 'עודכן', 'נתונים']]];
 export const client = () => CLIENT || window.__gcid || '';
