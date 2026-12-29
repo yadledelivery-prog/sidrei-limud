@@ -25799,7 +25799,7 @@ ${invLink(n)}`;
     e.scrollTop = e.scrollHeight;
   }
   var FC = {
-    frnd: () => `<h2>שיתוף לחבר</h2><label for="it">ההודעה</label><textarea id="it" rows="6">${esc2('שלום, אני משתמש באפליקציה "סדרי לימוד": מעקב אחרי ספרים וסדרים, שניים מקרא ואחד תרגום, חברותות וזמני היום. היא חינמית ונפתחת בלי הרשמה:\n' + SITE)}</textarea><div class="row"><button type="button" class="pri" data-a="fwa">וואטסאפ</button>${navigator.share ? btn("cshare", "שיתוף אחר", "sec") : ""}${btn("ccopy", "העתקה", "sec")}</div><p class="mut">החבר מקבל אפליקציה ריקה משלו. הנתונים, הספרים והגיליון שלך לא עוברים אליו.${client() ? " אם ירצה, יוכל להיכנס עם Google ולקבל גיליון משלו." : ""}</p>`,
+    frnd: () => `<h2>שיתוף לחבר</h2><label for="it">ההודעה</label><textarea id="it" rows="6">${esc2('שלום, אני משתמש באפליקציה "סדרי לימוד": מעקב אחרי ספרים וסדרים, שניים מקרא ואחד תרגום, חברותות וזמני היום. היא חינמית ונפתחת בלי הרשמה:\nhttps://is.gd/sidrei')}</textarea><div class="row"><button type="button" class="pri" data-a="fwa">וואטסאפ</button>${navigator.share ? btn("cshare", "שיתוף אחר", "sec") : ""}${btn("ccopy", "העתקה", "sec")}</div><p class="mut">החבר מקבל אפליקציה ריקה משלו. הנתונים, הספרים והגיליון שלך לא עוברים אליו.${client() ? " אם ירצה, יוכל להיכנס עם Google ולקבל גיליון משלו." : ""}</p>`,
     cmeet: () => {
       const c = chav(sheet.id), x = nextOf(c);
       if (!x) return `<h2>אין פגישה קרובה</h2><div class="row">${btn("cedit", "קביעת זמן", "pri", `data-id="${c.id}"`)}</div>`;
