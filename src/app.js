@@ -139,7 +139,7 @@ function vRing(p, h, nz) {
   <div class="ra">${o.all ? b(o.all) : ''}</div><div class="rb">${timer() ? sedHtml() : btn('tstart', I('play', 1) + 'התחלת סדר', 'sec') + btn('quick', I('plus') + 'רישום', 'sec')}</div>${sErr || (!isOn() && !HOSTED && C.rows().length > 1) ? syncLine() : ''}</section>`;
 }
 // אתר חיצוני בתוך האפליקציה. אתר שחוסם הצגה בתוך מסגרת נפתח בחלון דפדפן מעל האפליקציה
-const extOn = u => (sets().ext || []).includes(host(u));
+const extOn = u => ['kolhalashon.com', 'hebrewbooks.org', ...(sets().ext || [])].includes(host(u));
 const vSite = v => `<header class="bar">${btn('close', I('back'), 'ico', 'aria-label="חזרה"')}<h1>${esc(v.n)}</h1>${btn('siteout', 'לא נפתח?', 'lnk', `data-u="${esc(v.id)}"`)}</header><iframe class="site" src="${esc(v.id)}" title="${esc(v.n)}" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen; autoplay"></iframe>`;
 // בחירת הסגנון והעיגולים
 const mini = k => k === 'ring' ? '<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="10" class="f"/>' + [0, 1, 2, 3, 4, 5].map(i => `<circle cx="${(30 + 21 * Math.sin(i * Math.PI / 3)).toFixed(1)}" cy="${(30 - 21 * Math.cos(i * Math.PI / 3)).toFixed(1)}" r="6"/>`).join('') + '</svg>' : '<svg viewBox="0 0 60 60" aria-hidden="true"><rect x="8" y="5" width="44" height="14" rx="3" class="f"/><rect x="8" y="24" width="44" height="9" rx="3"/><rect x="8" y="37" width="44" height="9" rx="3"/><rect x="8" y="50" width="44" height="6" rx="3"/></svg>';
@@ -322,7 +322,7 @@ function grid(m0, pr) {
   while (c.length % 7) c.push('<td class="no"></td>');
   return `<table class="cal"><thead><tr>${DAYS.map((d, i) => `<th>${pr ? d : DL[i]}</th>`).join('')}</tr></thead><tbody>${[...Array(c.length / 7)].map((_, i) => `<tr>${c.slice(i * 7, i * 7 + 7).join('')}</tr>`).join('')}</tbody></table>`;
 }
-const LINKS = [['פורטל הדף היומי', 'https://daf-yomi.com/', 'שיעורים, תרשימים ומראי מקומות'], ['דרשו', 'https://dirshu.co.il/', 'הדף היומי בהלכה ומבחנים'], ['קול הלשון', 'https://www.kolhalashon.com/', 'שיעורים להאזנה'], ['ספריא', 'https://www.sefaria.org.il/', 'מאגר המקורות שממנו נפתחים הטקסטים'], ['היברו־בוקס', 'https://hebrewbooks.org/', 'ספרים סרוקים להורדה'], ['על התורה', 'https://mg.alhatorah.org/', 'מקראות גדולות'], ['ויקיטקסט', 'https://he.wikisource.org/', 'ספרים פתוחים']];
+const LINKS = [['פורטל הדף היומי', 'https://daf-yomi.com/', 'שיעורים, תרשימים ומראי מקומות'], ['דרשו', 'https://dirshu.co.il/', 'הדף היומי בהלכה ומבחנים'], ['קול הלשון', 'https://www.kolhalashon.com/', 'שיעורים להאזנה', 1], ['ספריא', 'https://www.sefaria.org.il/', 'מאגר המקורות שממנו נפתחים הטקסטים'], ['היברו־בוקס', 'https://hebrewbooks.org/', 'ספרים סרוקים להורדה', 1], ['על התורה', 'https://mg.alhatorah.org/', 'מקראות גדולות'], ['ויקיטקסט', 'https://he.wikisource.org/', 'ספרים פתוחים']];
 function vCal() {
   const { h } = now(); if (!calY) { calY = h.getFullYear(); calM = monthsOf(calY).findIndex(m => h.abs() < m.abs() + m.daysInMonth()) }
   const m = monthsOf(calY)[calM], s = sets(), z = C.zmanim(s, new Date()), nz = nextZ(z);
