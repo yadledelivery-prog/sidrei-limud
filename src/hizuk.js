@@ -16,7 +16,7 @@ export const H = [
   ['הזרעים בדמעה, ברנה יקצרו', 'תהילים קכ״ו', 'Psalms 126:5', 'long back'],
   ['והגית בו יומם ולילה', 'יהושע א׳', 'Joshua 1:8', 'start night'],
   ['הרבה למדתי מרבותי, ומחבירי יותר מרבותי', 'תענית ז׳ ע״א', 'Taanit 7a', 'chav'],
-  ['יגעתי ומצאתי, תאמין', 'מגילה ו׳ ע״ב', 'Megillah 6b', 'start long'],
+  ['יגעתי ומצאתי, תאמן', 'מגילה ו׳ ע״ב', 'Megillah 6b', 'start long'],
   ['אחד המרבה ואחד הממעיט, ובלבד שיכוין לבו לשמים', 'ברכות י״ז ע״א', 'Berakhot 17a', 'long night'],
 ];
 export function pick(w, seed) { const l = H.filter(x => x[3].split(' ').includes(w)), a = l.length ? l : H; return a[seed % a.length] }

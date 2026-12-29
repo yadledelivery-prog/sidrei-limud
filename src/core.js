@@ -278,11 +278,11 @@ const qn = s => s.replace(/[״“”]/g, '"').replace(/[׳’]/g, "'");
 export async function links(ref) {
   const j = await api('links/' + enc(ref) + '?with_text=0'), m = new Map();
   for (const x of Array.isArray(j) ? j : []) {
-    const g = GRP[x.category] || 'עוד', n = (x.collectiveTitle?.he || x.sourceHeRef || x.index_title || '').trim(); if (!n || !x.ref) continue;
+    const g = /Commentary/.test(x.category) && x.type && x.type !== 'commentary' ? 'מביאים את הקטע' : GRP[x.category] || 'עוד', n = (x.collectiveTitle?.he || x.sourceHeRef || x.index_title || '').trim(); if (!n || !x.ref) continue;
     const k = g + '|' + n; (m.get(k) || m.set(k, { g, n, refs: [] }).get(k)).refs.push({ r: x.ref, h: x.sourceHeRef || n });
   }
-  const pr = x => { const i = FIRST.indexOf(qn(x.n)); return i < 0 ? 99 : i }, go = Object.values(GRP);
-  return [...m.values()].sort((a, b) => (go.indexOf(a.g) + 99) % 99 - (go.indexOf(b.g) + 99) % 99 || pr(a) - pr(b) || a.n.localeCompare(b.n, 'he'));
+  const pr = x => { const i = FIRST.indexOf(qn(x.n)); return i < 0 ? 99 : i }, go = [...Object.values(GRP), 'מביאים את הקטע', 'עוד'];
+  return [...m.values()].sort((a, b) => go.indexOf(a.g) - go.indexOf(b.g) || pr(a) - pr(b) || a.n.localeCompare(b.n, 'he'));
 }
 /** מראה המקום של קטע בתוך טקסט שנטען. p הוא הנתיב שבונה flatText */
 export function segRef(t, p) {

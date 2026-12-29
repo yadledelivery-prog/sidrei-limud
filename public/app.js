@@ -23901,7 +23901,7 @@
   async function links(ref) {
     const j = await api("links/" + enc(ref) + "?with_text=0"), m = /* @__PURE__ */ new Map();
     for (const x of Array.isArray(j) ? j : []) {
-      const g = GRP[x.category] || "עוד", n = (x.collectiveTitle?.he || x.sourceHeRef || x.index_title || "").trim();
+      const g = /Commentary/.test(x.category) && x.type && x.type !== "commentary" ? "מביאים את הקטע" : GRP[x.category] || "עוד", n = (x.collectiveTitle?.he || x.sourceHeRef || x.index_title || "").trim();
       if (!n || !x.ref) continue;
       const k = g + "|" + n;
       (m.get(k) || m.set(k, { g, n, refs: [] }).get(k)).refs.push({ r: x.ref, h: x.sourceHeRef || n });
@@ -23909,8 +23909,8 @@
     const pr = (x) => {
       const i = FIRST.indexOf(qn(x.n));
       return i < 0 ? 99 : i;
-    }, go2 = Object.values(GRP);
-    return [...m.values()].sort((a, b) => (go2.indexOf(a.g) + 99) % 99 - (go2.indexOf(b.g) + 99) % 99 || pr(a) - pr(b) || a.n.localeCompare(b.n, "he"));
+    }, go2 = [...Object.values(GRP), "מביאים את הקטע", "עוד"];
+    return [...m.values()].sort((a, b) => go2.indexOf(a.g) - go2.indexOf(b.g) || pr(a) - pr(b) || a.n.localeCompare(b.n, "he"));
   }
   function segRef(t, p) {
     const a = p.split("_").map(Number), b = t.ref.replace(/ \d+[ab]?(?::\d+)*(?:-[\d:ab]+)?$/, "");
@@ -24010,7 +24010,7 @@
     ["הזרעים בדמעה, ברנה יקצרו", "תהילים קכ״ו", "Psalms 126:5", "long back"],
     ["והגית בו יומם ולילה", "יהושע א׳", "Joshua 1:8", "start night"],
     ["הרבה למדתי מרבותי, ומחבירי יותר מרבותי", "תענית ז׳ ע״א", "Taanit 7a", "chav"],
-    ["יגעתי ומצאתי, תאמין", "מגילה ו׳ ע״ב", "Megillah 6b", "start long"],
+    ["יגעתי ומצאתי, תאמן", "מגילה ו׳ ע״ב", "Megillah 6b", "start long"],
     ["אחד המרבה ואחד הממעיט, ובלבד שיכוין לבו לשמים", "ברכות י״ז ע״א", "Berakhot 17a", "long night"]
   ];
   function pick(w, seed) {
@@ -25114,6 +25114,7 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
     e.addEventListener("pointermove", (x) => {
       if (y0 == null) return;
       e.style.top = Math.max(0, Math.min(innerHeight - e.offsetHeight, t0 + x.clientY - y0)) + "px";
+      e.style.bottom = "auto";
     });
     for (const n of ["pointerup", "pointercancel"]) e.addEventListener(n, () => y0 = null);
   }
