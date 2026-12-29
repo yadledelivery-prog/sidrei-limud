@@ -24071,10 +24071,10 @@
   }
 
   // src/count.js
-  var URL_ = "";
-  var VER = "v22";
+  var URL_ = "https://script.google.com/macros/s/AKfycbxE6RnY939vlBUNp7Szjp-FzZvOAmbKHa0HAHUdd77aNn0P2OR6mXkPi9St7Pa69E0/exec";
+  var VER = "v23";
   var L = localStorage;
-  var url = () => URL_ || window.__cnt || "";
+  var url = () => window.__cnt || (location.hostname.endsWith(".github.io") ? URL_ : "");
   var g = (k) => {
     try {
       return L.getItem(k);

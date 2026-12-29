@@ -1,7 +1,7 @@
 // מונה שימוש: מספר מכשיר אקראי, סוג מכשיר וגרסה. שם נשלח רק אם המשתמש כתב אותו לצורך זה. בלי נתוני לימוד
-export const URL_ = ''; // כתובת הסקריפט count.gs. ריק: המונה כבוי
-export const VER = 'v22';
-const L = localStorage, url = () => URL_ || window.__cnt || '', g = k => { try { return L.getItem(k) } catch { return null } }, s = (k, v) => { try { L.setItem(k, v) } catch { } };
+export const URL_ = 'https://script.google.com/macros/s/AKfycbxE6RnY939vlBUNp7Szjp-FzZvOAmbKHa0HAHUdd77aNn0P2OR6mXkPi9St7Pa69E0/exec'; // כתובת הסקריפט count.gs. ריק: המונה כבוי. פעיל רק באתר החי, לא בבדיקות
+export const VER = 'v23';
+const L = localStorage, url = () => window.__cnt || (location.hostname.endsWith('.github.io') ? URL_ : ''), g = k => { try { return L.getItem(k) } catch { return null } }, s = (k, v) => { try { L.setItem(k, v) } catch { } };
 export const can = () => !!url(), on = () => can() && g('sl-c0') !== '1', name = () => g('sl-cn') || '';
 const alone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true, dev = () => /android/i.test(navigator.userAgent) ? 'a' : /iphone|ipad/i.test(navigator.userAgent) ? 'i' : 'c';
 const id = () => { let i = g('sl-ci'); if (!i) s('sl-ci', i = [...crypto.getRandomValues(new Uint8Array(10))].map(x => x.toString(16).padStart(2, '0')).join('')); return i };
