@@ -40,7 +40,7 @@ with sync_playwright() as p:
     say('למדתי ברכות דף ה עד ח ארבעים דקות')
     for t in ['למדתי מסילת ישרים פרק שלוש חצי שעה','סיימתי עלייה ראשונה','מתי השקיעה','מה הדף היומי','כמה למדתי השבוע','שים סימנייה בברכות דף ט','למדתי ברכות דף תת','בלה בלה בלה משהו לא ברור לגמרי כאן']: say(t)
     s('chat'); g.click('.shut')
-    g.click('[data-a=pt][data-k="0"][data-i="2"]'); g.click('[data-a=daily]')
+    g.locator('section [data-a=par]').first.click(); g.click('.sh [data-a=pt][data-k="0"][data-i="2"]'); g.click('.shut'); g.click('[data-a=daily]')
     g.click('text=רישום לימוד'); s('quick'); g.fill('#qt','חברותא'); g.click('.chips [data-m="45"]'); g.click('.sh button.pri'); s('today1')
     g.screenshot(path='shots/today_full.png',full_page=True)
     g.click('#nav [data-t=books]'); s('books'); g.locator('.vol').first.click(); s('book'); g.locator('.gr button').nth(10).click()
