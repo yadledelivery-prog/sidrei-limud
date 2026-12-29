@@ -46,6 +46,8 @@
     merge: () => merge,
     minutes: () => minutes,
     months: () => months,
+    moonAge: () => moonAge,
+    nightZ: () => nightZ,
     norm: () => norm,
     numAt: () => numAt,
     onSave: () => onSave,
@@ -23490,8 +23492,20 @@
       ["מנחה קטנה", z.minchaKetana()],
       ["פלג המנחה", z.plagHaMincha()],
       ["שקיעה", z.sunset()],
-      ["צאת הכוכבים", z.tzeit(8.5)]
+      ["צאת הכוכבים", z.tzeit(8.5)],
+      ["רבנו תם", new Date(+z.sunset() + 72 * 6e4)],
+      ["חצות הלילה", /* @__PURE__ */ new Date(+z.chatzot() + 432e5)]
     ].map(([n, t]) => ({ n, t }));
+  }
+  function nightZ(set, now2 = /* @__PURE__ */ new Date()) {
+    const a = zmanim(set, now2), g = (z, n) => z.find((x) => x.n === n).t, r = g(a, "הנץ החמה"), s = g(a, "שקיעה");
+    if (now2 >= r && now2 < s) return null;
+    const e = now2 < r ? zmanim(set, addDays(now2, -1)) : a, m = now2 < r ? a : zmanim(set, addDays(now2, 1)), t0 = +g(e, "צאת הכוכבים"), al = +g(m, "עלות השחר"), w = (al - t0) / 3;
+    return { l: [["שקיעה", "שקיעה", g(e, "שקיעה")], ["צאת הכוכבים", "צאת", g(e, "צאת הכוכבים")], ["רבנו תם", "ר״ת", g(e, "רבנו תם")], ["חצות הלילה", "חצות", g(e, "חצות הלילה")], ["עלות השחר", "עלות", g(m, "עלות השחר")], ["זמן טלית ותפילין", "טו״ת", g(m, "משיכיר")], ["הנץ החמה", "זריחה", g(m, "הנץ החמה")]].map(([n, k, t]) => ({ n, k, t })), w: [0, 1, 2].map((i) => [t0 + w * i, t0 + w * (i + 1)]) };
+  }
+  function moonAge(d2 = /* @__PURE__ */ new Date()) {
+    const T = (d2 / 864e5 + 24405875e-1 - 2451545) / 36525, k = Math.PI / 180, sn = (x) => Math.sin(x * k), D3 = 297.8501921 + 445267.1114034 * T, M = 357.5291092 + 35999.0502909 * T, A2 = 134.9633964 + 477198.8675055 * T;
+    return ((D3 + 6.289 * sn(A2) - 2.1 * sn(M) + 1.274 * sn(2 * D3 - A2) + 0.658 * sn(2 * D3) + 0.214 * sn(2 * A2) + 0.11 * sn(D3)) % 360 + 360) % 360;
   }
   function hebNow(set, now2 = /* @__PURE__ */ new Date()) {
     const z = new Zmanim(location2(set), now2, false), night2 = now2 > z.sunset();
@@ -24918,8 +24932,35 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
     clearTimeout(toast.k);
     toast.k = setTimeout(() => e.className = "", 5e3);
   }
+  var sunSvg = (x, y) => `<g class="sunc" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">${[...Array(12)].map((_, i) => `<path d="M-2.6 -15L0 -${i % 2 ? 20 : 23}L2.6 -15Z" transform="rotate(${i * 30})"/>`).join("")}<circle r="12.5"/></g>`;
+  function moonSvg(x, y, d2 = /* @__PURE__ */ new Date(), R2 = 17) {
+    const a = moonAge(d2), c = Math.cos(a * Math.PI / 180), rx = Math.abs(c) * R2;
+    return `<g class="moon" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="${R2}" class="mb0"/><path d="M0 ${-R2}A${R2} ${R2} 0 0 1 0 ${R2}A${rx.toFixed(2)} ${R2} 0 0 ${c > 0 ? 0 : 1} 0 ${-R2}Z"${a > 180 ? ' transform="scale(-1 1)"' : ""}/><circle r="${R2}" class="mr"/></g>`;
+  }
+  var WN = ["משמרת ראשונה", "משמרת שנייה", "משמרת שלישית"];
+  var watchAt = (n) => n && Date.now() >= n.l[3].t ? n.w.findIndex(([a, b]) => Date.now() >= a && Date.now() < b) : -1;
+  function arcN(n) {
+    const W2 = 640, H2 = 170, L = n.l, t = Date.now(), y = (p) => 138 - Math.sin(Math.PI * p) * 108, x = (p) => 48 + (W2 - 96) * (1 - p), at = (d2) => {
+      let i = L.findIndex((m, k) => k && d2 <= m.t);
+      if (i < 1) i = d2 <= L[0].t ? 1 : L.length - 1;
+      return Math.max(0, Math.min(1, (i - 1 + (d2 - L[i - 1].t) / (L[i].t - L[i - 1].t)) / (L.length - 1)));
+    };
+    const seg = (a, b) => [...Array(25)].map((_, i) => {
+      const p = a + (b - a) * i / 24;
+      return x(p).toFixed(1) + " " + y(p).toFixed(1);
+    }), on2 = t >= L[3].t;
+    return `<svg class="arc nt${on2 ? " won" : ""}" viewBox="0 -16 ${W2} ${H2 + 40}" role="img" aria-label="מהלך הלילה: ${L.map((m) => m.n + " " + hhmm2(m.t)).join(", ")}"><path d="M${seg(0, 1).join("L")}Z" class="sky"/>${n.w.map(([a, b], i) => {
+      const p = at(a), q = at(b);
+      return `<path class="w${i}" d="M${x(p).toFixed(1)} 138L${seg(p, q).join("L")}L${x(q).toFixed(1)} 138Z"/>`;
+    }).join("")}<path d="M${seg(0, 1).join("L")}" class="ln"/>${[[150, 40], [96, 74], [236, 14], [420, 12], [520, 48], [566, 82]].map((s) => `<circle cx="${s[0]}" cy="${s[1]}" r="1.8" class="dot"/>`).join("")}${L.map((m, i) => {
+      const p = i / (L.length - 1), X = x(p), Y = y(p);
+      return `<circle cx="${X}" cy="${Y}" r="4" class="dot"/><text x="${X}" y="${Y + 26}">${m.k}</text><text x="${X}" y="${Y + 46}" class="tm">${hhmm2(m.t)}</text>`;
+    }).join("")}${moonSvg(x(at(t)), y(at(t)) - 18)}</svg>`;
+  }
   function arc(z) {
-    const g = (n) => z.find((x2) => x2.n.startsWith(n)).t, r = g("הנץ"), s = g("שקיעה"), t = Date.now(), W2 = 640, H2 = 170, x = (d2) => 70 + (W2 - 140) * (1 - Math.max(-0.12, Math.min(1.12, (d2 - r) / (s - r)))), y = (d2) => {
+    const n = nightZ(sets2());
+    if (n) return arcN(n);
+    const g = (n2) => z.find((x2) => x2.n.startsWith(n2)).t, r = g("הנץ"), s = g("שקיעה"), t = Date.now(), W2 = 640, H2 = 170, x = (d2) => 70 + (W2 - 140) * (1 - Math.max(-0.12, Math.min(1.12, (d2 - r) / (s - r)))), y = (d2) => {
       const f = (d2 - r) / (s - r);
       return 138 - Math.sin(Math.PI * Math.max(0, Math.min(1, f))) * 108 + (f < 0 || f > 1 ? 14 : 0);
     };
@@ -24927,12 +24968,11 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
       const d2 = +r + (s - r) * i / 40;
       return x(d2).toFixed(1) + " " + y(d2).toFixed(1);
     });
-    const mk = [["הנץ", "הנץ", 0], ["סוף זמן ק״ש (גר״א)", "ק״ש", 1], ["חצות", "חצות", 1], ["מנחה קטנה", "מנחה ק׳", 1], ["שקיעה", "שקיעה", 0]].map(([n, l, up]) => {
-      const d2 = g(n), X = x(d2), Y = y(d2);
+    const mk = [["הנץ", "הנץ", 0], ["סוף זמן ק״ש (גר״א)", "ק״ש", 1], ["חצות", "חצות", 1], ["מנחה קטנה", "מנחה ק׳", 1], ["שקיעה", "שקיעה", 0]].map(([n2, l, up]) => {
+      const d2 = g(n2), X = x(d2), Y = y(d2);
       return `<circle cx="${X}" cy="${Y}" r="4" class="dot"/><text x="${X}" y="${Y + (up ? 26 : 26)}">${l}</text><text x="${X}" y="${Y + 44}" class="tm">${hhmm2(d2)}</text>`;
     }).join("");
-    const day3 = t > r && t < s;
-    return `<svg class="arc" viewBox="0 0 ${W2} ${H2 + 24}" role="img" aria-label="מהלך היום: הנץ ${hhmm2(r)}, שקיעה ${hhmm2(s)}"><path d="M${pts.join("L")}Z" class="sky"/><path d="M${pts.join("L")}" class="ln"/>${mk}<circle cx="${x(t)}" cy="${y(t)}" r="${day3 ? 13 : 9}" class="${day3 ? "sunc" : "moon"}"/></svg>`;
+    return `<svg class="arc" viewBox="0 -16 ${W2} ${H2 + 40}" role="img" aria-label="מהלך היום: הנץ ${hhmm2(r)}, שקיעה ${hhmm2(s)}"><path d="M${pts.join("L")}Z" class="sky"/><path d="M${pts.join("L")}" class="ln"/>${mk}${sunSvg(x(t), y(t) - 17)}</svg>`;
   }
   var nextZ = (z) => z.find((x) => x.t > /* @__PURE__ */ new Date());
   function alTiles(p) {
@@ -24983,7 +25023,13 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
       return o ? `<li>${btn("daily", dn ? I("ok") : "", "ck" + (dn ? " on" : ""), `data-id="${id}" data-k="${k}" aria-pressed="${!!dn}" aria-label="סימון ${esc2(n)}"`)}<div><b>${esc2(o.t)}</b><small>${esc2(n)}</small></div>${o.ref ? btn("read", "פתיחה", "sec", `data-r="${esc2(o.ref)}" data-n="${esc2(n + ": " + o.t)}"`) : ""}</li>` : "";
     }).join("") || '<li class="mut">לא נבחרו מסלולים</li>'}</ul>`;
   }
-  var heroHtml = (s, d2, h, night2, z, nz2, p) => `<header class="hero"><div class="top"><div><h1>${esc2(hebDate(h))}</h1><p>${night2 ? "אור ליום " + DAYS[h.getDay()] : "יום " + DAYS[d2.getDay()]}, ${d2.toLocaleDateString("he-IL", { day: "numeric", month: "long" })} · פרשת ${esc2(p.he)}</p></div>${btn("settings", I("gear"), "ico", 'aria-label="הגדרות"')}</div>${arc(z)}<p class="nz">${nz2 ? `${esc2(nz2.n)} בשעה <b>${hhmm2(nz2.t)}</b>` : "אחרי צאת הכוכבים"} · ${esc2(s.city)}</p></header>`;
+  var heroHtml = (s, d2, h, night2, z, nz2, p) => `<header class="hero"><div class="top"><div><h1>${esc2(hebDate(h))}</h1><p>${night2 ? "אור ליום " + DAYS[h.getDay()] : "יום " + DAYS[d2.getDay()]}, ${d2.toLocaleDateString("he-IL", { day: "numeric", month: "long" })} · פרשת ${esc2(p.he)}</p></div>${btn("settings", I("gear"), "ico", 'aria-label="הגדרות"')}</div>${arc(z)}${watchLine()}<p class="nz">${(nz2 = nightZ(s)?.l.find((x) => x.t > d2) || nz2) ? `${esc2(nz2.n)} בשעה <b>${hhmm2(nz2.t)}</b>` : "אחרי צאת הכוכבים"} · ${esc2(s.city)}</p></header>`;
+  var watchLine = () => {
+    const n = nightZ(sets2());
+    if (!n || Date.now() < n.l[3].t) return "";
+    const c = watchAt(n);
+    return `<p class="msh">${n.w.map(([, b], i) => `<span class="${i === c ? "cur" : ""}"><i class="w${i}"></i>${WN[i]}${i === c ? ", עד " + hhmm2(new Date(b)) : ""}</span>`).join("")}</p>`;
+  };
   function vToday() {
     const s = sets2(), d2 = /* @__PURE__ */ new Date(), { h, night: night2 } = now(), z = zmanim(s, d2), nz2 = nextZ(z), p = currentParsha(h), bh = behind(h), logs = all2("logs").filter((l) => l.d === today2()).sort((a, b) => b.at - a.at), tm = timer();
     const act = all2("books").filter((b) => !b.fin).sort((a, b) => (b.u || 0) - (a.u || 0)).slice(0, 4), sed = (s.sed || []).filter((x) => x.days.includes(d2.getDay()));
@@ -26623,7 +26669,7 @@ ${dur(s.m)}, ${dayT(s.days)}
       } }]);
     }
     if (p.k === "zman") {
-      const z = zmanim(sets2(), /* @__PURE__ */ new Date()), k = [["שקיעה", "שקיעה"], ["זריחה", "הנץ"], ["הנץ", "הנץ"], ["צאת", "צאת"], ["חצות", "חצות"], ["קטנה", "מנחה קטנה"], ["מנחה", "מנחה גדולה"], ["פלג", "פלג"], ["שמע|קש", "סוף זמן ק״ש (גר״א)"], ["תפילה", "סוף זמן תפילה"]].find((x) => new RegExp(x[0]).test(p.q)), o = z.find((x) => k && x.n.startsWith(k[1])) || nextZ(z) || z[11];
+      const z = zmanim(sets2(), /* @__PURE__ */ new Date()), k = [["שקיעה", "שקיעה"], ["זריחה", "הנץ"], ["הנץ", "הנץ"], ["צאת", "צאת"], ["חצות הלילה|חצות לילה", "חצות הלילה"], ["תם", "רבנו תם"], ["עלות", "עלות"], ["טלית|תפילין", "משיכיר"], ["חצות", "חצות"], ["קטנה", "מנחה קטנה"], ["מנחה", "מנחה גדולה"], ["פלג", "פלג"], ["שמע|קש", "סוף זמן ק״ש (גר״א)"], ["תפילה", "סוף זמן תפילה"]].find((x) => new RegExp(x[0]).test(p.q)), o = z.find((x) => k && x.n.startsWith(k[1])) || nextZ(z) || z[11];
       return bot(`${o.n}: ${hhmm2(o.t)} (${sets2().city})`);
     }
     if (p.k === "sum") {
@@ -26707,7 +26753,8 @@ ${dur(s.m)}, ${dayT(s.days)}
   };
   var syncSt = () => gUse() ? syncMsg || (lastSync() ? "נשמר ב־Drive " + whenS(lastSync()) : "עוד לא נשמר ב־Drive") + (waitN() ? ". יש שינויים שמחכים לשמירה" : "") : !isOn() ? "הנתונים שמורים רק במכשיר הזה." : syncMsg || (lastSync() ? "מחובר. סונכרן לאחרונה " + whenS(lastSync()) : "מחובר. עוד לא היה סנכרון.");
   var later = () => +localStorage.getItem("sl-glater") > Date.now();
-  var gOffer = () => later() ? "" : `<section class="bgd"><p><b>לשמור את הלימוד שלך גם מחוץ לטלפון?</b></p><p class="mut">בכניסה עם Google נוצר גיליון ב־Drive שלך. אם תחליף מכשיר או תמחק את הדפדפן, הכול יחזור, ואפשר להמשיך גם ממכשיר נוסף. אפשר להמשיך גם בלי זה.</p><div class="row">${btn("glogin", "כניסה עם Google", "pri")}${btn("glater", "לא עכשיו", "lnk")}</div></section>`;
+  var gOffer = () => later() ? "" : (ready().catch(() => {
+  }), 0) || `<section class="bgd"><p><b>לשמור את הלימוד שלך גם מחוץ לטלפון?</b></p><p class="mut">בכניסה עם Google נוצר גיליון ב־Drive שלך. אם תחליף מכשיר או תמחק את הדפדפן, הכול יחזור, ואפשר להמשיך גם ממכשיר נוסף. אפשר להמשיך גם בלי זה.</p><div class="row">${btn("glogin", "כניסה עם Google", "pri")}${btn("glater", "לא עכשיו", "lnk")}</div></section>`;
   function syncLine() {
     if (gUse()) return `<section class="bgd syn"><p class="${live() && !sErr && !waitN() ? "dn" : "mut"}"><span>${esc2(syncSt())}</span></p>${live() && !sErr ? btn("settings", "פרטים", "lnk") : btn("glogin", "שמירה עכשיו", "sec")}</section>`;
     if (gCan()) return rows().length > 1 ? gOffer() : "";

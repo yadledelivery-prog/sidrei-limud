@@ -22,7 +22,18 @@ export function zmanim(set, date) {
   return [['עלות השחר', z.alotHaShachar()], ['משיכיר', z.misheyakir()], ['הנץ החמה', z.sunrise()],
     ['סוף זמן ק״ש (מג״א)', z.sofZmanShmaMGA()], ['סוף זמן ק״ש (גר״א)', z.sofZmanShma()], ['סוף זמן תפילה (גר״א)', z.sofZmanTfilla()],
     ['חצות היום', z.chatzot()], ['מנחה גדולה', z.minchaGedola()], ['מנחה קטנה', z.minchaKetana()], ['פלג המנחה', z.plagHaMincha()],
-    ['שקיעה', z.sunset()], ['צאת הכוכבים', z.tzeit(8.5)]].map(([n, t]) => ({ n, t }));
+    ['שקיעה', z.sunset()], ['צאת הכוכבים', z.tzeit(8.5)], ['רבנו תם', new Date(+z.sunset() + 72 * 6e4)], ['חצות הלילה', new Date(+z.chatzot() + 432e5)]].map(([n, t]) => ({ n, t }));
+}
+/** זמני הלילה הנוכחי, או null ביום. שלוש משמרות שוות, מצאת הכוכבים עד עלות השחר */
+export function nightZ(set, now = new Date()) {
+  const a = zmanim(set, now), g = (z, n) => z.find(x => x.n === n).t, r = g(a, 'הנץ החמה'), s = g(a, 'שקיעה'); if (now >= r && now < s) return null;
+  const e = now < r ? zmanim(set, addDays(now, -1)) : a, m = now < r ? a : zmanim(set, addDays(now, 1)), t0 = +g(e, 'צאת הכוכבים'), al = +g(m, 'עלות השחר'), w = (al - t0) / 3;
+  return { l: [['שקיעה', 'שקיעה', g(e, 'שקיעה')], ['צאת הכוכבים', 'צאת', g(e, 'צאת הכוכבים')], ['רבנו תם', 'ר״ת', g(e, 'רבנו תם')], ['חצות הלילה', 'חצות', g(e, 'חצות הלילה')], ['עלות השחר', 'עלות', g(m, 'עלות השחר')], ['זמן טלית ותפילין', 'טו״ת', g(m, 'משיכיר')], ['הנץ החמה', 'זריחה', g(m, 'הנץ החמה')]].map(([n, k, t]) => ({ n, k, t })), w: [0, 1, 2].map(i => [t0 + w * i, t0 + w * (i + 1)]) };
+}
+/** מופע הירח: הזווית מהשמש, 0 מולד, 180 ירח מלא (Meeus, פרק 48) */
+export function moonAge(d = new Date()) {
+  const T = (d / 864e5 + 2440587.5 - 2451545) / 36525, k = Math.PI / 180, sn = x => Math.sin(x * k), D = 297.8501921 + 445267.1114034 * T, M = 357.5291092 + 35999.0502909 * T, A = 134.9633964 + 477198.8675055 * T;
+  return (((D + 6.289 * sn(A) - 2.1 * sn(M) + 1.274 * sn(2 * D - A) + .658 * sn(2 * D) + .214 * sn(2 * A) + .11 * sn(D)) % 360) + 360) % 360;
 }
 /** התאריך העברי כעת, כולל מעבר היום בשקיעה */
 export function hebNow(set, now = new Date()) {
