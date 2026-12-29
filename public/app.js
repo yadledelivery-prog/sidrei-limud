@@ -24072,7 +24072,7 @@
 
   // src/count.js
   var URL_ = "https://script.google.com/macros/s/AKfycbxE6RnY939vlBUNp7Szjp-FzZvOAmbKHa0HAHUdd77aNn0P2OR6mXkPi9St7Pa69E0/exec";
-  var VER = "v24";
+  var VER = "v25";
   var L = localStorage;
   var url = () => window.__cnt || (location.hostname.endsWith(".github.io") ? URL_ : "");
   var g = (k) => {
@@ -24317,9 +24317,9 @@
   var COL = {
     // ערכות נושא מלאות. הכללים שלהן ב־style.css. sh: רדיוס הסמלים בתצוגה
     bm: { n: "בית מדרש", skin: 1, sh: [8, 8], bg: ["#faf3e5", "#211916"], wine: ["#571b29", "#39131e"], acc: ["#742b36", "#f0ce8a"], fill: ["#702535", "#793042"], tint: ["#eee1ca", "#30241f"], line: ["#d8c29d", "#594333"], arc: ["#8a4b4c", "#8a4b4c"], arcl: ["#f5d99c", "#f5d99c"] },
-    emerald: { n: "אמרלד וזהב", skin: 1, sh: [7, 7], bg: ["#faf3e5", "#211916"], wine: ["#124b43", "#092e2b"], acc: ["#1b5b4d", "#f0ce8a"], fill: ["#14594d", "#246e5d"], tint: ["#eee1ca", "#30241f"], line: ["#d8c29d", "#594333"], arc: ["#38796c", "#38796c"], arcl: ["#f5d99c", "#f5d99c"] },
-    sapphire: { n: "ספיר וזהב", skin: 1, sh: [6, 5], bg: ["#faf3e5", "#211916"], wine: ["#163a63", "#101f3d"], acc: ["#24517c", "#f0ce8a"], fill: ["#214d7b", "#315d8e"], tint: ["#eee1ca", "#30241f"], line: ["#d8c29d", "#594333"], arc: ["#466d97", "#466d97"], arcl: ["#f5d99c", "#f5d99c"] },
-    olive: { n: "אבן ירושלמית", skin: 1, sh: [4, 4], bg: ["#f7eddb", "#242319"], wine: ["#4b492b", "#302e1c"], acc: ["#555328", "#f0ce8a"], fill: ["#56552b", "#686235"], tint: ["#e9ddbf", "#302d21"], line: ["#d4c4a5", "#5b5036"], arc: ["#77754a", "#77754a"], arcl: ["#f5d99c", "#f5d99c"] },
+    emerald: { art: 1, n: "אמרלד וזהב", skin: 1, sh: [7, 7], bg: ["#faf3e5", "#211916"], wine: ["#124b43", "#092e2b"], acc: ["#1b5b4d", "#f0ce8a"], fill: ["#14594d", "#246e5d"], tint: ["#eee1ca", "#30241f"], line: ["#d8c29d", "#594333"], arc: ["#38796c", "#38796c"], arcl: ["#f5d99c", "#f5d99c"] },
+    sapphire: { art: 1, n: "ספיר וזהב", skin: 1, sh: [6, 5], bg: ["#faf3e5", "#211916"], wine: ["#163a63", "#101f3d"], acc: ["#24517c", "#f0ce8a"], fill: ["#214d7b", "#315d8e"], tint: ["#eee1ca", "#30241f"], line: ["#d8c29d", "#594333"], arc: ["#466d97", "#466d97"], arcl: ["#f5d99c", "#f5d99c"] },
+    olive: { art: 1, n: "אבן ירושלמית", skin: 1, sh: [4, 4], bg: ["#f7eddb", "#242319"], wine: ["#4b492b", "#302e1c"], acc: ["#555328", "#f0ce8a"], fill: ["#56552b", "#686235"], tint: ["#e9ddbf", "#302d21"], line: ["#d4c4a5", "#5b5036"], arc: ["#77754a", "#77754a"], arcl: ["#f5d99c", "#f5d99c"] },
     wine: { n: "בורדו", wine: ["#6b1a2c", "#4c1220"], acc: ["#7a1f33", "#f09aa9"], fill: ["#7a1f33", "#a33a50"], tint: ["#f6e9e6", "#26191a"], line: ["#e2d0cb", "#43302f"], arc: ["#8c3347", "#8c3347"], arcl: ["#f0c3bd", "#f0c3bd"] },
     navy: { n: "כחול", wine: ["#1c3557", "#12233d"], acc: ["#1d4a80", "#9cc4f0"], fill: ["#1f4e86", "#2c5f9e"], tint: ["#e8eef6", "#172131"], line: ["#c9d5e4", "#2e3f57"], arc: ["#3a659a", "#2f5688"], arcl: ["#bcd4ef", "#a6c4e6"] },
     forest: { n: "ירוק", wine: ["#1f4a36", "#123024"], acc: ["#1f5a40", "#9ad6b4"], fill: ["#23694a", "#2b7050"], tint: ["#e7f1ea", "#16231c"], line: ["#c6dccd", "#2c4537"], arc: ["#3d7d5f", "#336b50"], arcl: ["#bfe3cf", "#a5d3ba"] },
@@ -24340,8 +24340,8 @@
   var SKINS = pick(true);
   var PLAIN = pick(false);
   function mini(k) {
-    const c = COL[k], [rx, ry] = c.sh, i = 0;
-    return `<svg viewBox="0 0 120 92" aria-hidden="true"><rect width="120" height="92" fill="${c.bg[i]}"/><rect width="120" height="34" fill="${c.wine[i]}"/><path d="M28 28Q60 2 92 28Z" fill="${c.arc[i]}"/><path d="M28 28Q60 2 92 28" fill="none" stroke="${c.arcl[i]}" stroke-width="1.5"/><circle cx="68" cy="15" r="3" fill="#ffd36b"/><path d="M0 34H120" stroke="#b68b4f" stroke-width="1.5"/>${[[24, 50], [24, 74], [96, 50], [96, 74]].map(([x, y]) => `<rect x="${x - 8}" y="${y - 8}" width="16" height="16" rx="${rx}" ry="${ry}" fill="${c.tint[i]}" stroke="#ac8244"/>`).join("")}<circle cx="60" cy="62" r="19" fill="${c.fill[i]}" stroke="#d2a75b" stroke-width="2"/><path d="M50 59H70M54 66H66" stroke="#ffe0a0" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+    const c = COL[k], [rx, ry] = c.sh, a = c.art, sat = (x, y) => `<rect x="${x - 8}" y="${y - 8}" width="16" height="16" rx="${rx}" ry="${ry}" fill="${a ? "#fbecca" : c.tint[0]}" stroke="${a ? "#d6af69" : "#ac8244"}"${a ? ' stroke-width="1.5"' : ""}/>`;
+    return `<svg viewBox="0 0 120 92" aria-hidden="true"><rect width="120" height="92" fill="${a ? c.wine[0] : c.bg[0]}"/><rect width="120" height="34" fill="${c.wine[0]}"/><path d="M34 ${a ? 18 : 28}Q60 ${a ? 0 : 2} 86 ${a ? 18 : 28}Z" fill="${c.arc[0]}"/><path d="M34 ${a ? 18 : 28}Q60 ${a ? 0 : 2} 86 ${a ? 18 : 28}" fill="none" stroke="${c.arcl[0]}" stroke-width="1.5"/><circle cx="68" cy="${a ? 10 : 16}" r="3" fill="#ffd36b"/>${a ? `<image href="art-${k}.jpg" y="22" width="120" height="17" preserveAspectRatio="xMidYMid slice"/><path d="M0 22H120" stroke="#b68b4f"/>` : ""}<path d="M0 ${a ? 39 : 34}H120" stroke="#b68b4f" stroke-width="1.5"/>${[[24, 53], [24, 77], [96, 53], [96, 77]].map((q) => sat(...q)).join("")}<circle cx="60" cy="65" r="19" fill="${c.fill[0]}" stroke="#d2a75b" stroke-width="2"/><path d="M50 62H70M54 69H66" stroke="#ffe0a0" stroke-width="2.5" stroke-linecap="round"/></svg>`;
   }
 
   // src/hizuk.js
