@@ -24072,7 +24072,7 @@
 
   // src/count.js
   var URL_ = "https://script.google.com/macros/s/AKfycbxE6RnY939vlBUNp7Szjp-FzZvOAmbKHa0HAHUdd77aNn0P2OR6mXkPi9St7Pa69E0/exec";
-  var VER = "v25";
+  var VER = "v26";
   var L = localStorage;
   var url = () => window.__cnt || (location.hostname.endsWith(".github.io") ? URL_ : "");
   var g = (k) => {
@@ -25022,23 +25022,22 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
   }
   var WN = ["משמרת ראשונה", "משמרת שנייה", "משמרת שלישית"];
   var watchAt = (n) => n && Date.now() >= n.l[3].t ? n.w.findIndex(([a, b]) => Date.now() >= a && Date.now() < b) : -1;
+  var NL = { "צאת": [518, 158, 138], "ר״ת": [564, 34, 64], "עלות": [76, 34, 64], "טו״ת": [122, 158, 138] };
   function arcN(n) {
-    const W2 = 640, H2 = 170, L2 = n.l, t = Date.now(), y = (p) => 138 - Math.sin(Math.PI * p) * 108, x = (p) => 48 + (W2 - 96) * (1 - p), at = (d2) => {
-      let i = L2.findIndex((m, k) => k && d2 <= m.t);
-      if (i < 1) i = d2 <= L2[0].t ? 1 : L2.length - 1;
-      return Math.max(0, Math.min(1, (i - 1 + (d2 - L2[i - 1].t) / (L2[i].t - L2[i - 1].t)) / (L2.length - 1)));
-    };
+    const W2 = 640, H2 = 170, L2 = n.l, t = Date.now(), t0 = +L2[0].t, at = (d2) => Math.max(0, Math.min(1, (d2 - t0) / (L2.at(-1).t - t0))), y = (p) => 138 - Math.sin(Math.PI * p) * 108, x = (p) => 48 + (W2 - 96) * (1 - p), f = (v) => v.toFixed(1);
     const seg = (a, b) => [...Array(25)].map((_, i) => {
       const p = a + (b - a) * i / 24;
-      return x(p).toFixed(1) + " " + y(p).toFixed(1);
-    }), on3 = t >= L2[3].t;
+      return f(x(p)) + " " + f(y(p));
+    }), on3 = t >= L2[3].t, hrs = [];
+    for (let h = Math.ceil(t0 / 36e5) * 36e5; h < L2.at(-1).t; h += 36e5) hrs.push(`M${f(x(at(h)))} 138v-6`);
+    const lbl = (m) => {
+      const X = x(at(m.t)), Y = y(at(m.t)), [lx, ly, le] = NL[m.k] || [X, m.k === "חצות" ? Y + 26 : 164], ln = le && (le < Y ? `M${f(X)} ${f(Y)}L${lx + (X - lx) * 0.35} ${le}` : `M${f(X)} ${f(Y)}V${le}L${lx + Math.sign(X - lx) * 24} ${ly - 11}`);
+      return `${ln ? `<path d="${ln}" class="ld"/>` : ""}<circle cx="${f(X)}" cy="${f(Y)}" r="4" class="dot"/><text x="${f(lx)}" y="${f(ly + (NL[m.k] && le > Y ? 6 : 0))}">${m.k}</text><text x="${f(lx)}" y="${f(ly + (NL[m.k] && le > Y ? 26 : 20))}" class="tm">${hhmm2(m.t)}</text>`;
+    };
     return `<svg class="arc nt${on3 ? " won" : ""}" viewBox="0 -16 ${W2} ${H2 + 40}" role="img" aria-label="מהלך הלילה: ${L2.map((m) => m.n + " " + hhmm2(m.t)).join(", ")}"><path d="M${seg(0, 1).join("L")}Z" class="sky"/>${n.w.map(([a, b], i) => {
       const p = at(a), q = at(b);
-      return `<path class="w${i}" d="M${x(p).toFixed(1)} 138L${seg(p, q).join("L")}L${x(q).toFixed(1)} 138Z"/>`;
-    }).join("")}<path d="M${seg(0, 1).join("L")}" class="ln"/>${[[150, 40], [96, 74], [236, 14], [420, 12], [520, 48], [566, 82]].map((s2) => `<circle cx="${s2[0]}" cy="${s2[1]}" r="1.8" class="dot"/>`).join("")}${L2.map((m, i) => {
-      const p = i / (L2.length - 1), X = x(p), Y = y(p);
-      return `<circle cx="${X}" cy="${Y}" r="4" class="dot"/><text x="${X}" y="${Y + 26}">${m.k}</text><text x="${X}" y="${Y + 46}" class="tm">${hhmm2(m.t)}</text>`;
-    }).join("")}${moonSvg(x(at(t)), y(at(t)) - 18)}</svg>`;
+      return `<path class="w${i}" d="M${f(x(p))} 138L${seg(p, q).join("L")}L${f(x(q))} 138Z"/>`;
+    }).join("")}<path d="${hrs.join("")}" class="hr"/><path d="M${seg(0, 1).join("L")}" class="ln"/>${[[196, 26], [22, 84], [242, 6], [408, 8], [452, 30], [618, 84]].map((s2) => `<circle cx="${s2[0]}" cy="${s2[1]}" r="1.8" class="dot"/>`).join("")}${L2.map(lbl).join("")}${moonSvg(x(at(t)), y(at(t)) - 18)}</svg>`;
   }
   function arc(z) {
     const n = nightZ(sets2());
@@ -25052,8 +25051,8 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
       return x(d2).toFixed(1) + " " + y(d2).toFixed(1);
     });
     const mk = [["הנץ", "הנץ", 0], ["סוף זמן ק״ש (גר״א)", "ק״ש", 1], ["חצות", "חצות", 1], ["מנחה קטנה", "מנחה ק׳", 1], ["שקיעה", "שקיעה", 0]].map(([n2, l, up]) => {
-      const d2 = g2(n2), X = x(d2), Y = y(d2);
-      return `<circle cx="${X}" cy="${Y}" r="4" class="dot"/><text x="${X}" y="${Y + (up ? 26 : 26)}">${l}</text><text x="${X}" y="${Y + 44}" class="tm">${hhmm2(d2)}</text>`;
+      const d2 = g2(n2), X = x(d2), Y = y(d2), Z = X + (l === "ק״ש" ? -8 : l === "מנחה ק׳" ? 20 : 0);
+      return `<circle cx="${X}" cy="${Y}" r="4" class="dot"/><text x="${Z}" y="${Y + 26}">${l}</text><text x="${Z}" y="${Y + 47}" class="tm">${hhmm2(d2)}</text>`;
     }).join("");
     return `<svg class="arc" viewBox="0 -16 ${W2} ${H2 + 40}" role="img" aria-label="מהלך היום: הנץ ${hhmm2(r)}, שקיעה ${hhmm2(s2)}"><path d="M${pts.join("L")}Z" class="sky"/><path d="M${pts.join("L")}" class="ln"/>${mk}${sunSvg(x(t), y(t) - 17)}</svg>`;
   }
