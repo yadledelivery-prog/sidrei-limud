@@ -105,17 +105,17 @@
   function isDate(obj) {
     return obj instanceof Date;
   }
-  function toFixed(year, month, day) {
+  function toFixed(year, month, day2) {
     const py = year - 1;
-    return 365 * py + quotient(py, 4) - quotient(py, 100) + quotient(py, 400) + quotient(367 * month - 362, 12) + (month <= 2 ? 0 : isGregLeapYear(year) ? -1 : -2) + day;
+    return 365 * py + quotient(py, 4) - quotient(py, 100) + quotient(py, 400) + quotient(367 * month - 362, 12) + (month <= 2 ? 0 : isGregLeapYear(year) ? -1 : -2) + day2;
   }
-  function greg2abs(date) {
-    if (!isDate(date)) {
-      throw new TypeError(`not a Date: ${date}`);
-    } else if (isNaN(date.getTime())) {
+  function greg2abs(date2) {
+    if (!isDate(date2)) {
+      throw new TypeError(`not a Date: ${date2}`);
+    } else if (isNaN(date2.getTime())) {
       throw new RangeError("Invalid Date");
     }
-    const abs = toFixed(date.getFullYear(), date.getMonth() + 1, date.getDate());
+    const abs = toFixed(date2.getFullYear(), date2.getMonth() + 1, date2.getDate());
     return abs;
   }
   function abs2greg(abs) {
@@ -127,8 +127,8 @@
     const priorDays = abs - toFixed(year, 1, 1);
     const correction = abs < toFixed(year, 3, 1) ? 0 : isGregLeapYear(year) ? 1 : 2;
     const month = quotient(12 * (priorDays + correction) + 373, 367);
-    const day = abs - toFixed(year, month, 1) + 1;
-    const dt = new Date(year, month - 1, day);
+    const day2 = abs - toFixed(year, month, 1) + 1;
+    const dt = new Date(year, month - 1, day2);
     if (year < 100 && year >= 0) {
       dt.setFullYear(year);
     }
@@ -174,8 +174,8 @@
     const late = 1 - weekday >> 31;
     const molBump = monBump & isMon | tueBump & ~isMon;
     const bump = wkdBump & late | molBump & ~late;
-    const day = Math.imul(mon, 29) + Math.imul(mhi, CHREM) + dd;
-    return day - SHIFT_D + bump | 0;
+    const day2 = Math.imul(mon, 29) + Math.imul(mhi, CHREM) + dd;
+    return day2 - SHIFT_D + bump | 0;
   }
   var MAX_YEAR = 5879541;
   var MAX_RD = 2146110218;
@@ -198,14 +198,14 @@
     const mm = civ + 6 - (12 + leap2 & 6 + leap2 - civ >> 31);
     return { yy, mm, dd };
   }
-  function hebrewToRd(year, month, day) {
+  function hebrewToRd(year, month, day2) {
     const y = yearToRd(year);
     const len = yearToRd(year + 1) - y;
     const leap2 = 355 - len >>> 31;
     const civ = month + 6 + leap2 - (12 + leap2 & ~(month - 7 >> 31));
     const m = civ * 945 - 926 + leap2 * 8 >> 5;
     const type = len - 354 - 30 * leap2;
-    const d2 = day + (type & 5 - 2 * civ - type >> 31);
+    const d2 = day2 + (type & 5 - 2 * civ - type >> 31);
     return EPOCH - 1 + y + m + d2;
   }
 
@@ -279,14 +279,14 @@
       throw new TypeError(`param '${name}' not a number: ${n}`);
     }
   }
-  function hebrew2abs(year, month, day) {
+  function hebrew2abs(year, month, day2) {
     assertNumber(year, "year");
     assertNumber(month, "month");
-    assertNumber(day, "day");
+    assertNumber(day2, "day");
     if (year < 1 || year > MAX_YEAR) {
       throw new RangeError(`hebrew2abs: invalid year ${year}`);
     }
-    return hebrewToRd(year, month, day);
+    return hebrewToRd(year, month, day2);
   }
   function abs2hebrew(abs) {
     assertNumber(abs, "abs");
@@ -359,9 +359,9 @@
     const pElapsed = 204 + 793 * (mElapsed % 1080);
     const hElapsed = 5 + 12 * mElapsed + 793 * Math.floor(mElapsed / 1080) + Math.floor(pElapsed / 1080);
     const parts = pElapsed % 1080 + 1080 * (hElapsed % 24);
-    const day = 1 + 29 * mElapsed + Math.floor(hElapsed / 24);
-    let altDay = day;
-    if (parts >= 19440 || 2 === day % 7 && parts >= 9924 && !isLeapYear(year) || 1 === day % 7 && parts >= 16789 && isLeapYear(prevYear)) {
+    const day2 = 1 + 29 * mElapsed + Math.floor(hElapsed / 24);
+    let altDay = day2;
+    if (parts >= 19440 || 2 === day2 % 7 && parts >= 9924 && !isLeapYear(year) || 1 === day2 % 7 && parts >= 16789 && isLeapYear(prevYear)) {
       altDay++;
     }
     if (altDay % 7 === 0 || altDay % 7 === 3 || altDay % 7 === 5) {
@@ -508,8 +508,8 @@
       return abs2hebrew(obj);
     }
   }
-  function getYahrzeitHD(hyear, date) {
-    let hDeath = toSimpleHebrewDate(date);
+  function getYahrzeitHD(hyear, date2) {
+    let hDeath = toSimpleHebrewDate(date2);
     if (hyear <= hDeath.yy) {
       return void 0;
     }
@@ -533,8 +533,8 @@
     hDeath.yy = hyear;
     return hDeath;
   }
-  function getBirthdayHD(hyear, date) {
-    const orig = toSimpleHebrewDate(date);
+  function getBirthdayHD(hyear, date2) {
+    const orig = toSimpleHebrewDate(date2);
     const origYear = orig.yy;
     if (hyear === origYear) {
       return orig;
@@ -543,20 +543,20 @@
     }
     const isOrigLeap = isLeapYear(origYear);
     let month = orig.mm;
-    let day = orig.dd;
+    let day2 = orig.dd;
     if (month === ADAR_I2 && !isOrigLeap || month === ADAR_II2 && isOrigLeap) {
       month = monthsInYear(hyear);
-    } else if (month === CHESHVAN2 && day === 30 && !longCheshvan(hyear)) {
+    } else if (month === CHESHVAN2 && day2 === 30 && !longCheshvan(hyear)) {
       month = KISLEV2;
-      day = 1;
-    } else if (month === KISLEV2 && day === 30 && shortKislev(hyear)) {
+      day2 = 1;
+    } else if (month === KISLEV2 && day2 === 30 && shortKislev(hyear)) {
       month = TEVET2;
-      day = 1;
-    } else if (month === ADAR_I2 && day === 30 && isOrigLeap && !isLeapYear(hyear)) {
+      day2 = 1;
+    } else if (month === ADAR_I2 && day2 === 30 && isOrigLeap && !isLeapYear(hyear)) {
       month = NISAN2;
-      day = 1;
+      day2 = 1;
     }
-    return { yy: hyear, mm: month, dd: day };
+    return { yy: hyear, mm: month, dd: day2 };
   }
 
   // node_modules/@hebcal/hdate/dist/esm/gematriya.js
@@ -702,8 +702,8 @@
     return f;
   }
   var dateFormatRegex = /^(\d+).(\d+).(\d+),?\s+(\d+).(\d+).(\d+)/;
-  function getPseudoISO(tzid, date) {
-    const str = getFormatter(tzid).format(date);
+  function getPseudoISO(tzid, date2) {
+    const str = getFormatter(tzid).format(date2);
     const m = dateFormatRegex.exec(str);
     if (m === null) {
       throw new Error(`Unable to parse formatted string: ${str}`);
@@ -715,9 +715,9 @@
     m[3] = pad4(parseInt(m[3], 10));
     return `${m[3]}-${m[1]}-${m[2]}T${hour}:${m[5]}:${m[6]}Z`;
   }
-  function getTimezoneOffset(tzid, date) {
-    const utcStr = getPseudoISO("UTC", date);
-    const localStr = getPseudoISO(tzid, date);
+  function getTimezoneOffset(tzid, date2) {
+    const utcStr = getPseudoISO("UTC", date2);
+    const localStr = getPseudoISO(tzid, date2);
     const diffMs = new Date(utcStr).getTime() - new Date(localStr).getTime();
     return Math.ceil(diffMs / 1e3 / 60);
   }
@@ -1044,7 +1044,7 @@
      * @param [month] - Hebrew month of year (1=NISAN, 7=TISHREI)
      * @param [year] - Hebrew year
      */
-    constructor(day, month, year) {
+    constructor(day2, month, year) {
       if (arguments.length === 2 || arguments.length > 3) {
         throw new TypeError("HDate constructor requires 0, 1 or 3 arguments");
       }
@@ -1056,18 +1056,18 @@
         }
         this.yy = yy;
         setMonth(this, month);
-        const dd = typeof day === "string" ? parseInt(day, 10) : day;
+        const dd = typeof day2 === "string" ? parseInt(day2, 10) : day2;
         if (isNaN(dd)) {
-          throw new TypeError(`HDate called with bad day: ${day}`);
+          throw new TypeError(`HDate called with bad day: ${day2}`);
         }
         setDate(this, dd);
       } else {
-        if (day === void 0 || day === null) {
-          day = /* @__PURE__ */ new Date();
+        if (day2 === void 0 || day2 === null) {
+          day2 = /* @__PURE__ */ new Date();
         }
-        const abs0 = typeof day === "number" && !isNaN(day) ? day : isDate(day) ? greg2abs(day) : isSimpleHebrewDate2(day) ? day : null;
+        const abs0 = typeof day2 === "number" && !isNaN(day2) ? day2 : isDate(day2) ? greg2abs(day2) : isSimpleHebrewDate2(day2) ? day2 : null;
         if (abs0 === null) {
-          throw new TypeError(`HDate called with bad arg: ${day}`);
+          throw new TypeError(`HDate called with bad arg: ${day2}`);
         }
         const isNumber = typeof abs0 === "number";
         const d2 = isNumber ? abs2hebrew(abs0) : abs0;
@@ -1198,8 +1198,8 @@
      * import {HDate, months} from '@hebcal/hdate';
      * HDate.hebrew2abs(5769, months.CHESHVAN, 15); // 733359
      */
-    static hebrew2abs(year, month, day) {
-      return hebrew2abs(year, month, day);
+    static hebrew2abs(year, month, day2) {
+      return hebrew2abs(year, month, day2);
     }
     /**
      * Returns a transliterated Hebrew month name, e.g. `'Elul'` or `'Cheshvan'`.
@@ -1227,10 +1227,10 @@
      */
     render(locale, showYear = true) {
       const locale0 = locale || "en";
-      const day = this.getDate();
+      const day2 = this.getDate();
       const monthName0 = Locale.gettext(this.getMonthName(), locale0);
       const monthName = monthName0.replaceAll("'", "’");
-      const nth = Locale.ordinal(day, locale0);
+      const nth = Locale.ordinal(day2, locale0);
       const dayOf2 = getDayOfTranslation(locale0);
       const dateStr = `${nth}${dayOf2} ${monthName}`;
       if (showYear) {
@@ -1474,10 +1474,10 @@
      * hd.toString(); // '15 Cheshvan 5769'
      */
     toString() {
-      const day = this.getDate();
+      const day2 = this.getDate();
       const fullYear = this.getFullYear();
       const monthName = this.getMonthName();
-      return `${day} ${monthName} ${fullYear}`;
+      return `${day2} ${monthName} ${fullYear}`;
     }
     /**
      * Returns true if Hebrew year is a leap year
@@ -1653,7 +1653,7 @@
       if (numParts !== 3 && numParts !== 4) {
         throw new RangeError(`cannot parse gematriya str: "${str}"`);
       }
-      const day = gematriyaStrToNum(parts[0]);
+      const day2 = gematriyaStrToNum(parts[0]);
       const monthStr = numParts === 3 ? parts[1] : parts[1] + " " + parts[2];
       const month = monthFromName(monthStr);
       const yearStr = numParts === 3 ? parts[2] : parts[3];
@@ -1661,7 +1661,7 @@
       if (year < 1e3) {
         year += currentThousands;
       }
-      return new _HDate(day, month, year);
+      return new _HDate(day2, month, year);
     }
   };
   function standardizeUnits(units) {
@@ -1709,8 +1709,8 @@
     fix(hd);
     return hd;
   }
-  function setDate(hd, date) {
-    hd.dd = date;
+  function setDate(hd, date2) {
+    hd.dd = date2;
     fix(hd);
     return hd;
   }
@@ -1756,17 +1756,17 @@
     }
     delete hd.rd;
   }
-  function onOrBefore(day, t, offset) {
-    return new HDate(HDate.dayOnOrBefore(day, t.abs() + offset));
+  function onOrBefore(day2, t, offset) {
+    return new HDate(HDate.dayOnOrBefore(day2, t.abs() + offset));
   }
 
   // node_modules/@hebcal/hdate/dist/esm/anniversaryHDate.js
-  function yahrzeit(hyear, date) {
-    const hd = getYahrzeitHD(hyear, date);
+  function yahrzeit(hyear, date2) {
+    const hd = getYahrzeitHD(hyear, date2);
     return hd && new HDate(hd);
   }
-  function birthdayOrAnniversary(hyear, date) {
-    const hd = getBirthdayHD(hyear, date);
+  function birthdayOrAnniversary(hyear, date2) {
+    const hd = getBirthdayHD(hyear, date2);
     return hd && new HDate(hd);
   }
 
@@ -1899,14 +1899,14 @@
      * @param [mask=0] optional bitmask of holiday flags (see {@link flags})
      * @param [attrs={}] optional additional attributes (e.g. `eventTimeStr`, `cholHaMoedDay`)
      */
-    constructor(date, desc, mask = 0, attrs) {
-      if (!HDate.isHDate(date)) {
-        throw new TypeError(`Invalid Event date: ${date}`);
+    constructor(date2, desc, mask = 0, attrs) {
+      if (!HDate.isHDate(date2)) {
+        throw new TypeError(`Invalid Event date: ${date2}`);
       }
       if (typeof desc !== "string") {
         throw new TypeError(`Invalid Event description: ${desc}`);
       }
-      this.date = date;
+      this.date = date2;
       this.desc = desc;
       this.mask = +mask;
       if (typeof attrs === "object" && attrs !== null) {
@@ -2122,8 +2122,8 @@
     /**
      * @param date
      */
-    constructor(date) {
-      super(date, date.toString(), flags.HEBREW_DATE);
+    constructor(date2) {
+      super(date2, date2.toString(), flags.HEBREW_DATE);
     }
     /**
      * @param [locale] Optional locale name (defaults to empty locale)
@@ -2586,11 +2586,11 @@
       };
     }
   }
-  function computeIsoFieldsFromParts(year, month, day) {
+  function computeIsoFieldsFromParts(year, month, day2) {
     return {
       year,
       month,
-      day
+      day: day2
     };
   }
   function computeIsoDaysInMonth(year, month) {
@@ -2677,8 +2677,8 @@
   function computeCalendarEraFields(calendar2, isoDate) {
     return 0 === calendar2 ? computeGregoryEraFields(isoDate) : calendar2 && calendar2.h?.(isoDate) || {};
   }
-  function computeCalendarIsoFieldsFromParts(calendar2, year, month, day) {
-    return calendar2 ? calendar2.de(year, month, day) : computeIsoFieldsFromParts(year, month, day);
+  function computeCalendarIsoFieldsFromParts(calendar2, year, month, day2) {
+    return calendar2 ? calendar2.de(year, month, day2) : computeIsoFieldsFromParts(year, month, day2);
   }
   function computeCalendarMonthsInYearForYear(calendar2, year) {
     return calendar2 ? calendar2.j(year) : 12;
@@ -3127,8 +3127,8 @@
     return roundBigNanoToIncWithTail(bigNano, bigNanoInc, roundingMode, bigNano / bigNanoInc % 2n);
   }
   function roundBigNanoToDayOriginInc(bigNano, bigNanoInc, roundingMode) {
-    const [day, timeNano] = divModFloorBigInt(bigNano, bigNanoInUtcDay);
-    const dayOriginNano = day * bigNanoInUtcDay;
+    const [day2, timeNano] = divModFloorBigInt(bigNano, bigNanoInUtcDay);
+    const dayOriginNano = day2 * bigNanoInUtcDay;
     return dayOriginNano + roundBigNanoToIncWithTail(timeNano, bigNanoInc, roundingMode, dayOriginNano / bigNanoInc + timeNano / bigNanoInc & 1n);
   }
   function roundBigNanoToIncWithTail(bigNano, bigNanoInc, roundingMode, quotientTail) {
@@ -3261,7 +3261,7 @@
   }
   function moveDateByCalendarUnits(calendar2, isoDate, years, months2, overflow) {
     const dateParts = computeCalendarDateFields(calendar2, isoDate);
-    let { year, month, day } = dateParts;
+    let { year, month, day: day2 } = dateParts;
     if (years) {
       const [monthCodeNumber, isLeapMonth] = computeCalendarMonthCodeParts(calendar2, year, month);
       year += years, month = clampEntity("month", resolveMonthInMovedYear(calendar2, year, monthCodeNumber, isLeapMonth, overflow), 1, computeCalendarMonthsInYearForYear(calendar2, year), overflow);
@@ -3270,7 +3270,7 @@
       const yearMonthParts = addCalendarMonths(calendar2, year, month, months2);
       ({ year, month } = yearMonthParts);
     }
-    return day = clampEntity("day", day, 1, computeCalendarDaysInMonthForYearMonth(calendar2, year, month), overflow), computeCalendarIsoFieldsFromParts(calendar2, year, month, day);
+    return day2 = clampEntity("day", day2, 1, computeCalendarDaysInMonthForYearMonth(calendar2, year, month), overflow), computeCalendarIsoFieldsFromParts(calendar2, year, month, day2);
   }
   function addCalendarMonths(calendar2, year, month, monthDelta) {
     return calendar2 ? calendar2.ne(year, month, monthDelta) : addIsoMonths(year, month, monthDelta);
@@ -3803,38 +3803,38 @@
   function createMonthDayFromRefinedFields(fields, calendar2, year, monthCodeParts, overflow) {
     const isIso = calendar2 === isoCalendarImpl;
     let yearMaybe = year;
-    let day;
+    let day2;
     let monthCodeNumber;
     let isLeapMonth;
     if (void 0 === yearMaybe && isIso && (yearMaybe = 1972), void 0 !== yearMaybe) {
       isIso || checkIsoDateInBounds(computeCalendarIsoFieldsFromParts(calendar2, yearMaybe, 1, 1));
       const month = resolveCalendarMonth(fields, calendar2, yearMaybe, monthCodeParts, overflow);
-      day = resolveCalendarDay(fields, calendar2, yearMaybe, month, overflow), [monthCodeNumber, isLeapMonth] = computeCalendarMonthCodeParts(calendar2, yearMaybe, month);
+      day2 = resolveCalendarDay(fields, calendar2, yearMaybe, month, overflow), [monthCodeNumber, isLeapMonth] = computeCalendarMonthCodeParts(calendar2, yearMaybe, month);
     } else {
       void 0 === fields.monthCode && throwTypeError("Missing month/monthCode"), [monthCodeNumber, isLeapMonth] = monthCodeParts;
       const referenceYear = calendar2 ? calendar2.te : 1972;
       if (void 0 !== referenceYear) {
-        day = resolveCalendarDay(fields, calendar2, referenceYear, resolveCalendarMonth(fields, calendar2, referenceYear, monthCodeParts, overflow), overflow);
+        day2 = resolveCalendarDay(fields, calendar2, referenceYear, resolveCalendarMonth(fields, calendar2, referenceYear, monthCodeParts, overflow), overflow);
       } else {
         const constrainedDay = 0 === overflow && calendar2 ? calendar2.fe?.(monthCodeNumber, isLeapMonth, fields.day) : void 0;
-        day = void 0 !== constrainedDay ? constrainedDay : fields.day;
+        day2 = void 0 !== constrainedDay ? constrainedDay : fields.day;
       }
     }
-    return createMonthDayFromMonthCodeParts(calendar2, monthCodeNumber, isLeapMonth, day, fields.day, overflow);
+    return createMonthDayFromMonthCodeParts(calendar2, monthCodeNumber, isLeapMonth, day2, fields.day, overflow);
   }
   function createYearMonthFromCalendarParts(calendar2, year, month) {
     return createDateSlots(checkIsoYearMonthInBounds(computeCalendarIsoFieldsFromParts(calendar2, year, month, 1)), calendar2);
   }
-  function createMonthDayFromMonthCodeParts(calendar2, monthCodeNumber, isLeapMonthArg, day, requestedDay, overflow) {
+  function createMonthDayFromMonthCodeParts(calendar2, monthCodeNumber, isLeapMonthArg, day2, requestedDay, overflow) {
     let isLeapMonth = isLeapMonthArg;
-    isLeapMonth && ((calendar2 && calendar2.R?.[monthCodeNumber]) ?? 1 / 0) < requestedDay && (1 === overflow && throwRangeError(invalidLeapMonth), isLeapMonth = 0, day = constrainToRange2(requestedDay, 1, (calendar2 && calendar2.O) ?? 1 / 0));
-    let res = calendar2 ? calendar2.u(monthCodeNumber, Boolean(isLeapMonth), day) : computeIsoYearMonthFieldsForMonthDay(monthCodeNumber, Boolean(isLeapMonth));
-    for (; !res && 0 === overflow && day > 1; ) {
-      day--, res = calendar2 ? calendar2.u(monthCodeNumber, Boolean(isLeapMonth), day) : computeIsoYearMonthFieldsForMonthDay(monthCodeNumber, Boolean(isLeapMonth));
+    isLeapMonth && ((calendar2 && calendar2.R?.[monthCodeNumber]) ?? 1 / 0) < requestedDay && (1 === overflow && throwRangeError(invalidLeapMonth), isLeapMonth = 0, day2 = constrainToRange2(requestedDay, 1, (calendar2 && calendar2.O) ?? 1 / 0));
+    let res = calendar2 ? calendar2.u(monthCodeNumber, Boolean(isLeapMonth), day2) : computeIsoYearMonthFieldsForMonthDay(monthCodeNumber, Boolean(isLeapMonth));
+    for (; !res && 0 === overflow && day2 > 1; ) {
+      day2--, res = calendar2 ? calendar2.u(monthCodeNumber, Boolean(isLeapMonth), day2) : computeIsoYearMonthFieldsForMonthDay(monthCodeNumber, Boolean(isLeapMonth));
     }
     res || throwRangeError("Cannot guess year");
     const { year: finalYear, month: finalMonth } = res;
-    return createDateSlots(checkIsoDateInBounds(computeCalendarIsoFieldsFromParts(calendar2, finalYear, finalMonth, day)), calendar2);
+    return createDateSlots(checkIsoDateInBounds(computeCalendarIsoFieldsFromParts(calendar2, finalYear, finalMonth, day2)), calendar2);
   }
   function parseMonthCodeField(fields) {
     if (void 0 !== fields.monthCode) {
@@ -4301,10 +4301,10 @@
       }, resolveCalendar("iso8601"));
     }
     const { calendar: calendar2 } = finalizeDate(organized, resolveCalendar);
-    const { year: origYear, month: origMonth, day } = computeCalendarDateFields(calendar2, organized);
+    const { year: origYear, month: origMonth, day: day2 } = computeCalendarDateFields(calendar2, organized);
     const [monthCodeNumber, isLeapMonth] = computeCalendarMonthCodeParts(calendar2, origYear, origMonth);
-    const yearMonthFields = calendar2 ? calendar2.u(monthCodeNumber, isLeapMonth, day) : computeIsoYearMonthFieldsForMonthDay(monthCodeNumber, isLeapMonth);
-    return yearMonthFields || throwRangeError("Cannot guess year"), createDateSlots(checkIsoDateInBounds(computeCalendarIsoFieldsFromParts(calendar2, yearMonthFields.year, yearMonthFields.month, day)), calendar2);
+    const yearMonthFields = calendar2 ? calendar2.u(monthCodeNumber, isLeapMonth, day2) : computeIsoYearMonthFieldsForMonthDay(monthCodeNumber, isLeapMonth);
+    return yearMonthFields || throwRangeError("Cannot guess year"), createDateSlots(checkIsoDateInBounds(computeCalendarIsoFieldsFromParts(calendar2, yearMonthFields.year, yearMonthFields.month, day2)), calendar2);
   }
   function parsePlainTime(s) {
     const organized = parseDateTimeLike(s = requireString(s)) || parseTimeOnly(s);
@@ -4442,11 +4442,11 @@
   function mergeZonedDateTimeFields(calendar2, zonedDateTimeSlots, modFields) {
     const validFieldNames = getCalendarFieldNames(calendar2, dateTimeAndOffsetFieldNamesAlpha, dateTimeAndOffsetFieldNamesWithEraAlpha);
     const zonedSlots = zonedEpochSlotsToIso(zonedDateTimeSlots);
-    const { year, month, day } = computeCalendarDateFields(calendar2, zonedSlots);
+    const { year, month, day: day2 } = computeCalendarDateFields(calendar2, zonedSlots);
     const origFields = {
       year,
       monthCode: computeMonthCode(calendar2, year, month),
-      day,
+      day: day2,
       hour: zonedSlots.hour,
       minute: zonedSlots.minute,
       second: zonedSlots.second,
@@ -4464,11 +4464,11 @@
   }
   function mergeDateTimeFields(calendar2, plainDateTimeSlots, modFields) {
     const validFieldNames = getCalendarFieldNames(calendar2, dateTimeFieldNamesAlpha, dateTimeFieldNamesWithEraAlpha);
-    const { year, month, day } = computeCalendarDateFields(calendar2, plainDateTimeSlots);
+    const { year, month, day: day2 } = computeCalendarDateFields(calendar2, plainDateTimeSlots);
     const origFields = {
       year,
       monthCode: computeMonthCode(calendar2, year, month),
-      day,
+      day: day2,
       hour: plainDateTimeSlots.hour,
       minute: plainDateTimeSlots.minute,
       second: plainDateTimeSlots.second,
@@ -4485,11 +4485,11 @@
   }
   function mergeDateFields(calendar2, plainDateSlots, modFields) {
     const validFieldNames = getCalendarFieldNames(calendar2, dateFieldNamesAlpha, dateFieldNamesWithEraAlpha);
-    const { year, month, day } = computeCalendarDateFields(calendar2, plainDateSlots);
+    const { year, month, day: day2 } = computeCalendarDateFields(calendar2, plainDateSlots);
     return mergeCalendarFields(calendar2, {
       year,
       monthCode: computeMonthCode(calendar2, year, month),
-      day
+      day: day2
     }, readAndRefineBagFields(modFields, validFieldNames, dateFieldRefiners));
   }
   function mergeYearMonthFields(calendar2, plainYearMonthSlots, modFields) {
@@ -4502,10 +4502,10 @@
   }
   function mergeMonthDayFields(calendar2, plainMonthDaySlots, modFields) {
     const validFieldNames = getCalendarFieldNames(calendar2, dateFieldNamesAlpha, dateFieldNamesWithEraAlpha);
-    const { year, month, day } = computeCalendarDateFields(calendar2, plainMonthDaySlots);
+    const { year, month, day: day2 } = computeCalendarDateFields(calendar2, plainMonthDaySlots);
     return mergeCalendarFields(calendar2, {
       monthCode: computeMonthCode(calendar2, year, month),
-      day
+      day: day2
     }, readAndRefineBagFields(modFields, validFieldNames, dateFieldRefiners));
   }
   function createZonedDateTimeFromMergedFields(zonedDateTimeSlots, mergedAllFields, calendarFields, year, monthCodeParts, overflow, offsetDisambig, epochDisambig) {
@@ -6169,11 +6169,11 @@
      * @param date the date, at the start of which (in this location's time zone) the offset is read
      * @return the number of days to adjust the date This will typically be 0 unless the date crosses the antimeridian
      */
-    getAntimeridianAdjustment(date) {
+    getAntimeridianAdjustment(date2) {
       if (this.longitude > -90 && this.longitude < 120) {
         return 0;
       }
-      const midnight2 = date.toZonedDateTime(this.timeZoneId).toInstant();
+      const midnight2 = date2.toZonedDateTime(this.timeZoneId).toInstant();
       const localHoursOffset = this.getLocalMeanTimeOffset(midnight2) / 36e5;
       if (localHoursOffset >= 20) {
         return 1;
@@ -6195,8 +6195,8 @@
      *            The location information used for calculating astronomical sun times.
      * @param {Temporal.PlainDate} date
      */
-    constructor(geoLocation, date) {
-      this.date = date;
+    constructor(geoLocation, date2) {
+      this.date = date2;
       this.geoLocation = geoLocation;
     }
     /**
@@ -6611,10 +6611,10 @@
      *         the calculation (expected behavior for some locations such as near the poles,
      *         `NaN` will be returned.
      */
-    getUTCSunrise(date, geoLocation, zenith, adjustForElevation) {
+    getUTCSunrise(date2, geoLocation, zenith, adjustForElevation) {
       const elevation = adjustForElevation ? geoLocation.getElevation() : 0;
       const adjustedZenith = this.adjustZenith(zenith, elevation);
-      let sunrise = _NOAACalculator.getSunriseUTC(_NOAACalculator.getJulianDay(date), geoLocation.getLatitude(), -geoLocation.getLongitude(), adjustedZenith);
+      let sunrise = _NOAACalculator.getSunriseUTC(_NOAACalculator.getJulianDay(date2), geoLocation.getLatitude(), -geoLocation.getLongitude(), adjustedZenith);
       sunrise = sunrise / 60;
       while (sunrise < 0) {
         sunrise += 24;
@@ -6642,10 +6642,10 @@
      *         the calculation (expected behavior for some locations such as near the poles,
      *         `NaN` will be returned.
      */
-    getUTCSunset(date, geoLocation, zenith, adjustForElevation) {
+    getUTCSunset(date2, geoLocation, zenith, adjustForElevation) {
       const elevation = adjustForElevation ? geoLocation.getElevation() : 0;
       const adjustedZenith = this.adjustZenith(zenith, elevation);
-      let sunset = _NOAACalculator.getSunsetUTC(_NOAACalculator.getJulianDay(date), geoLocation.getLatitude(), -geoLocation.getLongitude(), adjustedZenith);
+      let sunset = _NOAACalculator.getSunsetUTC(_NOAACalculator.getJulianDay(date2), geoLocation.getLatitude(), -geoLocation.getLongitude(), adjustedZenith);
       sunset = sunset / 60;
       while (sunset < 0) {
         sunset += 24;
@@ -6770,16 +6770,16 @@
      * @return the Julian day corresponding to the date Note: Number is returned for start of day. Fractional days
      *         should be added later.
      */
-    static getJulianDay(date) {
-      let { year, month } = date;
-      const { day } = date;
+    static getJulianDay(date2) {
+      let { year, month } = date2;
+      const { day: day2 } = date2;
       if (month <= 2) {
         year -= 1;
         month += 12;
       }
       const a = Math.trunc(year / 100);
       const b = 2 - a + Math.trunc(a / 4);
-      return Math.floor(365.25 * (year + 4716)) + Math.floor(30.6001 * (month + 1)) + day + b - 1524.5;
+      return Math.floor(365.25 * (year + 4716)) + Math.floor(30.6001 * (month + 1)) + day2 + b - 1524.5;
     }
     /**
      * Convert <a href="http://en.wikipedia.org/wiki/Julian_day">Julian day</a> to centuries since J2000.0.
@@ -6988,11 +6988,11 @@
      *            longitude of location for calculation
      * @return {number} solar elevation in degrees - horizon is 0 degrees, civil twilight is -6 degrees
      */
-    static getSolarElevation(date, lat, lon) {
-      const julianDay = _NOAACalculator.getJulianDay(date.toPlainDate());
+    static getSolarElevation(date2, lat, lon) {
+      const julianDay = _NOAACalculator.getJulianDay(date2.toPlainDate());
       const julianCenturies = _NOAACalculator.getJulianCenturiesFromJulianDay(julianDay);
       const equationOfTime = _NOAACalculator.getEquationOfTime(julianCenturies);
-      let longitude = date.hour + 12 + (date.minute + equationOfTime + date.second / 60) / 60;
+      let longitude = date2.hour + 12 + (date2.minute + equationOfTime + date2.second / 60) / 60;
       longitude = -(longitude * 360 / 24) % 360;
       const hourAngleRad = degreesToRadians(lon - longitude);
       const declination = _NOAACalculator.getSunDeclination(julianCenturies);
@@ -7013,11 +7013,11 @@
      *            longitude of location for calculation
      * @return {number}
      */
-    static getSolarAzimuth(date, latitude, lon) {
-      const julianDay = _NOAACalculator.getJulianDay(date.toPlainDate());
+    static getSolarAzimuth(date2, latitude, lon) {
+      const julianDay = _NOAACalculator.getJulianDay(date2.toPlainDate());
       const julianCenturies = _NOAACalculator.getJulianCenturiesFromJulianDay(julianDay);
       const equationOfTime = _NOAACalculator.getEquationOfTime(julianCenturies);
-      let longitude = date.hour + 12 + (date.minute + equationOfTime + date.second / 60) / 60;
+      let longitude = date2.hour + 12 + (date2.minute + equationOfTime + date2.second / 60) / 60;
       longitude = -(longitude * 360 / 24) % 360;
       const hourAngleRad = degreesToRadians(lon - longitude);
       const declination = _NOAACalculator.getSunDeclination(julianCenturies);
@@ -8139,10 +8139,10 @@
      * @param hmonth molad month
      * @param options
      */
-    constructor(date, hyear, hmonth, options) {
+    constructor(date2, hyear, hmonth, options) {
       const m = new Molad(hyear, hmonth);
       const monthName = m.getMonthName();
-      super(date, `Molad ${monthName} ${hyear}`, flags.MOLAD);
+      super(date2, `Molad ${monthName} ${hyear}`, flags.MOLAD);
       this.molad = m;
       this.options = options;
     }
@@ -8265,9 +8265,9 @@
      *    by the amount of light in the sky and are not impacted by elevation.
      *    These zmanim intentionally do not support elevation adjustment.
      */
-    constructor(gloc, date, useElevation) {
-      this.hdate = new HDate(date);
-      const dt = isDate(date) ? date : this.hdate.greg();
+    constructor(gloc, date2, useElevation) {
+      this.hdate = new HDate(date2);
+      const dt = isDate(date2) ? date2 : this.hdate.greg();
       this.plainDate = new Temporal.PlainDate(dt.getFullYear(), dt.getMonth() + 1, dt.getDate());
       this.gloc = gloc;
       this.noaa = new NOAACalculator(gloc, this.plainDate);
@@ -9258,8 +9258,8 @@
      * @param tzid
      * @param date
      */
-    static timeZoneOffset(tzid, date) {
-      const offset = getTimezoneOffset(tzid, date);
+    static timeZoneOffset(tzid, date2) {
+      const offset = getTimezoneOffset(tzid, date2);
       const offsetAbs = Math.abs(offset);
       const hours = Math.floor(offsetAbs / 60);
       const minutes2 = offsetAbs % 60;
@@ -9271,11 +9271,11 @@
      * @param tzid
      * @param date
      */
-    static formatISOWithTimeZone(tzid, date) {
-      if (Number.isNaN(date.getTime())) {
+    static formatISOWithTimeZone(tzid, date2) {
+      if (Number.isNaN(date2.getTime())) {
         return "0000-00-00T00:00:00Z";
       }
-      return getPseudoISO(tzid, date).substring(0, 19) + _Zmanim.timeZoneOffset(tzid, date);
+      return getPseudoISO(tzid, date2).substring(0, 19) + _Zmanim.timeZoneOffset(tzid, date2);
     }
     /**
      * Returns sunrise + `offset` minutes (either positive or negative).
@@ -9340,15 +9340,15 @@
      * const after = Zmanim.makeSunsetAwareHDate(gloc, new Date('2024-09-22T23:45:18.345Z'), false);
      * console.log(after.toString()); // '20 Elul 5784'
      */
-    static makeSunsetAwareHDate(gloc, date, useElevation) {
-      const zmanim2 = new _Zmanim(gloc, date, useElevation);
+    static makeSunsetAwareHDate(gloc, date2, useElevation) {
+      const zmanim2 = new _Zmanim(gloc, date2, useElevation);
       const sunset = zmanim2.sunset();
-      let hd = new HDate(date);
+      let hd = new HDate(date2);
       const sunsetMillis = sunset.getTime();
       if (Number.isNaN(sunsetMillis)) {
         return hd;
       }
-      if (date.getTime() >= sunsetMillis) {
+      if (date2.getTime() >= sunsetMillis) {
         hd = hd.next();
       }
       return hd;
@@ -9725,8 +9725,8 @@
      * - Tzom Tammuz postponed from the 17th to the 18th
      */
     observed;
-    constructor(date, desc, mask = 0, attrs) {
-      super(date, desc, mask, attrs);
+    constructor(date2, desc, mask = 0, attrs) {
+      super(date2, desc, mask, attrs);
       if (typeof attrs === "object" && attrs !== null) {
         Object.assign(this, attrs);
       }
@@ -9847,8 +9847,8 @@
     /**
      * @param chanukahDay should be undefined for 1st night of Chanukah
      */
-    constructor(date, desc, mask, chanukahDay) {
-      super(date, desc, mask);
+    constructor(date2, desc, mask, chanukahDay) {
+      super(date2, desc, mask);
       this.chanukahDay = chanukahDay;
       this.emoji = chanukahEmoji;
       if (chanukahDay !== 8) {
@@ -9873,8 +9873,8 @@
      * @param hyear Hebrew year
      * @param mask optional holiday flags
      */
-    constructor(date, hyear, mask) {
-      super(date, `Rosh Hashana ${hyear}`, mask);
+    constructor(date2, hyear, mask) {
+      super(date2, `Rosh Hashana ${hyear}`, mask);
       this.hyear = hyear;
     }
     /**
@@ -9895,8 +9895,8 @@
      * @param date Hebrew date event occurs
      * @param monthName Hebrew month name (not translated)
      */
-    constructor(date, monthName) {
-      super(date, `${roshChodeshStr} ${monthName}`, flags.ROSH_CHODESH);
+    constructor(date2, monthName) {
+      super(date2, `${roshChodeshStr} ${monthName}`, flags.ROSH_CHODESH);
     }
     /**
      * Returns (translated) description of this event
@@ -9938,21 +9938,21 @@
     if (year < 5708) {
       return null;
     }
-    let day;
+    let day2;
     const pesach = new HDate(15, NISAN5, year);
     const pdow = pesach.getDay();
     if (pdow === SUN) {
-      day = 2;
+      day2 = 2;
     } else if (pdow === SAT) {
-      day = 3;
+      day2 = 3;
     } else if (year < 5764) {
-      day = 4;
+      day2 = 4;
     } else if (pdow === TUE) {
-      day = 5;
+      day2 = 5;
     } else {
-      day = 4;
+      day2 = 4;
     }
-    return new HDate(day, IYYAR3, year);
+    return new HDate(day2, IYYAR3, year);
   }
 
   // node_modules/@hebcal/core/dist/esm/modern.js
@@ -10355,8 +10355,8 @@
     lookupWeekday(hd) {
       const abs = toAbsInYear(hd, this.rh, this.year);
       const hdate = new HDate(abs);
-      const day = hdate.getDay();
-      if (day !== 1 && day !== 4) {
+      const day2 = hdate.getDay();
+      if (day2 !== 1 && day2 !== 4) {
         return void 0;
       }
       const saturday = new HDate(HDate.dayOnOrBefore(6, abs + 6));
@@ -10595,8 +10595,8 @@
      * @param date Hebrew date event occurs
      * @param nextMonthName name of the upcoming month
      */
-    constructor(date, nextMonthName) {
-      super(date, `${ykk} ${nextMonthName}`, flags.MINOR_FAST | flags.YOM_KIPPUR_KATAN);
+    constructor(date2, nextMonthName) {
+      super(date2, `${ykk} ${nextMonthName}`, flags.MINOR_FAST | flags.YOM_KIPPUR_KATAN);
       this.nextMonthName = nextMonthName;
       this.memo = `Minor Day of Atonement on the day preceeding Rosh Chodesh ${nextMonthName}`;
     }
@@ -10623,15 +10623,15 @@
   };
 
   // node_modules/@hebcal/core/dist/esm/holidays.js
-  function getHolidaysOnDate(date, il) {
+  function getHolidaysOnDate(date2, il) {
     let abs;
     let entry;
     const last = lastEntry;
-    if (typeof date === "number" && last !== void 0 && date >= last.startAbs && date <= last.endAbs) {
-      abs = date;
+    if (typeof date2 === "number" && last !== void 0 && date2 >= last.startAbs && date2 <= last.endAbs) {
+      abs = date2;
       entry = last;
     } else {
-      const hd = HDate.isHDate(date) ? date : new HDate(date);
+      const hd = HDate.isHDate(date2) ? date2 : new HDate(date2);
       abs = hd.abs();
       entry = getYearEntry(hd.getFullYear());
     }
@@ -10879,8 +10879,8 @@
     const startMonth = leap2 ? ADAR_II4 : NISAN7;
     const startDay = leap2 ? 20 : 1;
     const baseRd = hebrew2abs(year, startMonth, startDay);
-    for (let day = 0; day <= 40; day++) {
-      const abs = baseRd + day;
+    for (let day2 = 0; day2 <= 40; day2++) {
+      const abs = baseRd + day2;
       const elapsed = abs + BIRKAT_HACHAMAH_EPOCH_OFFSET;
       if (elapsed % BIRKAT_HACHAMAH_CYCLE_DAYS === BIRKAT_HACHAMAH_REMAINDER) {
         return abs;
@@ -10939,8 +10939,8 @@
      * @param linkedEvent optional event this time is associated with
      * @param options optional; `locale` and `hour12` affect {@link fmtTime}
      */
-    constructor(date, desc, mask, eventTime, location3, linkedEvent, options) {
-      super(date, desc, mask);
+    constructor(date2, desc, mask, eventTime, location3, linkedEvent, options) {
+      super(date2, desc, mask);
       this.eventTime = Zmanim.roundTime(eventTime);
       this.location = location3;
       const timeFormat = location3.getTimeFormatter();
@@ -10986,8 +10986,8 @@
     }
   };
   var CandleLightingEvent = class extends TimedEvent {
-    constructor(date, mask, eventTime, location3, linkedEvent, options) {
-      super(date, CANDLE_LIGHTING, mask, eventTime, location3, linkedEvent, options);
+    constructor(date2, mask, eventTime, location3, linkedEvent, options) {
+      super(date2, CANDLE_LIGHTING, mask, eventTime, location3, linkedEvent, options);
     }
     getEmoji() {
       return "🕯️";
@@ -10995,8 +10995,8 @@
   };
   var HavdalahEvent = class extends TimedEvent {
     havdalahMins;
-    constructor(date, mask, eventTime, location3, havdalahMins, linkedEvent, options) {
-      super(date, HAVDALAH, mask, eventTime, location3, linkedEvent, options);
+    constructor(date2, mask, eventTime, location3, havdalahMins, linkedEvent, options) {
+      super(date2, HAVDALAH, mask, eventTime, location3, linkedEvent, options);
       if (havdalahMins) {
         this.havdalahMins = havdalahMins;
       }
@@ -11222,8 +11222,8 @@
      * @param options optional; `locale` and `hour12` affect the formatted times
      * @param adjustedTo optional; why `eventTime` was moved earlier
      */
-    constructor(date, eventTime, location3, molad, options, adjustedTo) {
-      super(date, LATEST_KIDDUSH_LEVANA, flags.KIDDUSH_LEVANA, eventTime, location3, void 0, options);
+    constructor(date2, eventTime, location3, molad, options, adjustedTo) {
+      super(date2, LATEST_KIDDUSH_LEVANA, flags.KIDDUSH_LEVANA, eventTime, location3, void 0, options);
       this.molad = molad;
       this.adjustedTo = adjustedTo;
     }
@@ -11529,8 +11529,8 @@
      * @param date Hebrew date this Omer day is counted on (the evening of)
      * @param omerDay day of the Omer, 1 through 49
      */
-    constructor(date, omerDay) {
-      super(date, `Omer ${omerDay}`, flags.OMER_COUNT);
+    constructor(date2, omerDay) {
+      super(date2, `Omer ${omerDay}`, flags.OMER_COUNT);
       checkDay(omerDay);
       [this.weekNumber, this.daysWithinWeeks] = getWeeks(omerDay);
       this.omer = omerDay;
@@ -12109,14 +12109,14 @@
      *   molad of the upcoming month is generated automatically
      * @param locale Optional locale name
      */
-    constructor(date, monthName, memo, locale) {
-      super(date, `${mevarchimChodeshStr} ${monthName}`, flags.SHABBAT_MEVARCHIM);
+    constructor(date2, monthName, memo, locale) {
+      super(date2, `${mevarchimChodeshStr} ${monthName}`, flags.SHABBAT_MEVARCHIM);
       this.monthName = Locale.gettext(monthName, locale);
       if (memo) {
         this.memo = memo;
       } else {
-        const hyear = date.getFullYear();
-        const hmonth = date.getMonth();
+        const hyear = date2.getFullYear();
+        const hmonth = date2.getMonth();
         const monNext = hmonth === monthsInYear(hyear) ? months.NISAN : hmonth + 1;
         const molad = new Molad(hyear, monNext);
         this.memo = molad.render("en", { hour12: false });
@@ -12919,8 +12919,8 @@
      * @param date Hebrew Date, Gregorian date, or absolute R.D. day number
      * @param [il] use the Israeli schedule for holidays
      */
-    static getHolidaysOnDate(date, il) {
-      return getHolidaysOnDate(date, il);
+    static getHolidaysOnDate(date2, il) {
+      return getHolidaysOnDate(date2, il);
     }
     /**
      * Returns `true` if Eruv Tavshilin should be prepared on the given date.
@@ -12941,12 +12941,12 @@
      * @param date Gregorian or Hebrew date to test
      * @param il use the Israeli holiday schedule
      */
-    static eruvTavshilin(date, il) {
-      const dow = date.getDay();
+    static eruvTavshilin(date2, il) {
+      const dow = date2.getDay();
       if (dow < 3 || dow > 4) {
         return false;
       }
-      const today2 = new HDate(date);
+      const today2 = new HDate(date2);
       const friday = today2.after(5);
       const tomorrow = today2.next();
       return isYomTov(friday, il) && !isYomTov(today2, il) && isYomTov(tomorrow, il);
@@ -13061,19 +13061,19 @@
   }
 
   // node_modules/@hebcal/learning/dist/esm/common.js
-  function getAbsDate(date) {
+  function getAbsDate(date2) {
     let abs;
-    if (typeof date === "number") {
-      abs = date;
-    } else if (isDate(date)) {
-      abs = greg2abs(date);
-    } else if (HDate.isHDate(date)) {
-      abs = date.abs();
+    if (typeof date2 === "number") {
+      abs = date2;
+    } else if (isDate(date2)) {
+      abs = greg2abs(date2);
+    } else if (HDate.isHDate(date2)) {
+      abs = date2.abs();
     } else {
       abs = Number.NaN;
     }
     if (Number.isNaN(abs)) {
-      throw new TypeError(`Invalid date: ${date}`);
+      throw new TypeError(`Invalid date: ${date2}`);
     }
     return abs;
   }
@@ -14830,8 +14830,8 @@
   var cycleStartDate = new Date(2020, 4, 29);
   var ahsyStart = greg2abs(cycleStartDate);
   var sections = ["", "Orach Chaim", "Yoreh De'ah", "Even HaEzer", "Choshen Mishpat"];
-  function arukhHaShulchanYomi(date) {
-    const cday = getAbsDate(date);
+  function arukhHaShulchanYomi(date2) {
+    const cday = getAbsDate(date2);
     checkTooEarly(cday, ahsyStart, "Arukh HaShulchan Yomi");
     const dayNum = (cday - ahsyStart) % cycleLen;
     const [s, v] = ahsyTable[dayNum];
@@ -14840,8 +14840,8 @@
 
   // node_modules/@hebcal/learning/dist/esm/DailyLearningEvent.js
   var DailyLearningEvent = class extends Event {
-    constructor(date, desc, mask = flags.DAILY_LEARNING) {
-      super(date, desc, mask);
+    constructor(date2, desc, mask = flags.DAILY_LEARNING) {
+      super(date2, desc, mask);
       this.alarm = false;
     }
     /**
@@ -14872,8 +14872,8 @@
     get category() {
       return "Arukh HaShulchan Yomi";
     }
-    constructor(date, reading) {
-      super(date, `${reading.k} ${reading.v}`);
+    constructor(date2, reading) {
+      super(date2, `${reading.k} ${reading.v}`);
       this.reading = reading;
     }
     render(locale) {
@@ -14950,8 +14950,8 @@
   var dirshuAmudYomiStart = greg2abs(startDate);
   var shas = Object.entries(amudim_json_default).map(([name, amudim]) => ({ name, amudim }));
   var totalAmudim = shas.reduce((s, a) => s + a.amudim, 0);
-  function calculateDirshuAmud(date) {
-    const cday = getAbsDate(date);
+  function calculateDirshuAmud(date2) {
+    const cday = getAbsDate(date2);
     checkTooEarly(cday, dirshuAmudYomiStart, "Dirshu Amud HaYomi");
     const dno = (cday - dirshuAmudYomiStart) % totalAmudim;
     let total2 = 0;
@@ -15029,8 +15029,8 @@
   };
   var DafPageEvent = class extends DailyLearningEvent {
     daf;
-    constructor(date, daf, mask) {
-      super(date, daf.render("en"), mask);
+    constructor(date2, daf, mask) {
+      super(date2, daf.render("en"), mask);
       this.daf = daf;
     }
     /**
@@ -15076,9 +15076,9 @@
     get category() {
       return "Dirshu Amud HaYomi";
     }
-    constructor(date) {
-      const amud = calculateDirshuAmud(date);
-      super(date, `${amud.name} ${amud.amud}${amud.side}`);
+    constructor(date2) {
+      const amud = calculateDirshuAmud(date2);
+      super(date2, `${amud.name} ${amud.amud}${amud.side}`);
       this.amud = amud;
     }
     /**
@@ -16627,8 +16627,8 @@
     }
     return { daf: 2 + Math.floor(n / 2), side: n % 2 === 0 ? "a" : "b" };
   }
-  function dirshuDafHalacha(date) {
-    const cday = getAbsDate(date);
+  function dirshuDafHalacha(date2) {
+    const cday = getAbsDate(date2);
     checkTooEarly(cday, dirshuDafHalachaStart, "Daf HaYomi B'Halacha");
     const dow = cday % 7;
     if (dow < 5) {
@@ -16676,10 +16676,10 @@
     get category() {
       return PROGRAM_NAME;
     }
-    constructor(date, reading) {
+    constructor(date2, reading) {
       const range4 = renderRange(reading, false);
       const chazarah = reading.review ? "Chazarah " : "";
-      super(date, `${chazarah}${BOOK_NAME} ${range4}`);
+      super(date2, `${chazarah}${BOOK_NAME} ${range4}`);
       this.reading = reading;
     }
     /**
@@ -17007,17 +17007,17 @@
       throw new RangeError(`Date ${hdate} too early; Sefer Chofetz Chaim cycle began on ${startDate3}`);
     }
     const readings2 = hdate.isLeapYear() ? leap : simple;
-    const day = hdate.getDate();
+    const day2 = hdate.getDate();
     const month = hdate.getMonth();
-    const result = lookupReading(readings2, day, month);
+    const result = lookupReading(readings2, day2, month);
     const year = hdate.getFullYear();
-    if (day === 29 && (month === KISLEV4 && shortKislev(year) || month === CHESHVAN5 && !longCheshvan(year))) {
+    if (day2 === 29 && (month === KISLEV4 && shortKislev(year) || month === CHESHVAN5 && !longCheshvan(year))) {
       const extra = lookupReading(readings2, 30, month);
       result.e = extra.e;
     }
     return result;
   }
-  function lookupReading(readings2, day, month) {
+  function lookupReading(readings2, day2, month) {
     let k = "";
     let b = 0;
     let e = 0;
@@ -17028,7 +17028,7 @@
       for (let i = 0; i < dates.length; i += 2) {
         const dd = dates[i];
         const mm = dates[i + 1];
-        if (dd === day && mm === month) {
+        if (dd === day2 && mm === month) {
           if (!k) {
             k = reading[1];
             b = reading[2];
@@ -17075,9 +17075,9 @@
     get category() {
       return "Chofetz Chaim";
     }
-    constructor(date, reading) {
+    constructor(date2, reading) {
       const desc = reading.k + formatReadingPages(reading);
-      super(date, desc);
+      super(date2, desc);
       this.reading = reading;
       this.memo = this.render("memo");
     }
@@ -17233,8 +17233,8 @@
   var OLD_CYCLE_LENGTH = 2702;
   var NEW_CYCLE_LENGTH = 2711;
   var FIRST_NEW_CYCLE = 8;
-  function calculateDaf(date) {
-    const absolute = getAbsDate(date);
+  function calculateDaf(date2) {
+    const absolute = getAbsDate(date2);
     checkTooEarly(absolute, oldStart, "Daf Yomi");
     let cycle2;
     let dayInCycle;
@@ -17265,8 +17265,8 @@
      * @param date - Hebrew date, Gregorian `Date`, or absolute (R.D.)
      *   day number.
      */
-    constructor(date) {
-      const d2 = calculateDaf(date);
+    constructor(date2) {
+      const d2 = calculateDaf(date2);
       super(d2.name, d2.blatt, d2.cycle);
     }
   };
@@ -17275,8 +17275,8 @@
   var startDate4 = new Date(2005, 2, 6);
   var dafWeeklyStart = greg2abs(startDate4);
   var numDays = NEW_CYCLE_LENGTH * 7;
-  function dafWeekly(date) {
-    const abs = getAbsDate(date);
+  function dafWeekly(date2) {
+    const abs = getAbsDate(date2);
     checkTooEarly(abs, dafWeeklyStart, "Daf-a-Week");
     const dayNum = (abs - dafWeeklyStart) % numDays;
     const weekNum = Math.trunc(dayNum / 7);
@@ -17297,8 +17297,8 @@
     get category() {
       return "Daf Weekly";
     }
-    constructor(date, daf) {
-      super(date, daf, flags.DAILY_LEARNING);
+    constructor(date2, daf) {
+      super(date2, daf, flags.DAILY_LEARNING);
     }
     getCategories() {
       return ["dafWeekly"];
@@ -17314,9 +17314,9 @@
     get category() {
       return "Daf Yomi";
     }
-    constructor(date) {
-      const daf = new DafYomi(date);
-      super(date, daf, flags.DAF_YOMI);
+    constructor(date2) {
+      const daf = new DafYomi(date2);
+      super(date2, daf, flags.DAF_YOMI);
     }
     /**
      * Returns Daf Yomi name including the 'Daf Yomi: ' prefix (e.g. "Daf Yomi: Pesachim 107").
@@ -17788,8 +17788,8 @@
     }
     return mm === ADAR_I5 ? "Adar" : hd.getMonthName();
   }
-  function kitzurShulchanAruch(date, leapOption = "A") {
-    const hd = new HDate(date);
+  function kitzurShulchanAruch(date2, leapOption = "A") {
+    const hd = new HDate(date2);
     const dd = hd.getDate();
     const mm = hd.getMonth();
     if (dd === 30 && (mm === ADAR_I5 || mm === CHESHVAN6)) {
@@ -17844,7 +17844,7 @@
     get category() {
       return BOOK_NAME2;
     }
-    constructor(date, reading, optionB) {
+    constructor(date2, reading, optionB) {
       let desc = reading.b;
       if (reading.e) {
         desc += "-" + reading.e;
@@ -17852,10 +17852,10 @@
       if (optionB) {
         desc += ` / ${optionB.b}-${optionB.e}`;
       }
-      super(date, desc);
+      super(date2, desc);
       this.reading = reading;
       this.optionB = optionB;
-      this.leapAdar2 = date.isLeapYear() && date.getMonth() === months.ADAR_II;
+      this.leapAdar2 = date2.isLeapYear() && date2.getMonth() === months.ADAR_II;
     }
     /**
      * Returns name of reading
@@ -18027,8 +18027,8 @@
      * @throws {TypeError} if `date` is not an `HDate`, `Date`, or
      *   finite number.
      */
-    lookup(date) {
-      const abs = getAbsDate(date);
+    lookup(date2) {
+      const abs = getAbsDate(date2);
       checkTooEarly(abs, mishnaYomiStart, "Mishna Yomi");
       const dayNum = (abs - mishnaYomiStart) % numDays2;
       return this.days[dayNum];
@@ -18057,8 +18057,8 @@
     get category() {
       return "Mishna Yomi";
     }
-    constructor(date, mishnaYomi) {
-      super(date, formatMyomi(mishnaYomi), flags.MISHNA_YOMI);
+    constructor(date2, mishnaYomi) {
+      super(date2, formatMyomi(mishnaYomi), flags.MISHNA_YOMI);
       this.mishnaYomi = mishnaYomi;
     }
     /**
@@ -18102,8 +18102,8 @@
   var DailyChapterEvent = class extends DailyLearningEvent {
     k;
     v;
-    constructor(date, k, v, mask) {
-      super(date, `${k} ${v}`, mask);
+    constructor(date2, k, v, mask) {
+      super(date2, `${k} ${v}`, mask);
       this.k = k;
       this.v = v;
     }
@@ -18134,8 +18134,8 @@
     get category() {
       return "Nach Yomi";
     }
-    constructor(date, reading) {
-      super(date, reading.k, reading.v, flags.NACH_YOMI);
+    constructor(date2, reading) {
+      super(date2, reading.k, reading.v, flags.NACH_YOMI);
     }
     getCategories() {
       return ["nachyomi"];
@@ -18217,8 +18217,8 @@
      * @throws {TypeError} if `date` is not an `HDate`, `Date`, or
      *   finite number.
      */
-    lookup(date) {
-      const abs = getAbsDate(date);
+    lookup(date2) {
+      const abs = getAbsDate(date2);
       checkTooEarly(abs, nachYomiStart, "Nach Yomi");
       const dayNum = (abs - nachYomiStart) % numChapters;
       return this.days[dayNum];
@@ -18248,11 +18248,11 @@
     }
     const av8 = new HDate(8, months.AV, hyear);
     holidays.push(av8, av8.next());
-    for (const day of holidays) {
-      if (day.isSameDate(hd)) {
+    for (const day2 of holidays) {
+      if (day2.isSameDate(hd)) {
         return null;
       }
-      if (day.deltaDays(hd) <= 0 && day.getDay() === 6) {
+      if (day2.deltaDays(hd) <= 0 && day2.getDay() === 6) {
         weekDiff -= 1;
       }
     }
@@ -18284,8 +18284,8 @@
     get category() {
       return PIRKEI_AVOT;
     }
-    constructor(date, reading) {
-      super(date, PIRKEI_AVOT + " " + reading.join("-"));
+    constructor(date2, reading) {
+      super(date2, PIRKEI_AVOT + " " + reading.join("-"));
       this.reading = reading;
     }
     /**
@@ -18352,8 +18352,8 @@
     [140, 144],
     [145, 150]
   ];
-  function dailyPsalms(date) {
-    const hd = new HDate(date);
+  function dailyPsalms(date2) {
+    const hd = new HDate(date2);
     const dd = hd.getDate();
     if (dd === 29 && hd.daysInMonth() === 29) {
       return [140, 150];
@@ -18367,8 +18367,8 @@
     get category() {
       return "Psalms";
     }
-    constructor(date, reading) {
-      super(date, `Psalms ${reading[0]}-${reading[1]}`);
+    constructor(date2, reading) {
+      super(date2, `Psalms ${reading[0]}-${reading[1]}`);
       this.reading = reading;
     }
     /**
@@ -18510,8 +18510,8 @@
     ["1:1-4:8", "5:1-9:9", "10:1-14:10"]
     // Overview of Mishneh Torah Contents
   ];
-  function dailyRambam1(date) {
-    const cday = getAbsDate(date);
+  function dailyRambam1(date2) {
+    const cday = getAbsDate(date2);
     checkTooEarly(cday, rambam1Start, "Daily Rambam 1");
     const dno = (cday - rambam1Start) % rambam1cycleLen;
     const reading = getChap(dno, mishnehTorah1);
@@ -18539,8 +18539,8 @@
     get category() {
       return "Daily Rambam";
     }
-    constructor(date, reading) {
-      super(date, `${reading.name} ${reading.perek}`);
+    constructor(date2, reading) {
+      super(date2, `${reading.name} ${reading.perek}`);
       this.reading = reading;
     }
     /**
@@ -18578,8 +18578,8 @@
   var mishnehTorah3 = structuredClone(mishnehTorah1);
   mishnehTorah3[15].ch = 5;
   mishnehTorah3[20].ch = 8;
-  function dailyRambam3(date) {
-    const cday = getAbsDate(date);
+  function dailyRambam3(date2) {
+    const cday = getAbsDate(date2);
     checkTooEarly(cday, rambam1Start, "Daily Rambam 3");
     const dno = (cday - rambam1Start) % rambam3cycleLen;
     const idx = dno * 3;
@@ -18617,11 +18617,11 @@
     get category() {
       return "Daily Rambam";
     }
-    constructor(date, readings2) {
+    constructor(date2, readings2) {
       const collapsed = collapseAdjacent(readings2);
-      super(date, collapsed.map((r) => `${r.name} ${r.perek}`).join(", "));
+      super(date2, collapsed.map((r) => `${r.name} ${r.perek}`).join(", "));
       this.readings = collapsed;
-      this.events = collapsed.map((r) => new DailyRambamEvent(date, r));
+      this.events = collapsed.map((r) => new DailyRambamEvent(date2, r));
       if (collapsed.length > 1) {
         this.memo = this.events.map((ev) => ev.getDesc() + "\n" + ev.url()).join("\n\n");
       }
@@ -18655,8 +18655,8 @@
     get category() {
       return "Perek Yomi";
     }
-    constructor(date, reading) {
-      super(date, reading.k, reading.v, flags.DAILY_LEARNING);
+    constructor(date2, reading) {
+      super(date2, reading.k, reading.v, flags.DAILY_LEARNING);
     }
     /**
      * Returns a link to sefaria.org
@@ -18677,8 +18677,8 @@
   var cycleLen2 = 525;
   var startDate6 = new Date(2002, 1, 9);
   var perekYomiStart = greg2abs(startDate6);
-  function perekYomi(date) {
-    const cday = getAbsDate(date);
+  function perekYomi(date2) {
+    const cday = getAbsDate(date2);
     checkTooEarly(cday, perekYomiStart, "Perek Yomi");
     const dno = (cday - perekYomiStart) % cycleLen2;
     let total2 = dno;
@@ -19048,22 +19048,22 @@
     258: [296, 295, 259],
     259: [295, 296, 258]
   };
-  function getNote(day) {
-    const arr = notes[day];
+  function getNote(day2) {
+    const arr = notes[day2];
     if (!arr) {
       return void 0;
     }
     const [nm1, nm2, otherDay] = arr;
-    return `In some editions of the Sefer Hamitzvot Schedule, today’s Sefer Hamitzvot (Day ${day}) has Negative Mitzvah ${nm1} listed instead of Negative Mitzvah ${nm2} (and Day ${otherDay} has Negative Mitzvah ${nm2} instead of ${nm1})`;
+    return `In some editions of the Sefer Hamitzvot Schedule, today’s Sefer Hamitzvot (Day ${day2}) has Negative Mitzvah ${nm1} listed instead of Negative Mitzvah ${nm2} (and Day ${otherDay} has Negative Mitzvah ${nm2} instead of ${nm1})`;
   }
-  function seferHaMitzvot(date) {
-    const cday = getAbsDate(date);
+  function seferHaMitzvot(date2) {
+    const cday = getAbsDate(date2);
     checkTooEarly(cday, seferHaMitzvotStart, "Sefer Hamitzvot");
     const day0 = (cday - seferHaMitzvotStart) % cycleLen3;
     const reading = seferHaMitzvot_json_default[day0];
-    const day = day0 + 1;
-    const note = getNote(day);
-    return note ? { day, reading, note } : { day, reading };
+    const day2 = day0 + 1;
+    const note = getNote(day2);
+    return note ? { day: day2, reading, note } : { day: day2, reading };
   }
 
   // node_modules/@hebcal/learning/dist/esm/SeferHaMitzvotEvent.js
@@ -19078,9 +19078,9 @@
     get category() {
       return "Sefer Hamitzvot";
     }
-    constructor(date, reading) {
+    constructor(date2, reading) {
       const desc = `Day ${reading.day}: ${reading.reading}`;
-      super(date, desc);
+      super(date2, desc);
       this.reading = reading;
       if (reading.note) {
         this.memo = reading.note;
@@ -19547,18 +19547,18 @@
     if (cday < shemiratHaLashonStart) {
       throw new RangeError(`Date ${hdate} too early; Sefer Shemirat HaLashon cycle began on ${startDate7}`);
     }
-    const day = hdate.getDate();
+    const day2 = hdate.getDate();
     const month = hdate.getMonth();
     const isLeapYear2 = hdate.isLeapYear();
-    const result = lookupReading2(day, month, isLeapYear2);
+    const result = lookupReading2(day2, month, isLeapYear2);
     const year = hdate.getFullYear();
-    if (day === 29 && (month === KISLEV5 && shortKislev(year) || month === CHESHVAN7 && !longCheshvan(year))) {
+    if (day2 === 29 && (month === KISLEV5 && shortKislev(year) || month === CHESHVAN7 && !longCheshvan(year))) {
       const extra = lookupReading2(30, month, isLeapYear2);
       result.e = extra.e;
     }
     return result;
   }
-  function lookupReading2(day, month, isLeapYear2) {
+  function lookupReading2(day2, month, isLeapYear2) {
     let bk = 0;
     let k = "";
     let b = 0;
@@ -19567,7 +19567,7 @@
       const dates = reading[isLeapYear2 ? 1 : 0];
       const dd = dates[0];
       const mm = dates[1];
-      if (dd === day && mm === month) {
+      if (dd === day2 && mm === month) {
         if (!k) {
           bk = reading[2];
           k = reading[3];
@@ -19585,11 +19585,11 @@
     get category() {
       return "Shemirat HaLashon";
     }
-    constructor(date, reading) {
+    constructor(date2, reading) {
       const book = reading.bk === 1 ? "Book I" : "Book II";
       const section = reading.k === Chapters ? "" : `, ${reading.k}`;
       const desc = book + section + formatReadingPages(reading);
-      super(date, desc);
+      super(date2, desc);
       this.reading = reading;
       this.memo = this.render("memo");
     }
@@ -20009,8 +20009,8 @@
     ["Chronicles", 25],
     ["Chronicles", 25]
   ].map(([name, blatt]) => ({ name, blatt }));
-  function tanakhYomi(date) {
-    const hd = HDate.isHDate(date) ? date : new HDate(date);
+  function tanakhYomi(date2) {
+    const hd = HDate.isHDate(date2) ? date2 : new HDate(date2);
     if (skipDay(hd)) {
       return null;
     }
@@ -20046,27 +20046,27 @@
     }
     return new TanakhYomi("Chronicles", blatt);
   }
-  function sederFor(readings2, name, day) {
+  function sederFor(readings2, name, day2) {
     if (readings2.longShirHaShirim && name === SHIR_HASHIRIM || readings2.longRuth && name === RUTH) {
-      return "1." + day;
+      return "1." + day2;
     }
     if (readings2.longJoshua && name === JOSHUA) {
-      return splitSeder(day, 4);
+      return splitSeder(day2, 4);
     }
     if (readings2.longJeremiah && name === JEREMIAH) {
-      return splitSeder(day, 9);
+      return splitSeder(day2, 9);
     }
-    return day;
+    return day2;
   }
-  function splitSeder(day, splitAt) {
-    if (day < splitAt) {
-      return day;
-    } else if (day === splitAt) {
+  function splitSeder(day2, splitAt) {
+    if (day2 < splitAt) {
+      return day2;
+    } else if (day2 === splitAt) {
       return `${splitAt}.1`;
-    } else if (day === splitAt + 1) {
+    } else if (day2 === splitAt + 1) {
       return `${splitAt}.2`;
     }
-    return day - 1;
+    return day2 - 1;
   }
   function skipDay(hd) {
     const dow = hd.getDay();
@@ -20260,8 +20260,8 @@
     get category() {
       return "Tanakh Yomi";
     }
-    constructor(date, daf) {
-      super(date, daf, flags.DAILY_LEARNING);
+    constructor(date2, daf) {
+      super(date2, daf, flags.DAILY_LEARNING);
       this.memo = daf.verses;
     }
     /**
@@ -21173,8 +21173,8 @@
     }
     return ref + reading.verse;
   }
-  function tanyaYomi(date) {
-    const hd = new HDate(date);
+  function tanyaYomi(date2) {
+    const hd = new HDate(date2);
     const table = isLeapYear(cycleYear(hd)) ? tables.leap : tables.regular;
     const ref = table[hd.getMonthName()]?.[hd.getDate() - 1];
     if (!ref) {
@@ -21198,8 +21198,8 @@
     get category() {
       return "Tanya Yomi";
     }
-    constructor(date, reading) {
-      super(date, tanyaYomiSefariaRef(reading).replace(/^Tanya, Part [IV]+; /, ""));
+    constructor(date2, reading) {
+      super(date2, tanyaYomiSefariaRef(reading).replace(/^Tanya, Part [IV]+; /, ""));
       this.reading = reading;
     }
     /**
@@ -21372,11 +21372,11 @@
     }
     return elapsed - (skippedDaysBefore(cday) - skippedDaysBefore(config.startAbs));
   }
-  function yerushalmiYomi(date, config) {
+  function yerushalmiYomi(date2, config) {
     if (typeof config !== "object" || !Array.isArray(config.shas)) {
       throw new RangeError("invalid yerushalmi config");
     }
-    const cday = getAbsDate(date);
+    const cday = getAbsDate(date2);
     const startAbs = config.startAbs;
     checkTooEarly(cday, startAbs, "Yerushalmi Yomi");
     if (config.skipYK9Av && skipDay2(new HDate(cday))) {
@@ -21449,8 +21449,8 @@
     get category() {
       return "Yerushalmi Yomi";
     }
-    constructor(date, daf) {
-      super(date, `${daf.name} ${daf.blatt}`, flags.YERUSHALMI_YOMI);
+    constructor(date2, daf) {
+      super(date2, `${daf.name} ${daf.blatt}`, flags.YERUSHALMI_YOMI);
       this.daf = daf;
     }
     /**
@@ -21535,8 +21535,8 @@
   function chaptersInDays(days) {
     return Math.floor(days / 7) * 5 + Math.min(days % 7, 5);
   }
-  function calculate929(date) {
-    const abs = getAbsDate(date);
+  function calculate929(date2) {
+    const abs = getAbsDate(date2);
     checkTooEarly(abs, nine29Start, "929");
     let cycleNumber;
     let cycleStart;
@@ -21568,8 +21568,8 @@
   // node_modules/@hebcal/learning/dist/esm/929Event.js
   var Nine29Event = class extends DailyLearningEvent {
     reading;
-    constructor(date, reading) {
-      super(date, `${reading.book} ${reading.bookChap} (${reading.cycleChap})`);
+    constructor(date2, reading) {
+      super(date2, `${reading.book} ${reading.bookChap} (${reading.cycleChap})`);
       this.reading = reading;
     }
     /**
@@ -23476,8 +23476,8 @@
   var hhmm = (d2) => d2 && !isNaN(d2) ? d2.toLocaleTimeString("he-IL", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Jerusalem" }) : "–";
   var CITIES = [["טבריה", 32.7922, 35.5312], ["ירושלים", 31.778, 35.235], ["בני ברק", 32.084, 34.834], ["צפת", 32.965, 35.496], ["חיפה", 32.794, 34.989], ["תל אביב", 32.08, 34.78], ["בית שמש", 31.747, 34.988], ["מודיעין עילית", 31.932, 35.04], ["אשדוד", 31.801, 34.643], ["נתניה", 32.33, 34.857], ["באר שבע", 31.253, 34.791], ["אילת", 29.557, 34.95]];
   var location2 = (s) => new Location(s.lat, s.lon, true, "Asia/Jerusalem", s.city, "IL");
-  function zmanim(set, date) {
-    const z = new Zmanim(location2(set), date, false);
+  function zmanim(set, date2) {
+    const z = new Zmanim(location2(set), date2, false);
     return [
       ["עלות השחר", z.alotHaShachar()],
       ["משיכיר", z.misheyakir()],
@@ -23866,6 +23866,7 @@
         L.push("DTSTART;TZID=Asia/Jerusalem:" + icsT(e.day, e.time), "DURATION:PT" + (e.mins || 15) + "M");
       } else L.push("DTSTART;VALUE=DATE:" + e.day, "DTEND;VALUE=DATE:" + dkey(addDays(kdate(e.day), 1)), "TRANSP:TRANSPARENT");
       if (e.rule) L.push("RRULE:" + e.rule);
+      if (e.ex?.length) L.push("EXDATE;TZID=Asia/Jerusalem:" + e.ex.map((k) => icsT(k, e.time)).join(","));
       L.push("SUMMARY:" + ie(e.t));
       if (e.d) L.push("DESCRIPTION:" + ie(e.d));
       if (e.loc) L.push("LOCATION:" + ie(e.loc));
@@ -23926,11 +23927,134 @@
   }
   var plainB = (s) => plain(String(s ?? "").replace(/<(b|strong)\b[^>]*>/g, "").replace(/<\/(b|strong)>/g, ""));
 
+  // src/meet.js
+  var E = "(?=\\s|$)";
+  var HW = { אחת: 1, שתיים: 2, שתים: 2, שלוש: 3, ארבע: 4, חמש: 5, שש: 6, שבע: 7, שמונה: 8, תשע: 9, עשר: 10, "אחת עשרה": 11, "שתים עשרה": 12, "שתיים עשרה": 12 };
+  var HR = Object.keys(HW).sort((a, b) => b.length - a.length).join("|");
+  var DW = { ראשון: 0, שני: 1, שלישי: 2, רביעי: 3, חמישי: 4, שישי: 5, שבת: 6, א: 0, ב: 1, ג: 2, ד: 3, ה: 4, ו: 5 };
+  var DN = "ראשון|שני|שלישי|רביעי|חמישי|שישי|שבת";
+  var MO = ["ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"];
+  var AMT = `(?:חצי שעה|רבע שעה|שלושת רבעי שעה|שעתיים וחצי|שעתיים|שעה וחצי|שעה ורבע|(?:\\d+|[א-ת]+(?: ו?[א-ת]+)?) (?:דקות|שעות)|שעה(?! ?(?:\\d|(?:${HR})(?:\\s|$))))`;
+  var STOP = new RegExp(`\\s(?=(?:ב|ל)?יום${E}|(?:כל|ל?מחר|ל?מחרתיים|היום|הערב|הלילה|בשעה|לשעה|על|ללמוד|לומדים|מרחוק|פנים|בזום|בוויד|בוויד|בויד|בטלפון|בשיחה|למשך|בעוד|בבית|בכולל|בישיבה|אחרי|אחר|בבוקר|בערב|בלילה|בצהריים|קבוע|בקביעות|ה?שבוע|בשבוע|לשבוע|במוצ|למוצ|בימי|לימי|פעם|בבקשה|כי|שיהיה|\\d\\S*)|[בל] ?\\d|[בל](?:חצי|רבע|שעה|שעתיים|${HR}|${DN})${E}|ברבע)`);
+  var clean = (r) => String(r).replace(/[\u0591-\u05C7]/g, "").replace(/["״'׳]/g, "").replace(/[־–]/g, "-").replace(/(^|\s)([בל])-?(?=\d)/g, "$1$2 ").replace(/-/g, " ").replace(/[,!?]|\.(?!\d)/g, " ").replace(/\s+/g, " ").trim();
+  var W = (l, s) => new RegExp(`(?:^|\\s)(?:${l})${E}`).test(s);
+  function clock(s) {
+    let h, m = 0, x;
+    const half = { וחצי: 30, ורבע: 15, ועשרים: 20, ועשר: 10, וארבעים: 40, "וחמישים": 50 };
+    if (x = s.match(/(?:^|\s)(\d{1,2}):(\d\d)(?!\d)/)) {
+      h = +x[1];
+      m = +x[2];
+    } else if (x = s.match(new RegExp(`רבע ל ?(\\d{1,2}|${HR})${E}`))) {
+      h = (HW[x[1]] || +x[1]) - 1;
+      m = 45;
+    } else if (x = s.match(new RegExp(`(?:^|\\s)(?:בשעה|לשעה|[בל]) ?(\\d{1,2}|${HR})(?: (וחצי|ורבע|ועשרים|ועשר|וארבעים|וחמישים))?(?!\\d|[./]\\d| ?(?:דק|שעות|ימים|שבועות|(?:ב|ל)?(?:${MO.join("|")})))${E}`))) {
+      h = HW[x[1]] || +x[1];
+      m = half[x[2]] || 0;
+    }
+    if (h == null || h > 23 || m > 59) return null;
+    const eve = W("בערב|הערב|בלילה|הלילה|(?:ב|ל)?מוצאי שבת|(?:ב|ל)?מוצש", s), aft = W("אחרי הצהריים|אחר הצהריים|אחהצ|בצהריים", s), morn = W("בבוקר|לפנות בוקר|מחר בבוקר", s);
+    let amb = false, nx = 0;
+    if (eve && h === 12) {
+      h = 0;
+      nx = 1;
+    } else if ((eve || aft) && h < 12) h += 12;
+    else if (!morn && !x[0].includes(":0") && h >= 1 && h <= 6) h += 12;
+    else if (!morn && h >= 7 && h <= 11) amb = true;
+    return { h, m, amb, nx };
+  }
+  function day(s, now2) {
+    let x;
+    const t = now2.getDay();
+    if (W("ל?מחרתיים", s)) return 2;
+    if (W("ל?מחר", s)) return 1;
+    if (W("היום|הערב|הלילה", s)) return 0;
+    if (x = s.match(/(?:^|\s)[בל]? ?(\d{1,2})[./](\d{1,2})(?!\d|:)/)) return date(+x[1], +x[2], now2);
+    if (x = s.match(new RegExp(`(\\d{1,2}) [בל]?(${MO.join("|")})`))) return date(+x[1], MO.indexOf(x[2]) + 1, now2);
+    if (W("(?:ב|ל)?מוצאי שבת|(?:ב|ל)?מוצש", s)) return { w: 6 };
+    if (x = s.match(new RegExp(`(?:^|\\s)(?:[בל]?יום (${DN}|[א-ו])|[בל](${DN}))${E}( הבא)?`))) {
+      const w = DW[x[1] || x[2]];
+      return { w, nx: !!x[3] && w === t };
+    }
+    if (W("(?:ל|ב)?שבוע הבא|לשבוע הבא|בשבוע", s)) return 7;
+    return null;
+  }
+  var date = (d2, m, now2) => {
+    if (m < 1 || m > 12 || d2 < 1 || d2 > 31) return null;
+    let y = now2.getFullYear(), a = new Date(now2.getFullYear(), now2.getMonth(), now2.getDate()), z = new Date(y, m - 1, d2);
+    if (z.getDate() !== d2) return null;
+    if (z < a) z = new Date(y + 1, m - 1, d2);
+    return Math.round((z - a) / 864e5);
+  };
+  function parse2(raw, now2 = /* @__PURE__ */ new Date()) {
+    const s = clean(raw), meet = /חברות|פגישה|פגישת|לימוד|ללמוד|שיעור/.test(s);
+    let x;
+    const op = W("תבטלי?|בטלי?|לבטל|מבטלים|מבטל|ביטול", s) ? "cancel" : W("תדחי?ה?|דחה|לדחות|תדחו|דוחים|תזיזי?|להזיז|תעבירי?|להעביר|תקדים|תקדימי|להקדים|דחייה", s) ? "move" : W("תקבעי?|קבעי?|לקבוע|תזמני?|לתזמן|תתאמי?|לתאם|קבענו|קבעתי|נקבעה?", s) ? "new" : W("תתקשרי?|להתקשר|(?:תפתחי?|תתחילי?|לפתוח|להתחיל) שיחה|שיחה|שיחת וידאו", s) && /(?:^|\s)(?:עם|ל[א-ת])/.test(s) ? "call" : "";
+    if (!op) return null;
+    const w0 = (x = s.match(/(?:^|\s)עם (.+)$/)) ? (" " + x[1]).split(STOP).map((y) => y.trim()).filter(Boolean)[0] || "" : op === "call" && (x = s.match(/(?:תתקשרי?|להתקשר|שיחה) ל([א-ת].*)$/)) ? x[1].split(STOP)[0].trim() : "";
+    const who = w0.split(/\s(?:ו(?!ייס|יצמן|יזל|ולף|ינ|יינ)(?=[א-ת]{2})|ועם )/).map((n) => n.trim().slice(0, 60)).filter((n) => n && !/^\d/.test(n));
+    if (!meet && !who.length) return null;
+    const o = { op, who, meet, s }, d2 = day(s, now2), c = clock(s);
+    let days = [];
+    if (op === "new") {
+      if (W("כל|בימי|ימי|קבוע|קבועה|בקביעות", s) && !/כל הפרק|כל הספר/.test(s)) {
+        days = [...s.matchAll(new RegExp(`(?:^|\\s)(?:ו|ב|ול)?(${DN})${E}`, "g"))].map((y) => DW[y[1]]);
+        if (!days.length) {
+          if (d2?.w != null) days = [d2.w];
+          else if (/כל יום/.test(s)) days = [0, 1, 2, 3, 4, 5];
+          else if (/כל ערב/.test(s)) days = [0, 1, 2, 3, 4];
+        }
+        days = [...new Set(days)].sort();
+      }
+      const du = s.match(new RegExp(`(?:^|\\s)(?:למשך|במשך|של|ל) ?(${AMT})`));
+      o.m = du ? Math.max(5, Math.min(480, minutes(du[1]) || 60)) : 60;
+      o.days = days;
+      o.w = /מרחוק|בזום|בוו?יד|בטלפון|בשיחה/.test(s) ? "meet" : "phys";
+      o.l = (x = s.match(new RegExp(`(?:^|\\s)ב((?:בית (?:ה?מדרש|ה?כנסת)|כולל|ישיבה)(?: [א-ת]+)?)`))) ? x[1].replace(/ (?:ביום|יום|מחר|היום|בשעה|כל|עם|על|למשך|בבוקר|בערב|לשעה)$/, "") : "";
+      o.on = (x = s.match(/(?:^|\s)(?:על|ללמוד|לומדים|נלמד) (?!עם)(?:את )?(?:מסכת |ספר )?(.+)$/)) ? x[1].split(new RegExp(STOP.source + "|\\sעם ")).filter(Boolean)[0].trim() : "";
+    }
+    if (x = s.match(new RegExp(`(?:^|\\s)(בעוד|ב) ?(${AMT}|שבוע|יומיים|(?:\\d+|[א-ת]+) ימים)${E}`))) {
+      const y = x[2], n = /ימים$/.test(y) ? numAt(y.split(" "), 0)?.[0] : 0, mm = y === "שבוע" ? 10080 : y === "יומיים" ? 2880 : n ? n * 1440 : minutes(y);
+      if (mm && (op === "move" || x[1] === "בעוד") && !(c && op === "move" && mm < 1440)) o.delta = W("תקדים|תקדימי|להקדים", s) ? -mm : mm;
+    }
+    o.d = d2;
+    o.c = c;
+    return o;
+  }
+  function when(o, now2 = /* @__PURE__ */ new Date(), old) {
+    const b = new Date(old ?? now2);
+    if (o.delta && !(o.d != null && o.c)) {
+      if (old) {
+        const t3 = new Date(old + o.delta * 6e4);
+        if (o.delta % 1440 === 0) return +new Date(b.getFullYear(), b.getMonth(), b.getDate() + o.delta / 1440, o.c?.h ?? b.getHours(), o.c?.m ?? b.getMinutes());
+        return +t3;
+      }
+      const t2 = +now2 + o.delta * 6e4;
+      if (o.delta < 1440) return Math.ceil(t2 / 3e5) * 3e5;
+      if (!o.c) return null;
+      const q = new Date(t2);
+      return +new Date(q.getFullYear(), q.getMonth(), q.getDate(), o.c.h, o.c.m);
+    }
+    if (o.d == null && !o.c || !old && !o.c) return null;
+    let { h, m, nx = 0 } = o.c || { h: b.getHours(), m: b.getMinutes() };
+    const at = (n2) => {
+      const q = o.d == null && old ? b : now2;
+      return +new Date(q.getFullYear(), q.getMonth(), q.getDate() + n2 + nx, h, m);
+    };
+    if (o.d == null) {
+      const t2 = at(0);
+      return t2 > now2 || old ? t2 : at(1);
+    }
+    if (typeof o.d === "number") return at(o.d);
+    const n = (o.d.w - now2.getDay() + 7) % 7, t = at(n);
+    return t <= now2 || o.d.nx ? at(n + 7) : t;
+  }
+
   // src/ai.js
   var MODELS = ["gemini-flash-lite-latest", "gemini-3.5-flash-lite", "gemini-3.8-flash"];
   var SYS = `אתה עוזר אישי בתוך אפליקציה למעקב אחר לימוד תורה. ענה בעברית, קצר, חם ומכבד, בלי סימני עיצוב.
 מותר לך לבצע פעולות באפליקציה דרך השדה commands. כל פקודה היא משפט אחד בנוסח קבוע:
-"למדתי <ספר> <דף/פרק/סימן> <מספר> [עד <מספר>] [<מספר> דקות]" | "תוסיף ספר <שם>" | "סימנייה ב<ספר> <דף/פרק> <מספר>" | "סיימתי מקרא ראשון/מקרא שני/תרגום עלייה <מספר>" | "סיימתי עלייה <מספר>".
+"למדתי <ספר> <דף/פרק/סימן> <מספר> [עד <מספר>] [<מספר> דקות]" | "תוסיף ספר <שם>" | "סימנייה ב<ספר> <דף/פרק> <מספר>" | "סיימתי מקרא ראשון/מקרא שני/תרגום עלייה <מספר>" | "סיימתי עלייה <מספר>" | "תקבע חברותא עם <שם> <מחר/ביום ראשון/כל יום ראשון/3.1> בשעה <HH:MM> [לשעה וחצי] [על <ספר>] [מרחוק]" | "תדחה את החברותא [עם <שם>] <בחצי שעה/ליום שני בשעה HH:MM>" | "תבטל את החברותא [עם <שם>]".
+פקודה על פגישה מציגה למשתמש שאלת אישור, ולכן אל תאמר שהפגישה כבר נקבעה או שונתה. אם חסר שם או מועד, שאל.
 שלח פקודה רק כשהמשתמש אמר במפורש שלמד, או ביקש להוסיף. אל תמציא לימוד שלא נאמר.
 בשדה remember רשום רק עובדה חדשה וקבועה שהמשתמש אמר על עצמו ועל לימודו (הרגלים, העדפות, מטרות). בשדה forget רשום בדיוק את לשון הזיכרון שהוא ביקש למחוק.
 אל תצטט מקור מהזיכרון כאילו הוא מדויק, ואל תפסוק הלכה למעשה. הפנה לספר ולמורה הוראה. אם אינך יודע, אמור זאת.
@@ -24664,7 +24788,7 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
     toast.k = setTimeout(() => e.className = "", 5e3);
   }
   function arc(z) {
-    const g = (n) => z.find((x2) => x2.n.startsWith(n)).t, r = g("הנץ"), s = g("שקיעה"), t = Date.now(), W = 640, H2 = 170, x = (d2) => 70 + (W - 140) * (1 - Math.max(-0.12, Math.min(1.12, (d2 - r) / (s - r)))), y = (d2) => {
+    const g = (n) => z.find((x2) => x2.n.startsWith(n)).t, r = g("הנץ"), s = g("שקיעה"), t = Date.now(), W2 = 640, H2 = 170, x = (d2) => 70 + (W2 - 140) * (1 - Math.max(-0.12, Math.min(1.12, (d2 - r) / (s - r)))), y = (d2) => {
       const f = (d2 - r) / (s - r);
       return 138 - Math.sin(Math.PI * Math.max(0, Math.min(1, f))) * 108 + (f < 0 || f > 1 ? 14 : 0);
     };
@@ -24676,8 +24800,8 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
       const d2 = g(n), X = x(d2), Y = y(d2);
       return `<circle cx="${X}" cy="${Y}" r="4" class="dot"/><text x="${X}" y="${Y + (up ? 26 : 26)}">${l}</text><text x="${X}" y="${Y + 44}" class="tm">${hhmm2(d2)}</text>`;
     }).join("");
-    const day = t > r && t < s;
-    return `<svg class="arc" viewBox="0 0 ${W} ${H2 + 24}" role="img" aria-label="מהלך היום: הנץ ${hhmm2(r)}, שקיעה ${hhmm2(s)}"><path d="M${pts.join("L")}Z" class="sky"/><path d="M${pts.join("L")}" class="ln"/>${mk}<circle cx="${x(t)}" cy="${y(t)}" r="${day ? 13 : 9}" class="${day ? "sunc" : "moon"}"/></svg>`;
+    const day2 = t > r && t < s;
+    return `<svg class="arc" viewBox="0 0 ${W2} ${H2 + 24}" role="img" aria-label="מהלך היום: הנץ ${hhmm2(r)}, שקיעה ${hhmm2(s)}"><path d="M${pts.join("L")}Z" class="sky"/><path d="M${pts.join("L")}" class="ln"/>${mk}<circle cx="${x(t)}" cy="${y(t)}" r="${day2 ? 13 : 9}" class="${day2 ? "sunc" : "moon"}"/></svg>`;
   }
   var nextZ = (z) => z.find((x) => x.t > /* @__PURE__ */ new Date());
   function alTiles(p) {
@@ -24920,7 +25044,7 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
   };
   function vNight() {
     const d2 = dayOf(), l = dayLogs(d2), m = l.reduce((a, x) => a + (x.m || 0), 0), w = d2.getDay(), s = sets2(), left = (s.sed || []).filter((x) => x.days.includes(w) && !l.some((y) => y.sd === x.id)), p = currentParsha(now().h), lt = leftTxt(p), tm = addDays(d2, 1), tw = tm.getDay();
-    const nx = [...mins().filter((x) => x.days.includes(tw)).map((x) => [x.f, x.t]), ...(s.sed || []).filter((x) => x.days.includes(tw)).map((x) => [x.f, x.t]), ...chavs().filter((c) => c.days.includes(tw)).map((c) => [c.f, cName(c)])].sort((a, b) => a[0].localeCompare(b[0])).slice(0, 4);
+    const nx = [...mins().filter((x) => x.days.includes(tw)).map((x) => [x.f, x.t]), ...(s.sed || []).filter((x) => x.days.includes(tw)).map((x) => [x.f, x.t]), ...chavs().flatMap((c) => occs(c, 3).filter((x) => dkey2(new Date(x.s)) === dkey2(tm)).map((x) => [hhmm2(new Date(x.s)), cName(c)]))].sort((a, b) => a[0].localeCompare(b[0])).slice(0, 4);
     return `<header class="bar">${btn("close", I("back"), "ico", 'aria-label="חזרה"')}<h1>סיכום יום ${DAYS[w]}</h1></header><section class="tint"><h2>${l.length ? "מה הספקת היום" : "היום לא נרשם לימוד"}</h2>${l.length ? `<p>${m ? `<b>${dur(m)}</b> של לימוד, ` : ""}${l.length === 1 ? "רישום אחד" : l.length + " רישומים"}</p><ul class="list slim">${l.map(logRow).join("")}</ul>` : "<p>אם למדת ולא רשמת, אפשר להוסיף עכשיו.</p>"}<div class="row">${btn("quick", I("plus") + "רישום ששכחתי", "sec")}</div>${hizuk(l.length ? "night" : "long")}</section>
   <section><h2>לפני השינה</h2><div class="row">${btn("shma", "קריאת שמע על המיטה", "pri")}${btn("tik", "תיקון חצות", "sec")}</div><p class="mut">חצות הלילה בשעה ${hhmm2(midnight(d2))}</p></section>
   ${left.length || lt || nx.length ? `<section>${left.length || lt ? `<h2>נשאר פתוח</h2><ul class="list slim">${left.map((x) => `<li><div><b>${esc2(x.t)}</b><small>${esc2(x.f)}–${esc2(x.e)}, לא נרשם</small></div></li>`).join("")}${lt ? `<li><div><b>פרשת ${esc2(p.he)}</b><small>נשאר: ${lt}</small></div></li>` : ""}</ul>` : ""}${nx.length ? `<h2 class="cp">מחר</h2><ul class="list slim">${nx.map((x) => `<li><div><b>${esc2(x[1])}</b></div><span>${x[0]}</span></li>`).join("")}</ul>` : ""}</section>` : ""}`;
@@ -24928,7 +25052,7 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
   var SHMA = { mizrach: ["Siddur Edot HaMizrach, Bedtime Shema", "עדות המזרח"], sefard: ["Siddur Sefard, Bedtime Shema", "ספרד"], ashkenaz: ["Siddur Ashkenaz, Weekday, Maariv, Keri'at Shema al Hamita", "אשכנז"] };
   var TIK = [["Siddur Edot HaMizrach, The Midnight Rite, LeShem Yichud", "לשם יחוד"], ["Siddur Edot HaMizrach, The Midnight Rite, Tikkun Rachel", "תיקון רחל"], ["Siddur Edot HaMizrach, The Midnight Rite, Tikkun Leah", "תיקון לאה"]];
   var nusSel = () => `<label for="nus">נוסח התפילה</label><select id="nus"><option value="">בחירה</option>${Object.entries(SHMA).map(([k, v]) => opt(k, v[1], sets2().nus)).join("")}</select>`;
-  async function ping(id, t, body, hashTo) {
+  async function ping(id, t, body, hashTo, act) {
     const k = "sl-p-" + id, d2 = dkey2(dayOf());
     try {
       if (localStorage.getItem(k) === d2) return;
@@ -24938,7 +25062,7 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
     }
     if (window.Notification?.permission === "granted" && navigator.serviceWorker) {
       const g = await navigator.serviceWorker.getRegistration();
-      if (g) return g.showNotification(t, { body, tag: id, icon: "icon-192.png", lang: "he", dir: "rtl", data: hashTo });
+      if (g) return g.showNotification(t, { body, tag: id, icon: "icon-192.png", lang: "he", dir: "rtl", data: act ? { go: hashTo, ...Object.fromEntries(act.map((a) => [a[0], a[2]])) } : hashTo, ...act ? { actions: act.map((a) => ({ action: a[0], title: a[1] })), requireInteraction: true } : {} });
     }
     toast(t + ". " + body);
   }
@@ -24946,6 +25070,11 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
     if (HOSTED) return;
     const n = /* @__PURE__ */ new Date(), s = sets2(), near = (d2) => d2 && n >= d2 && n - d2 < 6e5;
     for (const x of mins()) if (x.r && x.days.includes(n.getDay()) && near(new Date(+at0(n, x.f) - x.r * 6e4))) ping("m" + x.id, x.t + " בשעה " + x.f, x.l || "המניין שלך", "");
+    for (const c of chavs()) {
+      const x = nextOf(c), r = c.r ?? 15;
+      if (x && r && near(new Date(x.s - r * 6e4))) ping(c.id + x.s, cName(c) + " בשעה " + hhmm2(new Date(x.s)), [whereTxt(c), c.topics.map((t) => t.he).join(", ")].filter(Boolean).join(". "), "#cv=" + c.id, [["meet", "דחייה או ביטול", "#meet=" + c.id], ["call", "שיחה מרחוק", "#call=" + c.id]]);
+      if (x?.live && !ct && !ctR && msgs(c.id).length) chatOn(c.id);
+    }
     const b = bedAt(dayOf(n));
     if (b && near(new Date(b - 6e5))) ping("bed", "סיכום היום מוכן", "אפשר לקרוא ממנו גם קריאת שמע", "#night");
     if (s.tik && dayOf(n).getDay() !== 5) {
@@ -25024,7 +25153,7 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
   async function callGo(room, title, video) {
     sheet = null;
     drawSheet();
-    cv2 = { title, st: "מתחבר…", peers: [] };
+    cv2 = { title, room, st: "מתחבר…", peers: [] };
     cMin = 0;
     drawCall();
     try {
@@ -25046,6 +25175,7 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
         return;
       }
       call = c;
+      if (/^chav_/.test(room)) chatOn(room);
       navigator.wakeLock?.request("screen").then((l) => call ? cv2.wl = l : l.release()).catch(() => {
       });
     } catch (e) {
@@ -25101,7 +25231,7 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
     at(mv.querySelector("video"), cv2.local);
     e.querySelector(".ct").innerHTML = `<b>${esc2(cv2.title)}</b><span>${esc2(cv2.st || (P.length ? P.length === 1 ? "מחובר" : P.length + 1 + " בשיחה" : "מחכים לשותף"))}</span>${btn("cmin", cMin ? "הגדלה" : "הקטנה", "lnk")}`;
     e.querySelector(".cg").innerHTML = cv2.page ? `<span>${esc2(cv2.page.from)} פתח: ${esc2(cv2.page.n)}</span>${btn("cgo", "לעבור", "pri")}${btn("cgx", I("x"), "ico", 'aria-label="סגירה"')}` : "";
-    e.querySelector(".cb2").innerHTML = `${btn("cmute", cv2.muted ? "הפעלת קול" : "השתקה", cv2.muted ? "on" : "")}${btn("ccam", cv2.cam ? "כיבוי מצלמה" : "מצלמה", "")}${cv2.cam && !cMin ? btn("cflip", "היפוך", "") : ""}${btn("cpage", "שליחת הדף", "")}${btn("cend", "ניתוק", "bye")}`;
+    e.querySelector(".cb2").innerHTML = `${btn("cmute", cv2.muted ? "הפעלת קול" : "השתקה", cv2.muted ? "on" : "")}${btn("ccam", cv2.cam ? "כיבוי מצלמה" : "מצלמה", "")}${cv2.cam && !cMin ? btn("cflip", "היפוך", "") : ""}${btn("cpage", "שליחת הדף", "")}${/^chav_/.test(cv2.room || "") ? btn("cchat", "צ׳אט" + (unread(cv2.room) ? " " + unread(cv2.room) : ""), "", `data-id="${cv2.room}"`) : ""}${btn("cend", "ניתוק", "bye")}`;
   }
   function dragCall(e) {
     let y0, t0;
@@ -25126,7 +25256,7 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
     cv2 = {};
     drawCall();
   };
-  var shCall = () => `<h2>${esc2(sheet.t)}</h2><p>השיחה נפתחת בחלון קטן מעל האפליקציה, ואפשר לעבור בין הספרים בזמן שמדברים.</p><label for="cme">השם שלך, כפי שהשותפים יראו</label><input id="cme" maxlength="40" value="${esc2(sets2().me || "")}"><div class="row">${btn("callv", "קול ותמונה", "pri")}${btn("calla", "קול בלבד", "sec")}</div>${sheet.g ? "" : `<div class="row">${btn("calls", "שליחת קישור לשותפים", "lnk")}</div>`}<p class="mut">כל מי שיש לו הקישור יכול להיכנס. עד 8 משתתפים, ובתמונה מומלץ עד 4. השיחה עוברת ישירות בין המכשירים. ברשתות מסוננות היא עלולה לא להתחבר.</p>`;
+  var shCall = () => `<h2>${esc2(sheet.t)}</h2><p>השיחה נפתחת בחלון קטן מעל האפליקציה, ואפשר לעבור בין הספרים בזמן שמדברים.</p><label for="cme">השם שלך, כפי שהשותפים יראו</label><input id="cme" maxlength="40" value="${esc2(sets2().me || "")}"><div class="row">${btn("callv", "קול ותמונה", "pri")}${btn("calla", "קול בלבד", "sec")}</div>${sheet.g ? "" : `<h3>להזמין לשיחה</h3><div class="row">${(chav(sheet.id)?.people || []).filter((p) => p.t).map((p) => `<a class="btn sec" target="_blank" rel="noopener" href="https://wa.me/${wa(p.t)}?text=${encodeURIComponent(hi1({ people: [p] }) + "נלמד הפעם מרחוק, בשיחה. נכנסים כאן: " + callLink(sheet.id))}">וואטסאפ ל${esc2(p.n)}</a>`).join("")}${btn("calls", "שליחת קישור", "lnk")}</div>`}<p class="mut">כל מי שיש לו הקישור יכול להיכנס. עד 8 משתתפים, ובתמונה מומלץ עד 4. השיחה עוברת ישירות בין המכשירים. ברשתות מסוננות היא עלולה לא להתחבר.</p>`;
   function vBooks() {
     const bs = all2("books").sort((a, b) => (a.fin ? 1 : 0) - (b.fin ? 1 : 0) || a.he.localeCompare(b.he, "he")), ms = all2("marks").sort((a, b) => b.at - a.at).filter((m) => !filt || m.c === filt);
     return `<header class="bar"><h1>הספרים שלי</h1>${btn("add", I("plus") + "הוספת ספר", "pri")}</header><section>${bs.length ? `<div class="shelf">${bs.map((b) => btn("book", `<span class="cov" style="background:${colOf(b.he)}"><b>${esc2(b.he)}</b><i>${pct(b)}%</i></span><small>${Object.keys(b.done).length} מתוך ${total(b)}</small>`, "vol", `data-id="${b.id}"`)).join("")}</div>` : `<div class="empty"><p>המדף ריק. מחפשים ספר לפי שם, והחלוקה לדפים, פרקים או סימנים נטענת לבד מספריא.</p>${btn("add", "חיפוש ספר", "pri")}</div>`}</section>
@@ -25169,16 +25299,33 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
   var chav = (id) => /^chav_/.test(id || "") ? get2("sets", id) : void 0;
   var cName = (c) => "חברותא עם " + (c.people.length ? c.people.map((p) => p.n).join(", ").replace(/, ([^,]*)$/, " ו$1") : "…");
   var hm = (t) => t.split(":")[0] * 60 + +t.split(":")[1];
-  var daysTxt = (c) => c.days.length ? (c.days.length === 1 ? "יום " + DAYS[c.days[0]] : "ימים " + c.days.map((d2) => DL[d2]).join(", ")) + " בשעה " + c.f : "בלי זמן קבוע";
-  function nextOf(c) {
-    const n = /* @__PURE__ */ new Date();
-    for (let i = 0; i < 8; i++) {
-      const d2 = addDays(n, i);
-      if (!c.days.includes(d2.getDay())) continue;
-      const s = new Date(d2.getFullYear(), d2.getMonth(), d2.getDate(), ...c.f.split(":").map(Number)), e = +s + c.m * 6e4;
-      if (e > n) return { s: +s, e, live: n >= +s - 30 * 6e4, i };
+  var daysTxt = (c) => !c.days.length && nextOf(c) ? "פגישה אחת, " + dT(nextOf(c).s) : c.days.length ? (c.days.length === 1 ? "יום " + DAYS[c.days[0]] : "ימים " + c.days.map((d2) => DL[d2]).join(", ")) + " בשעה " + c.f : "בלי זמן קבוע";
+  function occs(c, n = 22) {
+    const t = /* @__PURE__ */ new Date(), o = [];
+    for (let i = -1; i < n; i++) {
+      const d2 = addDays(t, i), k = dkey2(d2);
+      if (c.days.includes(d2.getDay()) && c.ex?.[k] == null) o.push({ k, s: +at0(d2, c.f) });
     }
-    return null;
+    for (const [k, v] of Object.entries(c.ex || {})) if (v) o.push({ k, s: v });
+    for (const v of c.once || []) o.push({ k: "", s: v });
+    return o.map((x) => ({ ...x, e: x.s + c.m * 6e4 })).filter((x) => x.e > +t).sort((a, b) => a.s - b.s);
+  }
+  function nextOf(c) {
+    const n = /* @__PURE__ */ new Date(), x = occs(c)[0];
+    return x ? { ...x, live: n >= x.s - 30 * 6e4, i: Math.round((at0(new Date(x.s), "00:00") - at0(n, "00:00")) / 864e5) } : null;
+  }
+  var dT = (t) => {
+    const d2 = new Date(t), i = Math.round((at0(d2, "00:00") - at0(/* @__PURE__ */ new Date(), "00:00")) / 864e5);
+    return (i === 0 ? "היום" : i === 1 ? "מחר" : "יום " + DAYS[d2.getDay()] + (i > 6 || i < 0 ? ` ${d2.getDate()}.${d2.getMonth() + 1}` : "")) + " ב־" + hhmm2(d2);
+  };
+  function moveOcc(c, x, ns) {
+    const o = JSON.parse(JSON.stringify(c)), old = dkey2(addDays(/* @__PURE__ */ new Date(), -30));
+    if (x.k) {
+      o.ex = Object.fromEntries(Object.entries(o.ex || {}).filter(([k]) => k > old));
+      o.ex[x.k] = ns || 0;
+    } else o.once = [...(o.once || []).filter((v) => v !== x.s), ...ns ? [ns] : []];
+    if (o.once) o.once = o.once.filter((v) => v > Date.now() - 864e5);
+    return put2("sets", o);
   }
   var topicAt = (t) => {
     const b = get2("books", t.b), u = b && unit(b, Math.min(t.pos || 0, total(b) - 1));
@@ -25200,11 +25347,13 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
   }).join("") || '<li class="mut">עוד לא נבחר מה לומדים</li>'}</ul>`;
   var whenTxt = (c) => {
     const x = nextOf(c);
-    return !x ? "בלי זמן קבוע" : x.live ? Date.now() < x.s ? "מתחילים ב־" + c.f : "עכשיו, עד " + hhmm2(new Date(x.e)) : (x.i === 0 ? "היום" : x.i === 1 ? "מחר" : "יום " + DAYS[new Date(x.s).getDay()]) + " ב־" + c.f;
+    return !x ? "בלי זמן קבוע" : x.live ? Date.now() < x.s ? "מתחילים ב־" + hhmm2(new Date(x.s)) : "עכשיו, עד " + hhmm2(new Date(x.e)) : dT(x.s);
   };
+  var whereRow = (c) => `<div class="wr1"><p>${esc2(whereTxt(c) || "פנים אל פנים")}</p>${HOSTED || c.w === "meet" ? "" : btn("cstart", "שיחה מרחוק", "sec", `data-id="${c.id}"`)}</div>`;
+  var chatBtn = (c) => HOSTED ? "" : btn("cchat", "צ׳אט" + (unread(c.id) ? ` <i class="bdg">${unread(c.id)}</i>` : ""), "sec", `data-id="${c.id}"`);
   function secChav(top) {
     const l = chavs(), live = l.filter((c) => nextOf(c)?.live), rest = l.filter((c) => !live.includes(c)).slice(0, 3);
-    const now2 = live.map((c) => `<section class="live-c"><div class="hd"><h2>${esc2(cName(c))}</h2><span>${esc2(whenTxt(c))}</span></div>${whereTxt(c) ? `<p>${esc2(whereTxt(c))}</p>` : ""}${topics(c)}<div class="row">${c.w === "meet" ? whereBtn(c, "pri") : ""}${btn("csess", "סיימנו ללמוד", c.w === "meet" ? "sec" : "pri", `data-id="${c.id}"`)}${c.w === "phys" ? whereBtn(c, "sec") : ""}${btn("chav", "פרטים", "sec", `data-id="${c.id}"`)}</div></section>`).join("");
+    const now2 = live.map((c) => `<section class="live-c"><div class="hd"><h2>${esc2(cName(c))}</h2><span>${esc2(whenTxt(c))}</span></div>${whereRow(c)}<div class="wr1"><span></span>${btn("cmeet", "דחייה או ביטול", "lnk", `data-id="${c.id}"`)}</div>${topics(c)}<div class="row">${c.w === "meet" ? whereBtn(c, "pri") : ""}${btn("csess", "סיימנו ללמוד", c.w === "meet" ? "sec" : "pri", `data-id="${c.id}"`)}${c.w === "phys" ? whereBtn(c, "sec") : ""}${chatBtn(c)}${btn("chav", "פרטים", "sec", `data-id="${c.id}"`)}</div></section>`).join("");
     return top ? now2 : `<section><div class="hd"><h2>חברותות</h2>${btn("cnew", "חברותא חדשה", "lnk")}</div>${rest.length ? `<ul class="list">${rest.map(chavRow).join("")}</ul>${l.length > live.length + 3 ? btn("chavs", "כל החברותות", "lnk") : ""}` : live.length ? "" : '<p class="mut">קובעים זמן, בוחרים שותפים מאנשי הקשר, והאפליקציה זוכרת מאיפה ממשיכים.</p>'}</section>`;
   }
   var chavRow = (c) => `<li>${btn("chav", `<span><b>${esc2(cName(c))}</b><small>${esc2(whenTxt(c))}${c.topics.length ? " · " + esc2(c.topics.map((t) => t.he).join(", ")) : ""}</small></span>`, "bk", `data-id="${c.id}"`)}</li>`;
@@ -25212,7 +25361,7 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
   function vChav(c) {
     const ls = all2("logs").filter((l) => l.ch === c.id).sort((a, b) => b.at - a.at);
     return `<header class="bar">${btn("close", I("back"), "ico", 'aria-label="חזרה"')}<h1>${esc2(cName(c))}</h1>${btn("cedit", "עריכה", "lnk", `data-id="${c.id}"`)}</header>
-  <section class="tint"><p><b>${esc2(daysTxt(c))}</b>, ${dur(c.m)}</p>${whereTxt(c) ? `<p>${esc2(whereTxt(c))}</p>` : ""}${c.days.length ? `<p class="mut">הבאה: ${esc2(whenTxt(c))}</p>` : ""}${topics(c)}<div class="row">${btn("csess", "סיימנו ללמוד", "pri", `data-id="${c.id}"`)}${btn("cinv", "הזמנה ושיתוף המקום", "sec", `data-id="${c.id}"`)}${whereBtn(c, "sec")}</div>${c.days.length ? `<div class="row"><a class="btn sec" target="_blank" rel="noopener" href="${esc2(gcalUrl(c))}">${mails(c).length ? "זימון ליומן גוגל, כולל " + (mails(c).length === 1 ? "שותף אחד" : mails(c).length + " שותפים") : "הוספה ליומן גוגל"}</a></div><p class="mut">${mails(c).length ? "היומן ייפתח עם השותפים כמוזמנים. בשמירה, גוגל שואלת אם לשלוח להם הזמנה במייל." : "כדי שהשותפים יקבלו זימון ליומן, מוסיפים להם מייל בעריכה."}</p>` : ""}</section>
+  <section class="tint"><p><b>${esc2(daysTxt(c))}</b>, ${dur(c.m)}</p>${whereRow(c)}${nextOf(c) ? `<div class="wr1"><p class="mut">הבאה: ${esc2(whenTxt(c))}</p>${btn("cmeet", "דחייה או ביטול", "lnk", `data-id="${c.id}"`)}</div>` : ""}${topics(c)}<div class="row">${btn("csess", "סיימנו ללמוד", "pri", `data-id="${c.id}"`)}${btn("cinv", "הזמנה ושיתוף המקום", "sec", `data-id="${c.id}"`)}${chatBtn(c)}${whereBtn(c, "sec")}</div>${nextOf(c) ? `<div class="row"><a class="btn sec" target="_blank" rel="noopener" href="${esc2(gcalUrl(c))}">${mails(c).length ? "זימון ליומן גוגל, כולל " + (mails(c).length === 1 ? "שותף אחד" : mails(c).length + " שותפים") : "הוספה ליומן גוגל"}</a></div><p class="mut">${mails(c).length ? "היומן ייפתח עם השותפים כמוזמנים. בשמירה, גוגל שואלת אם לשלוח להם הזמנה במייל." : "כדי שהשותפים יקבלו זימון ליומן, מוסיפים להם מייל בעריכה."}</p>` : ""}</section>
   <section><h2>שותפים</h2><ul class="list">${c.people.map((p) => `<li><div><b>${esc2(p.n)}</b><small dir="ltr" style="text-align:right">${esc2([p.t, p.e].filter(Boolean).join(" · "))}</small></div>${p.t ? `<a class="btn sec" target="_blank" rel="noopener" href="https://wa.me/${wa(p.t)}">וואטסאפ</a><a class="btn lnk" href="tel:${esc2(p.t.replace(/[^\d+]/g, ""))}">חיוג</a>` : ""}</li>`).join("") || '<li class="mut">עוד אין שותפים</li>'}</ul></section>
   <section><h2>מה למדנו</h2>${ls.length ? `<ul class="list slim">${ls.slice(0, 40).map((l) => logRow({ ...l, note: [hebDate(new HD(kdate(l.d))).replace(/ \S+$/, ""), l.note].filter(Boolean).join(" · ") })).join("")}</ul>` : '<p class="mut">אחרי הלימוד לוחצים "סיימנו ללמוד", והמקום להמשך נשמר.</p>'}</section>`;
   }
@@ -25223,20 +25372,22 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
   var mails = (c) => c.people.map((p) => (p.e || "").trim()).filter((e) => /^[^\s@,]+@[^\s@,]+\.[^\s@,]+$/.test(e));
   var RD = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"];
   var rule = (c) => "FREQ=WEEKLY;BYDAY=" + c.days.map((d2) => RD[d2]).join(",");
-  function gcalUrl(c) {
-    const x = nextOf(c);
+  function gcalUrl(c, one) {
+    const nx = nextOf(c);
+    one ||= !c.days.length;
+    const x = one ? nx : nextOf({ days: c.days, f: c.f, m: c.m });
     if (!x) return "";
     const f = (d2) => {
       d2 = new Date(d2);
       return dkey2(d2) + "T" + String(d2.getHours()).padStart(2, "0") + String(d2.getMinutes()).padStart(2, "0") + "00";
-    }, q = new URLSearchParams({ action: "TEMPLATE", text: cName(c), dates: f(x.s) + "/" + f(x.e), ctz: "Asia/Jerusalem", recur: "RRULE:" + rule(c), details: c.topics.map((t) => t.he).join(", ") }), g = mails(c);
+    }, q = new URLSearchParams({ action: "TEMPLATE", text: cName(c), dates: f(x.s) + "/" + f(x.e), ctz: "Asia/Jerusalem", ...one ? {} : { recur: "RRULE:" + rule(c) }, details: c.topics.map((t) => t.he).join(", ") + "\n\nדחייה, ביטול או שיחה מרחוק: " + SITE + "#meet=" + c.id }), g = mails(c);
     if (c.l) q.set("location", c.l);
     if (g.length) q.set("add", g.join(","));
     return "https://calendar.google.com/calendar/render?" + q;
   }
   var b64 = (o) => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   var un64 = (s) => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (x) => x.charCodeAt(0))));
-  var invLink = (c, skip = -1) => "https://yadledelivery-prog.github.io/sidrei-limud/#chav=" + b64({ i: c.id, n: sets2().me || "", p: c.people.filter((_, i) => i !== skip).map((p) => p.n), d: c.days, f: c.f, m: c.m, w: c.w || "", l: c.l || "", t: c.topics.map((t) => [get2("books", t.b)?.key || "", t.he, t.pos || 0, t.note || ""]) });
+  var invLink = (c, skip = -1) => "https://yadledelivery-prog.github.io/sidrei-limud/#chav=" + b64({ i: c.id, n: sets2().me || "", p: c.people.filter((_, i) => i !== skip).map((p) => p.n), d: c.days, f: c.f, m: c.m, x: c.ex || {}, o: c.once || [], w: c.w || "", l: c.l || "", t: c.topics.map((t) => [get2("books", t.b)?.key || "", t.he, t.pos || 0, t.note || ""]) });
   var invText = (c) => {
     const first = c.people.length === 1 ? " " + c.people[0].n.split(" ")[0] : "";
     return `שלום${first}, החברותא שלנו: ${daysTxt(c)}.${c.w ? "\n" + (c.w === "meet" ? "לומדים מרחוק" + (c.l ? ": " + c.l : "") : "נפגשים" + (c.l ? " ב" + c.l : " פנים אל פנים")) : ""}
@@ -25248,11 +25399,12 @@ ${invLink(c)}`;
   function readInv(s) {
     const o = un64(s), str = (x, n) => String(x ?? "").slice(0, n), p = Array.isArray(o.p) ? o.p.slice(0, 20).map((x) => str(x, 60)).filter(Boolean) : [];
     if (!/^chav_\w{4,40}$/.test(o.i) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(o.f)) throw 0;
-    return { id: o.i, from: str(o.n, 60), p, days: [...new Set((o.d || []).map(Number))].filter((d2) => d2 >= 0 && d2 < 7).sort(), f: o.f, m: Math.max(5, Math.min(480, +o.m || 60)), w: ["meet", "phys"].includes(o.w) ? o.w : "", l: str(o.l, 300), t: (o.t || []).slice(0, 8).map((t) => ({ key: str(t[0], 120), he: str(t[1], 80), pos: Math.max(0, Math.min(3e3, t[2] | 0)), note: str(t[3], 80) })).filter((t) => t.he) };
+    const okT = (v) => Number.isSafeInteger(v) && v > 17e11 && v < 4e12, ex = o.x && Object.fromEntries(Object.entries(o.x).filter(([k, v]) => /^\d{8}$/.test(k) && (v === 0 || okT(v))).slice(0, 30)), once = Array.isArray(o.o) ? o.o.filter(okT).slice(0, 10) : void 0;
+    return { id: o.i, ex, once, from: str(o.n, 60), p, days: [...new Set((o.d || []).map(Number))].filter((d2) => d2 >= 0 && d2 < 7).sort(), f: o.f, m: Math.max(5, Math.min(480, +o.m || 60)), w: ["meet", "phys"].includes(o.w) ? o.w : "", l: str(o.l, 300), t: (o.t || []).slice(0, 8).map((t) => ({ key: str(t[0], 120), he: str(t[1], 80), pos: Math.max(0, Math.min(3e3, t[2] | 0)), note: str(t[3], 80) })).filter((t) => t.he) };
   }
   function joinInv() {
     const raw = location.hash.slice(6);
-    clean();
+    clean2();
     render();
     let o;
     try {
@@ -25264,7 +25416,7 @@ ${invLink(c)}`;
       const b = CATALOG.find((x) => x.key === t.key), u = b && unit(b, t.pos);
       return t.he + (u ? ", " + u.name : "") + (t.note ? ", " + t.note : "");
     }).join(". ");
-    open("confirm", { t: old ? "לעדכן את המקום בחברותא?" : "להוסיף את החברותא?", d: `${o.from ? "מאת " + o.from + ". " : ""}${daysTxt(o)}. ${whereTxt(o) ? whereTxt(o) + ". " : ""}${where}`, y: old ? "עדכון" : "הוספה", f: async () => {
+    open("confirm", { t: old ? "לעדכן את החברותא?" : "להוסיף את החברותא?", d: `${o.from ? "מאת " + o.from + ". " : ""}${daysTxt(o)}. ${o.days.length && nextOf(o) ? "הפגישה הבאה: " + dT(nextOf(o).s) + ". " : ""}${whereTxt(o) ? whereTxt(o) + ". " : ""}${where}`, y: old ? "עדכון" : "הוספה", f: async () => {
       toast("רגע…");
       const tp = [];
       for (const t of o.t) {
@@ -25276,17 +25428,202 @@ ${invLink(c)}`;
         if (b) tp.push({ b: b.id, he: b.he, pos: Math.min(t.pos, total(b)), note: t.note });
       }
       const names = [...o.from ? [o.from] : [], ...o.p.filter((n) => n !== sets2().me && n !== o.from)];
-      put2("sets", { ...old || {}, id: o.id, people: old?.people || names.map((n) => ({ n })), days: o.days, f: o.f, m: o.m, w: o.w || old?.w || "", l: o.w ? o.l : old?.l || "", topics: tp });
+      put2("sets", { ...old || {}, id: o.id, people: old?.people || names.map((n) => ({ n })), days: o.days, f: o.f, m: o.m, ...o.ex ? { ex: o.ex } : {}, ...o.once ? { once: o.once } : {}, w: o.w || old?.w || "", l: o.w ? o.l : old?.l || "", topics: tp });
       view = { k: "chav", id: o.id };
       render();
-      toast(old ? "המקום עודכן" : "החברותא נוספה");
+      toast(old ? "החברותא עודכנה" : "החברותא נוספה");
     } });
   }
+  var waBtns = (c) => c.people.map((p, i) => !p.t ? "" : btn("cwa", "וואטסאפ ל" + esc2(p.n), "pri", `data-t="${wa(p.t)}" data-i="${i}"`)).join("") + (navigator.share ? btn("cshare", "שיתוף אחר", "sec") : "") + btn("ccopy", "העתקה", "sec");
+  var hi1 = (c) => "שלום" + (c.people.length === 1 ? " " + c.people[0].n.split(" ")[0] : "") + ", ";
+  function meetSet(id, ns, src) {
+    const c = chav(id), x = c && nextOf(c);
+    if (!x) return;
+    if (ns && ns < Date.now()) return toast("המועד הזה כבר עבר");
+    if (ns === x.s) return toast("זה המועד הקיים");
+    const n = moveOcc(c, x, ns), was = dT(x.s), txt = hi1(c) + (ns ? `החברותא שלנו (${was}) עברה ל${dT(ns).replace(/^יום/, "יום")}.` : `החברותא שלנו (${was}) מתבטלת הפעם.` + (nextOf(n) ? ` הפגישה הבאה: ${dT(nextOf(n).s)}.` : "")) + `
+
+לעדכון באפליקציה:
+${invLink(n)}`;
+    undo = () => put2("sets", c);
+    render(1);
+    if (src) return { n, txt };
+    open("cmsg", { id, h: ns ? "הפגישה עברה ל" + dT(ns) : "הפגישה בוטלה", txt, u: 1, cal: 1 });
+  }
+  async function meetSay(t, sys) {
+    const o = parse2(t);
+    if (!o || HOSTED && o.op === "call") return false;
+    const now2 = /* @__PURE__ */ new Date(), fst = (n) => n.split(" ")[0], eq = (p, n) => norm(p.n) === norm(n) || norm(fst(p.n)) === norm(n);
+    const hit = chavs().filter((c2) => !o.who.length || o.who.every((n) => c2.people.some((p) => eq(p, n))));
+    if (o.op !== "new") {
+      if (!hit.length && !o.meet) return false;
+      const l = o.op === "call" ? hit : hit.filter(nextOf);
+      if (!l.length) {
+        bot(o.who.length ? `לא מצאתי פגישה עם ${o.who.join(" ו")}.` : "אין פגישה קרובה.", [{ l: "חברותא חדשה", f: () => AC.cnew() }]);
+        return true;
+      }
+      const run = (c2) => {
+        if (o.op === "call") return A.cstart({ id: c2.id });
+        const x = nextOf(c2), who = "ה" + cName(c2);
+        const done = (ns2) => {
+          const z = meetSet(c2.id, ns2, 1);
+          if (!z) return;
+          const u = undo;
+          bot(ns2 ? `${who} עברה ל${dT(ns2)}.` : `הפגישה (${dT(x.s)}) בוטלה.`, [{ l: "הודעה לשותף", f: () => open("cmsg", { id: c2.id, h: "הודעה לשותף", txt: z.txt }) }, { l: "ביטול השינוי", f: () => {
+            u();
+            bot("הוחזר.");
+          } }]);
+        };
+        if (o.op === "cancel") {
+          if (o.d != null) {
+            const w = when({ ...o, c: null }, now2, x.s);
+            if (w && dkey2(new Date(w)) !== dkey2(new Date(x.s))) return bot(`הפגישה הקרובה היא ${dT(x.s)}. לבטל אותה?`, [{ l: "כן, לבטל", f: () => done(0) }]);
+          }
+          return bot(`לבטל את ${who}, ${dT(x.s)}?`, [{ l: "כן, לבטל", f: () => done(0) }, { l: "לדחות במקום", f: () => A.cmeet({ id: c2.id }) }]);
+        }
+        const ns = when(o, now2, x.s);
+        if (!ns || ns === x.s) return bot(`${who}, ${dT(x.s)}. לאיזה מועד להעביר?`, [{ l: "בחירת מועד", f: () => A.cmeet({ id: c2.id }) }]);
+        if (ns < now2) return bot('המועד הזה כבר עבר. אפשר לומר למשל "תדחה למחר בשמונה בערב".');
+        bot(`להעביר את ${who} ל${dT(ns)}?`, [{ l: "כן, להעביר", f: () => done(ns) }, { l: "מועד אחר", f: () => A.cmeet({ id: c2.id }) }]);
+      };
+      if (l.length > 1 && o.who.length !== 1 && o.meet && o.op !== "call" && !sys) {
+        run(l[0]);
+        return true;
+      }
+      if (l.length > 1 && o.op === "call") {
+        bot("עם מי?", l.slice(0, 5).map((c2) => ({ l: cName(c2), f: () => run(c2) })));
+        return true;
+      }
+      run(l[0]);
+      return true;
+    }
+    const at = when(o, now2), ppl = o.who.map((n) => {
+      const p = chavs().flatMap((c2) => c2.people).find((p3) => eq(p3, n));
+      return p ? { ...p } : { n };
+    }), old = o.who.length && !o.days.length && hit.find((c2) => c2.people.length === o.who.length), tp = [];
+    let bk = all2("books").filter((b) => (" " + norm(t) + " ").includes(norm(b.he))).sort((a, b) => b.he.length - a.he.length)[0];
+    const cat = !bk && o.on ? CATALOG.find((x) => norm(x.he) === norm(o.on)) : null;
+    if (bk) tp.push({ b: bk.id, he: bk.he, pos: bk.pos || 0, note: "" });
+    const c = { id: "chav_" + uid(), people: ppl, days: o.days, f: at ? hhmm2(new Date(at)) : "17:00", m: o.m, w: o.w, l: o.w === "phys" ? o.l : "", topics: tp, once: at && !o.days.length ? [at] : [] }, edit = () => open("cedit", { c });
+    if (!o.who.length) {
+      bot("עם מי לקבוע?", [{ l: "מילוי הפרטים", f: edit }]);
+      return true;
+    }
+    if (!at) {
+      bot(`מתי לקבוע עם ${o.who.join(" ו")}? אפשר לומר הכול יחד, למשל: "תקבע חברותא עם ${o.who[0]} מחר בשמונה בערב".`, [{ l: "בחירת מועד", f: edit }]);
+      return true;
+    }
+    const save2 = async (ms) => {
+      const sh = ms - at;
+      if (old) {
+        const n2 = put2("sets", { ...old, once: [...old.once || [], ms] });
+        bot(`נקבע: ${cName(n2)}, ${dT(ms)}.`, aft(n2, () => put2("sets", old)));
+        return;
+      }
+      if (sh && c.once.length) c.once = [ms];
+      c.f = hhmm2(new Date(ms));
+      if (cat) try {
+        const b = await makeBook(cat.key, cat.he);
+        c.topics = [{ b: b.id, he: b.he, pos: 0, note: "" }];
+      } catch {
+      }
+      const n = put2("sets", c);
+      bot(`נקבע: ${cName(n)}, ${daysTxt(n)}.`, aft(n, () => del2("sets", n.id)));
+    }, aft = (n, u) => [{ l: "הזמנה לשותף", f: () => open("cinv", { id: n.id }) }, { l: "פתיחה", f: () => AC.chav({ id: n.id }) }, { l: "ביטול", f: () => {
+      u();
+      bot("בוטל.");
+    } }];
+    bot(`לקבוע ${old ? "פגישה נוספת" : "חברותא"} עם ${ppl.map((p) => p.n).join(" ו")}, ${o.days.length ? daysTxt(c) : dT(at)}, ${dur(old ? old.m : c.m)}${old ? "" : ", " + whereTxt(c)}${tp[0] || cat ? ", " + (tp[0] || cat).he : ""}?`, [{ l: "כן, לקבוע", f: () => save2(at) }, ...o.c?.amb ? [{ l: "ב־" + hhmm2(new Date(at + 432e5)), f: () => save2(at + 432e5) }] : [], { l: "שינוי", f: () => old ? AC.cedit({ id: old.id }) : edit() }]);
+    return true;
+  }
+  var ct = null;
+  var ctR = "";
+  var ctP = [];
+  var ctT = 0;
+  var devId = () => {
+    let d2 = localStorage.getItem("sl-dev");
+    if (!d2) localStorage.setItem("sl-dev", d2 = uid() + uid());
+    return d2;
+  };
+  var msgs = (id) => LS("sl-ch-" + id) || [];
+  var unread = (id) => {
+    const r = +localStorage.getItem("sl-cr-" + id) || 0, d2 = devId();
+    return msgs(id).filter((m) => m.d !== d2 && m.g > r).length;
+  };
+  function msgIn(id, l) {
+    const o = msgs(id), have = new Set(o.map((m) => m.i)), t = Date.now(), nw = (Array.isArray(l) ? l : []).slice(-200).filter((m) => m && typeof m.i === "string" && /^\w{4,40}$/.test(m.i) && typeof m.t === "string" && m.t.trim() && !have.has(m.i)).map((m) => ({ i: m.i, d: String(m.d || "").slice(0, 60), n: String(m.n || "").slice(0, 40), t: m.t.slice(0, 2e3), a: Math.min(+m.a || t, t), g: t }));
+    if (nw.length) localStorage.setItem("sl-ch-" + id, JSON.stringify([...o, ...nw].sort((a, b) => a.a - b.a).slice(-300)));
+    return nw;
+  }
+  async function chatOn(id) {
+    if (HOSTED || ctR === id && ct) return;
+    ct?.leave();
+    ct = null;
+    ctP = [];
+    ctR = id;
+    const k = ++ctT, again = (ms) => {
+      if (k !== ctT) return;
+      ct?.leave();
+      ct = null;
+      ctT++;
+      setTimeout(() => {
+        if (ctR === id && !ct) chatOn(id);
+      }, ms);
+    };
+    try {
+      await loadCall();
+      const c = await window.SLCall.join(id + "|chat", { name: sets2().me || "שותף", text: 1, hist: () => msgs(id).slice(-100).map(({ g, ...m }) => m), on: (x) => {
+        if (k !== ctT) return;
+        if (x.msgs) {
+          const nw = msgIn(id, x.msgs).filter((m) => m.d !== devId());
+          if (nw.length && sheet?.k !== "cchat") {
+            toast((nw.at(-1).n || "השותף") + ": " + nw.at(-1).t.slice(0, 80));
+            render(1);
+            drawCall();
+          }
+        } else if (x.lost || x.gone) return again(1e3 + Math.random() * 3e3);
+        else if (x.peers) ctP = x.peers.filter((p) => p.on);
+        drawChat();
+      } });
+      if (k !== ctT) return c.leave();
+      ct = c;
+      drawChat();
+    } catch {
+      again(15e3);
+    }
+  }
+  function drawChat() {
+    if (sheet?.k !== "cchat") return;
+    const id = sheet.id, d2 = devId(), l = msgs(id), e = $("#cl");
+    if (!e) return;
+    localStorage.setItem("sl-cr-" + id, Date.now());
+    $("#cst").textContent = ctP.length ? "מחובר: " + ctP.map((p) => p.name || "השותף").join(", ") : ct ? "השותף לא בצ׳אט כרגע. מה שתכתוב יעבור אליו כששניכם תהיו כאן." : "מתחבר…";
+    e.innerHTML = l.map((m, i) => `${!i || dkey2(new Date(l[i - 1].a)) !== dkey2(new Date(m.a)) ? `<p class="cday">${esc2(dT(m.a).split(" ב־")[0])}</p>` : ""}<div class="${m.d === d2 ? "me" : "bot"}">${m.d === d2 ? "" : `<b>${esc2(m.n || "השותף")}</b>`}<span>${esc2(m.t)}</span><small>${hhmm2(new Date(m.a))}</small></div>`).join("") || '<p class="mut">עוד אין הודעות.</p>';
+    e.scrollTop = e.scrollHeight;
+  }
   var FC = {
+    cmeet: () => {
+      const c = chav(sheet.id), x = nextOf(c);
+      if (!x) return `<h2>אין פגישה קרובה</h2><div class="row">${btn("cedit", "קביעת זמן", "pri", `data-id="${c.id}"`)}</div>`;
+      const q = (t, l) => btn("cmv", l, "chip", `data-s="${t}"`), D3 = (n) => {
+        const d2 = new Date(x.s);
+        return +new Date(d2.getFullYear(), d2.getMonth(), d2.getDate() + n, d2.getHours(), d2.getMinutes());
+      };
+      return `<h2>שינוי הפגישה</h2><p>${esc2(cName(c))}, <b>${esc2(dT(x.s))}</b></p><h3>דחייה</h3><div class="chips">${q(x.s + 9e5, "רבע שעה")}${q(x.s + 18e5, "חצי שעה")}${q(x.s + 36e5, "שעה")}${q(D3(1), "ביום")}${q(D3(7), "בשבוע")}</div><form data-f="cmv"><div class="two"><div><label for="md">מועד אחר</label><input id="md" type="date" required value="${dash(x.s)}"></div><div><label for="mh">שעה</label><input id="mh" type="time" required value="${hhmm2(new Date(x.s))}"></div></div><div class="row"><button class="pri">העברה למועד הזה</button></div></form>
+    <h3>אפשרויות נוספות</h3><div class="row">${HOSTED ? "" : btn("cstart", "ללמוד בשיחה מרחוק", "sec", `data-id="${c.id}"`)}${btn("clate", "אני מאחר", "sec", `data-id="${c.id}"`)}${btn("cmv", "ביטול הפגישה הזאת", "sec", 'data-s="0"')}</div><p class="mut">${c.days.length ? "השינוי הוא רק לפגישה הזאת. הקביעות השבועית נשארת." : "זו פגישה חד־פעמית."}</p>`;
+    },
+    cmsg: () => {
+      const c = chav(sheet.id);
+      return `<h2>${esc2(sheet.h)}</h2><p>לעדכן את ${c.people.length > 1 ? "השותפים" : esc2(c.people[0]?.n || "השותף")}?</p><label for="it">ההודעה</label><textarea id="it" rows="7">${esc2(sheet.txt)}</textarea><div class="row">${waBtns(c)}</div>${sheet.cal && nextOf(c) ? `<p class="mut">מה שכבר נשמר ביומן גוגל לא משתנה לבד. <a href="${esc2(gcalUrl(c, 1))}" target="_blank" rel="noopener">הוספת הפגישה הבאה ליומן</a></p>` : ""}<div class="row">${sheet.u ? btn("cundo", "ביטול השינוי", "lnk") : ""}${btn("shut", "סיום", "lnk")}</div>`;
+    },
+    cchat: () => {
+      const c = chav(sheet.id), w = (c?.people || []).filter((p) => p.t);
+      return `<h2>צ׳אט${c ? ", " + esc2(cName(c)) : " חברותא"}</h2><p class="mut" id="cst" aria-live="polite"></p>${sets2().me ? "" : '<label for="cme">השם שלך, כפי שהשותפים יראו</label><input id="cme" maxlength="40">'}<div class="chat pch" id="cl"></div><form data-f="cchat" class="in"><textarea id="cm1" rows="1" maxlength="2000" placeholder="הודעה" aria-label="הודעה"></textarea><button class="pri">שליחה</button></form><div class="row">${w.map((p) => `<a class="btn lnk" target="_blank" rel="noopener" href="https://wa.me/${wa(p.t)}?text=${encodeURIComponent(hi1({ people: [p] }) + "כתבתי לך בצ׳אט של החברותא: " + SITE + "#chat=" + sheet.id)}">להודיע ל${esc2(p.n)} בוואטסאפ</a>`).join("") || btn("cchl", "שליחת קישור לצ׳אט", "lnk")}</div><p class="mut">ההודעות נשמרות במכשירים שלכם בלבד. מי שיש לו הקישור יכול להיכנס ולקרוא.</p>`;
+    },
     cedit: () => {
       const c = sheet.c;
       return `<h2>${chav(c.id) ? "עריכת חברותא" : "חברותא חדשה"}</h2><form data-f="chav"><fieldset><legend>שותפים</legend><ul class="list">${c.people.map((p, i) => `<li><div><b>${esc2(p.n)}</b><div class="two"><div><label for="pt${i}">טלפון</label><input id="pt${i}" type="tel" dir="ltr" autocomplete="off" value="${esc2(p.t || "")}"></div><div><label for="pe${i}">מייל</label><input id="pe${i}" type="email" dir="ltr" autocomplete="off" value="${esc2(p.e || "")}"></div></div></div>${btn("cpdel", I("x"), "ico", `data-i="${i}" aria-label="הסרת ${esc2(p.n)}"`)}</li>`).join("")}</ul><div class="row">${navigator.contacts?.select ? btn("cpick", "בחירה מאנשי הקשר", "pri") : ""}</div><label for="pn">או שם של שותף</label><input id="pn" autocomplete="off">${btn("cpadd", I("plus") + "הוספת שותף", "sec")}</fieldset>
-    <fieldset><legend>ימים</legend>${DL.map((d2, i) => `<label class="cb"><input type="checkbox" id="cd${i}" ${c.days.includes(i) ? "checked" : ""}>${d2}</label>`).join("")}</fieldset><div class="two"><div><label for="cf">שעה</label><input id="cf" type="time" required value="${c.f}"></div><div><label for="cl">משך בדקות</label><input id="cl" type="number" min="5" max="480" required value="${c.m}"></div></div>
+    <fieldset><legend>ימים</legend>${DL.map((d2, i) => `<label class="cb"><input type="checkbox" id="cd${i}" ${c.days.includes(i) ? "checked" : ""}>${d2}</label>`).join("")}</fieldset><div class="two"><div><label for="cf">שעה</label><input id="cf" type="time" required value="${c.f}"></div><div><label for="cl">משך בדקות</label><input id="cl" type="number" min="5" max="480" required value="${c.m}"></div></div><label for="cdt">או פגישה אחת בתאריך</label><input id="cdt" type="date" value="${c.once?.[0] ? dash(c.once[0]) : ""}"><label for="cr">תזכורת מהאפליקציה</label><select id="cr">${[[0, "בלי תזכורת"], [10, "10 דקות לפני"], [15, "15 דקות לפני"], [30, "30 דקות לפני"], [60, "שעה לפני"], [120, "שעתיים לפני"]].map((x) => opt(x[0], x[1], c.r ?? 15)).join("")}</select>${notif()}
     <fieldset><legend>איך לומדים</legend><label class="cb"><input type="radio" name="cw" id="cwp" value="phys" ${c.w !== "meet" ? "checked" : ""}>פנים אל פנים</label><label class="cb"><input type="radio" name="cw" id="cwm" value="meet" ${c.w === "meet" ? "checked" : ""}>מרחוק, בפגישת וידאו</label><label for="cloc">${c.w === "meet" ? "קישור לפגישה" : "מקום"}</label><input id="cloc" ${c.w === "meet" ? 'dir="ltr" inputmode="url" placeholder="https://meet.google.com/…"' : 'placeholder="למשל: בית המדרש, רחוב ומספר"'} value="${esc2(c.l || "")}">${c.w === "meet" ? '<p class="mut"><a href="https://meet.google.com/landing" target="_blank" rel="noopener">פתיחת Google Meet</a>: יוצרים שם פגישה לשימוש מאוחר יותר, מעתיקים את הקישור ומדביקים כאן. גם קישור זום מתאים.</p>' : ""}</fieldset>
     <fieldset><legend>מה לומדים</legend><ul class="list">${c.topics.map((t, i) => {
         const b = get2("books", t.b);
@@ -25305,14 +25642,22 @@ ${invLink(c)}`;
     },
     cinv: () => {
       const c = chav(sheet.id);
-      return `<h2>הזמנה ושיתוף המקום</h2><label for="me">השם שלי, כפי שיופיע אצלם</label><input id="me" data-me="1" value="${esc2(sets2().me || "")}"><label for="it">ההודעה</label><textarea id="it" rows="9">${esc2(sheet.txt ?? invText(c))}</textarea><p class="mut">ההודעה נפתחת בוואטסאפ, ואתה לוחץ על שליחה. מי שפותח את הקישור מקבל את החברותא והמקום באפליקציה שלו.</p><div class="row">${c.people.map((p, i) => !p.t ? "" : btn("cwa", "וואטסאפ ל" + esc2(p.n), "pri", `data-t="${wa(p.t)}" data-i="${i}"`)).join("")}${navigator.share ? btn("cshare", "שיתוף אחר", "sec") : ""}${btn("ccopy", "העתקה", "sec")}</div>`;
+      return `<h2>הזמנה ושיתוף המקום</h2><label for="me">השם שלי, כפי שיופיע אצלם</label><input id="me" data-me="1" value="${esc2(sets2().me || "")}"><label for="it">ההודעה</label><textarea id="it" rows="9">${esc2(sheet.txt ?? invText(c))}</textarea><p class="mut">ההודעה נפתחת בוואטסאפ, ואתה לוחץ על שליחה. מי שפותח את הקישור מקבל את החברותא והמקום באפליקציה שלו.</p><div class="row">${waBtns(c)}</div>`;
     }
+  };
+  var dash = (t) => {
+    const k = dkey2(new Date(t));
+    return k.slice(0, 4) + "-" + k.slice(4, 6) + "-" + k.slice(6);
   };
   var keepC = () => {
     const c = sheet.c;
     if (!$("#cf")) return;
+    const dt = val("cdt"), od = c.once?.[0], of = c.f;
+    c.r = +val("cr");
     c.days = DL.map((_, i) => i).filter((i) => $("#cd" + i).checked);
     c.f = val("cf") || c.f;
+    if (!dt) c.once = [];
+    else if (!od || dt !== dash(od) || !c.days.length && of !== c.f) c.once = [+at0(/* @__PURE__ */ new Date(dt + "T00:00"), c.f)];
     c.m = Math.max(5, Math.min(480, +val("cl") || 60));
     c.topics.forEach((t, i) => {
       const e = $("#tp" + i);
@@ -25356,6 +25701,30 @@ ${invLink(c)}`;
     return l;
   }
   var AC = {
+    cmeet: (d2) => open("cmeet", { id: d2.id }),
+    cmv: (d2) => meetSet(sheet.id, +d2.s),
+    cundo: () => {
+      undo?.();
+      A.shut();
+      render(1);
+      toast("הוחזר למועד הקודם");
+    },
+    clate: (d2) => {
+      const c = chav(d2.id);
+      open("cmsg", { id: c.id, h: "הודעה על איחור", txt: hi1(c) + "אני מאחר בכ־10 דקות לחברותא. מתחילים מיד כשאגיע." });
+    },
+    cchat: (d2) => {
+      cMin = 1;
+      drawCall();
+      open("cchat", { id: d2.id });
+      drawChat();
+      chatOn(d2.id);
+    },
+    cchl: () => {
+      const t = "הצ׳אט של החברותא: " + SITE + "#chat=" + sheet.id;
+      navigator.share ? navigator.share({ text: t }).catch(() => {
+      }) : copy(t);
+    },
     chavs: () => {
       view = { k: "chavs" };
       render();
@@ -25441,6 +25810,22 @@ ${invLink(c)}`;
     callGo(id, t, v);
   };
   var FF = {
+    cmv: () => meetSet(sheet.id, +at0(/* @__PURE__ */ new Date(val("md") + "T00:00"), val("mh"))),
+    cchat: () => {
+      const t = val("cm1").slice(0, 2e3), n = val("cme").slice(0, 40), id = sheet.id;
+      if (!t) return;
+      if (n) {
+        setS2({ me: n });
+        $("#cme").previousElementSibling.remove();
+        $("#cme").remove();
+      }
+      const m = { i: uid() + uid(), d: devId(), n: sets2().me || "", t, a: Date.now() };
+      msgIn(id, [m]);
+      ct?.send(m);
+      $("#cm1").value = "";
+      drawChat();
+      $("#cm1").focus();
+    },
     min: () => {
       const days = DL.map((_, i) => i).filter((i) => $("#md" + i).checked);
       if (!days.length) return toast("צריך לבחור לפחות יום אחד");
@@ -25522,6 +25907,10 @@ ${invLink(c)}`;
       if (bad) {
         drawSheet();
         return toast("המייל של " + bad.n + " לא תקין");
+      }
+      if (!c.days.length && c.once?.[0] < Date.now()) {
+        drawSheet();
+        return toast("התאריך כבר עבר");
       }
       put2("sets", c);
       sheet = null;
@@ -25917,7 +26306,7 @@ ${dur(s.m)}, ${dayT(s.days)}
       return `<h2>עדכון כמה פרשיות יחד</h2><form data-f="bulk"><div class="two"><div><label for="bf0">מפרשת</label><select id="bf0">${c.map((p) => opt(p.id, p.he, c[0].id)).join("")}</select></div><div><label for="bt0">עד פרשת</label><select id="bt0">${c.map((p) => opt(p.id, p.he, cur.id)).join("")}</select></div></div><fieldset><legend>מה כבר קראת בכולן</legend>${KS.map((n, k) => `<label class="cb wide"><input type="checkbox" id="bq${k}" ${sheet.q[k] ? "checked" : ""}>${n}</label>`).join("")}</fieldset><p class="mut">זה מחליף את הסימון הקיים בפרשיות האלה. מה שלא מסומן כאן יופיע להשלמה.</p><button class="pri">עדכון</button></form>`;
     },
     confirm: () => `<h2>${esc2(sheet.t)}</h2><p>${esc2(sheet.d || "")}</p><div class="row">${btn("yes", sheet.y || "אישור", "pri")}${btn("shut", "ביטול", "sec")}</div>`,
-    chat: () => `<div class="hd shd"><h2>${key() ? "עוזר אישי" : "רישום בדיבור"}</h2>${HOSTED ? "" : btn("ai", key() ? "זיכרון והגדרות" : "חיבור עוזר אישי", "lnk")}</div><div class="chat" id="chat">${chat.length ? chat.map((m, i) => `<div class="${m.me ? "me" : "bot"}">${esc2(m.t)}${m.o ? `<div class="chips">${m.o.map((o, j) => btn("chatopt", esc2(o.l), "chip", `data-m="${i}" data-j="${j}"`)).join("")}</div>` : ""}</div>`).join("") : `<div class="bot">אפשר לומר או לכתוב, למשל:<div class="chips">${["תוסיף ספר מסילת ישרים", "סיימתי עלייה ראשונה", "למדתי ברכות דף ה עד ז חצי שעה", "מה הדף היומי", "כמה למדתי השבוע"].map((t) => btn("say", t, "chip", `data-s="${esc2(t)}"`)).join("")}</div></div>`}</div><p class="live" id="live" aria-live="polite"></p><form data-f="chat" class="in"><input id="ci" placeholder="לכתוב כאן" autocomplete="off" aria-label="הודעה">${SR ? btn("mic", I("mic"), "mic" + (rec ? " rec" : ""), `aria-label="${rec ? "עצירת הקלטה" : "דיבור"}"`) : ""}<button class="pri">שליחה</button></form>${SR ? "" : '<p class="mut">הדפדפן הזה לא תומך בהקלטה. אפשר להשתמש במיקרופון של המקלדת.</p>'}`
+    chat: () => `<div class="hd shd"><h2>${key() ? "עוזר אישי" : "קול או כתיבה"}</h2>${HOSTED ? "" : btn("ai", key() ? "זיכרון והגדרות" : "חיבור עוזר אישי", "lnk")}</div><div class="chat" id="chat">${chat.length ? chat.map((m, i) => `<div class="${m.me ? "me" : "bot"}">${esc2(m.t)}${m.o ? `<div class="chips">${m.o.map((o, j) => btn("chatopt", esc2(o.l), "chip", `data-m="${i}" data-j="${j}"`)).join("")}</div>` : ""}</div>`).join("") : `<div class="bot">אפשר לומר או לכתוב, למשל:<div class="chips">${["תוסיף ספר מסילת ישרים", "סיימתי עלייה ראשונה", "למדתי ברכות דף ה עד ז חצי שעה", "מה הדף היומי", "כמה למדתי השבוע", "תקבע חברותא עם משה מחר בשמונה בערב", "תדחה את החברותא בחצי שעה"].map((t) => btn("say", t, "chip", `data-s="${esc2(t)}"`)).join("")}</div></div>`}</div><p class="live" id="live" aria-live="polite"></p><form data-f="chat" class="in"><input id="ci" placeholder="לכתוב כאן" autocomplete="off" aria-label="הודעה">${SR ? btn("mic", I("mic"), "mic" + (rec ? " rec" : ""), `aria-label="${rec ? "עצירת הקלטה" : "דיבור"}"`) : ""}<button class="pri">שליחה</button></form>${SR ? "" : '<p class="mut">הדפדפן הזה לא תומך בהקלטה. אפשר להשתמש במיקרופון של המקלדת.</p>'}`
   };
   function open(k, o = {}) {
     sheet = { k, ...o };
@@ -26021,6 +26410,7 @@ ${dur(s.m)}, ${dayT(s.days)}
     drawSheet();
     const lv = $("#live");
     if (lv) lv.textContent = "רגע…";
+    if (await meetSay(t, sys)) return;
     if (/חברות/.test(t) && (sys || !key() || /^(מתי|איפה|עם מי)/.test(t))) {
       const l = chavs(), c = l.filter((c2) => c2.people.some((p3) => t.includes(p3.n.split(" ")[0]))), r = c.length ? c : l;
       return r.length ? bot(r.slice(0, 5).map((c2) => cName(c2) + ": " + whenTxt(c2) + ". " + c2.topics.map((x) => x.he + ", " + topicAt(x).txt).join("; ")).join(" | "), r.slice(0, 5).map((c2) => ({ l: cName(c2), f: () => AC.chav({ id: c2.id }) }))) : bot("עוד אין חברותות.", [{ l: "חברותא חדשה", f: () => AC.cnew() }]);
@@ -26115,6 +26505,58 @@ ${dur(s.m)}, ${dayT(s.days)}
     view = v;
     render();
   };
+  var LS = (k) => {
+    try {
+      return JSON.parse(localStorage.getItem(k));
+    } catch {
+      return null;
+    }
+  };
+  async function weather() {
+    const s = sets2(), o = LS("sl-wx"), la = +s.lat.toFixed(2), lo = +s.lon.toFixed(2);
+    if (HOSTED || o && o.la === la && o.lo === lo && Date.now() - o.at < 108e5) return;
+    try {
+      const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&hourly=temperature_2m,weather_code&forecast_days=8&timeformat=unixtime&timezone=UTC`);
+      if (!r.ok) return;
+      const h = (await r.json()).hourly, ix = h.time.map((_, i) => i).filter((i) => i % 3 === 0 && h.temperature_2m[i] != null && h.weather_code[i] != null);
+      localStorage.setItem("sl-wx", JSON.stringify({ at: Date.now(), la, lo, w: [h.time[ix[0]], ix.map((i) => h.weather_code[i]).join(" "), ix.map((i) => Math.round(h.temperature_2m[i])).join(" ")] }));
+    } catch {
+    }
+  }
+  function wdgData() {
+    const { h } = now(), p = currentParsha(h), q = partsOf(p), k = q.findIndex((x) => x.length < 7), s = sets2(), z = LS("sl-wx");
+    return {
+      la: s.lat,
+      lo: s.lon,
+      ct: s.city,
+      sm: [p.abs - 719163, k < 0 ? "" : KS[k], k < 0 ? "" : gem2(N7.find((i) => !q[k].includes(i)))],
+      bk: all2("books").filter((b) => !b.fin).sort((a, b) => (b.u || 0) - (a.u || 0)).slice(0, 4).map((b) => [b.he, unit(b, b.pos || 0)?.name || ""]),
+      ev: [...mins().map((x) => [x.days.join(""), x.f, x.t]), ...(s.sed || []).map((x) => [x.days.join(""), x.f, x.t]), ...chavs().flatMap((c) => occs(c).slice(0, 3).map((x) => ["@" + x.s / 1e3, "", "חברותא" + (c.topics[0] ? ", " + c.topics[0].he : "")]))].slice(0, 16),
+      bed: s.sleep ? DL.map((_, d2) => d2 === 5 ? "" : s.sleep.by?.[d2] || s.sleep.d) : [],
+      tk: s.tik || "",
+      wx: z?.w || null
+    };
+  }
+  function wdgPut() {
+    const b = LS("sl-slot");
+    if (!b) return;
+    const w = wdgData(), j = JSON.stringify(w);
+    if (localStorage.getItem("sl-wdg") === b.id + j) return;
+    localStorage.setItem("sl-wdg", b.id + j);
+    put2(b.t, { id: b.id, del: 1, wdg: w });
+  }
+  function wdgSlot(rows2) {
+    if (LS("sl-slot")) return;
+    const x = rows2.slice(0, 4).find((r) => {
+      try {
+        return JSON.parse(r.j).del;
+      } catch {
+        return 0;
+      }
+    });
+    localStorage.setItem("sl-slot", JSON.stringify(x ? { t: x.t, id: x.id } : { t: "logs", id: "zwidget" }));
+    wdgPut();
+  }
   var syncMsg = "";
   var busy = 0;
   var sErr = 0;
@@ -26146,11 +26588,14 @@ ${dur(s.m)}, ${dayT(s.days)}
     if (!c.url || !c.key || busy || HOSTED) return;
     busy = 1;
     try {
+      await weather();
+      wdgPut();
       const r = await fetch(c.url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ key: c.key, rows: rows() }) }), j = await r.json();
       if (!j.ok) throw Error(j.error || "שגיאה");
       localStorage.setItem("sl-synced", Date.now());
       sErr = 0;
       if (merge(j.rows)) render(1);
+      wdgSlot(j.rows);
       setMsg("");
       if (loud) toast("הגיליון מחובר ומעודכן");
     } catch (e) {
@@ -26742,8 +27187,9 @@ ${dur(s.m)}, ${dayT(s.days)}
         ev.push({ id: "sed-" + x.id, day: dkey2(d2), time: x.f, mins: Math.max(5, mn(x.e) - mn(x.f)), t: x.t, rule: "FREQ=WEEKLY;BYDAY=" + x.days.map((i) => D3[i]).join(",") });
       }
       for (const c of chavs()) {
-        const x = nextOf(c);
-        if (x) ev.push({ id: c.id, day: dkey2(new Date(x.s)), time: c.f, mins: c.m, loc: c.l, t: cName(c), d: c.topics.map((t) => t.he).join(", "), rule: rule(c) });
+        const b = { mins: c.m, loc: c.l, t: cName(c), d: c.topics.map((t) => t.he).join(", ") }, x = nextOf({ days: c.days, f: c.f, m: c.m });
+        if (x) ev.push({ ...b, id: c.id, day: dkey2(new Date(x.s)), time: c.f, rule: rule(c), ex: Object.keys(c.ex || {}) });
+        for (const v of [...c.once || [], ...Object.values(c.ex || {})]) if (v > Date.now()) ev.push({ ...b, id: c.id + "-" + v, day: dkey2(new Date(v)), time: hhmm2(new Date(v)) });
       }
       for (const [i, o2] of [...bedRem(), tikRem(), ...mins().filter((x) => x.r).map(minRem)].filter(Boolean).entries()) {
         const x = nextOf(o2);
@@ -26925,7 +27371,7 @@ ${dur(s.m)}, ${dayT(s.days)}
     }
   }
   for (const n of ["pointerdown", "click"]) document.addEventListener(n, () => lastY = scrollY, true);
-  function clean() {
+  function clean2() {
     if (navOn && location.hash && history.state?.n == null) {
       hs.length = ++hn;
       hs[hn] = { ...snap(), key: "#" };
@@ -27071,7 +27517,7 @@ ${dur(s.m)}, ${dayT(s.days)}
   function pair() {
     const m = /^#sync=([\w-]{20,120})\.([\w-]{16,64})$/.exec(location.hash);
     if (!m || HOSTED) return;
-    clean();
+    clean2();
     render();
     open("confirm", { t: "לחבר את האפליקציה לגיליון?", d: "הלימודים שבמכשיר הזה יישמרו בגיליון, ומה ששמור בגיליון יופיע כאן. מאשרים רק אם פתחת את הקישור מהגיליון שלך.", y: "חיבור", f: () => {
       localStorage.setItem("sl-sync", JSON.stringify({ url: "https://script.google.com/macros/s/" + m[1] + "/exec", key: m[2] }));
@@ -27081,7 +27527,7 @@ ${dur(s.m)}, ${dayT(s.days)}
   }
   function fromWidget() {
     const m = /^#al=(\d{4,6})\.([0-7]{1,7})$/.exec(location.hash);
-    clean();
+    clean2();
     tab = "smt";
     view = null;
     render();
@@ -27099,7 +27545,7 @@ ${dur(s.m)}, ${dayT(s.days)}
     open("confirm", { t: `לסמן בפרשת ${p.he} עלייה ${nw.map(gem2).join(", ")} כהושלמה?`, d: "הסימון בווידג׳ט כולל את שני המקראות ואת התרגום.", y: "סימון", f });
   }
   async function yCheck() {
-    clean();
+    clean2();
     view = null;
     render();
     const bad = [];
@@ -27122,7 +27568,7 @@ ${dur(s.m)}, ${dayT(s.days)}
     $("#main").innerHTML = `<section><h1>נמצאו ${ok} מתוך ${allReka().length}, ${w} מילים</h1><p>${bad.map(esc2).join("<br>") || "הכול תקין"}</p></section>`;
   }
   async function refCheck() {
-    clean();
+    clean2();
     view = null;
     render();
     const o = [], fl = (t) => strip(flatText(t).map((x) => x.s).join(" ")).replace(/[^א-ת]+/g, " ");
@@ -27147,22 +27593,34 @@ ${dur(s.m)}, ${dayT(s.days)}
   var hash = () => {
     if (location.hash === "#ref-check" && !HOSTED) return refCheck();
     if (location.hash === "#night") {
-      clean();
+      clean2();
       return A.night();
     }
     if (location.hash === "#chatzot") {
-      clean();
+      clean2();
       A.night();
       return open("tik");
     }
     const cl = /^#call=(chav_[\w-]{6,40})$/.exec(location.hash);
     if (cl && !HOSTED) {
-      clean();
+      clean2();
       render();
       return open("call", { id: cl[1], t: chav(cl[1]) ? cName(chav(cl[1])) : "שיחת חברותא", g: 1 });
     }
+    const cm = /^#(cv|meet|chat)=(chav_\w{4,40})$/.exec(location.hash);
+    if (cm && !HOSTED) {
+      clean2();
+      const [, k2, id] = cm;
+      if (k2 !== "chat" && !chav(id)) {
+        render();
+        return toast("החברותא לא נמצאה במכשיר הזה");
+      }
+      if (chav(id)) AC.chav({ id });
+      else render();
+      return k2 === "chat" ? AC.cchat({ id }) : k2 === "meet" ? open("cmeet", { id }) : void 0;
+    }
     if (location.hash === "#style") {
-      clean();
+      clean2();
       tab = "today";
       view = null;
       render();
@@ -27174,14 +27632,14 @@ ${dur(s.m)}, ${dayT(s.days)}
     if (location.hash.startsWith("#al=")) return fromWidget();
     const bk = /^#smt=([01])\.([01])\.([01])$/.exec(location.hash);
     if (bk) {
-      clean();
+      clean2();
       tab = "smt";
       view = null;
       render();
       return open("bulk", { q: bk.slice(1).map(Number) });
     }
     if (location.hash === "#daf") {
-      clean();
+      clean2();
       render();
       const o = daily("dafyomi", now().h);
       return openText({ ref: o.ref, n: "הדף היומי: " + o.t });
@@ -27191,7 +27649,7 @@ ${dur(s.m)}, ${dayT(s.days)}
       tab = k;
       view = null;
     }
-    clean();
+    clean2();
     render();
     if (k === "voice") open("chat");
   };
@@ -27208,7 +27666,7 @@ ${dur(s.m)}, ${dayT(s.days)}
   if (fresh) openHome(1);
   tickRem();
   navigator.serviceWorker?.addEventListener("message", (e) => {
-    if (typeof e.data?.go === "string" && /^#(night|chatzot)$/.test(e.data.go)) location.hash = e.data.go;
+    if (typeof e.data?.go === "string" && /^#(night|chatzot|(cv|meet|call)=chav_\w{4,40})$/.test(e.data.go)) location.hash = e.data.go;
   });
   navOn = 1;
   if (HOSTED) initDb();

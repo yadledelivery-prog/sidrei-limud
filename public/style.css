@@ -72,3 +72,6 @@ body[data-h=ring]{padding-bottom:0}body[data-h=ring] #nav{display:none}body[data
 #call.mn .cvs{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0}#call .mev:only-child{position:relative;width:45%;top:0;left:0;margin:auto}
 .shd{padding-inline-end:48px}.top2.lo{padding-bottom:28px;padding-inline-end:92px}body[data-h=ring] .ring{padding-bottom:8px}#call:not(.n1) .mev{position:relative;width:auto;top:0;left:0;aspect-ratio:16/10;border:0}#call:not(.n1) .cvs{max-height:46vh;overflow:auto}
 body.incall #fab{display:none}body.incall{padding-bottom:calc(330px + env(safe-area-inset-bottom))!important}
+
+.wr1{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}.wr1 p{margin:0}.wr1 button{flex:none}.bdg{background:var(--sky);color:light-dark(#fff,#10202a);border-radius:12px;padding:0 8px;font-style:normal;font-size:15px;margin-inline-start:4px}.pch{height:42dvh;max-height:none}.pch div{white-space:pre-wrap;overflow-wrap:anywhere}.pch b,.pch small{display:block;font-size:14px;opacity:.85}.cday{align-self:center;font-size:14px;color:var(--mut);margin:4px 0}.in textarea{flex:1;min-width:0;resize:none;field-sizing:content;max-height:120px}
+body.lock #call.mn{top:8px!important;bottom:auto!important}.sh>h2:first-of-type{padding-inline-end:44px}
