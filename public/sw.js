@@ -1,5 +1,5 @@
 // מטמון: האפליקציה נטענת מהרשת עם גיבוי מקומי; טקסטים שנפתחו נשמרים לקריאה בלי רשת
-const APP = 'app-v11', TXT = 'text-v1', CORE = ['./', 'app.js', 'style.css', 'manifest.webmanifest', 'icon-192.png'];
+const APP = 'app-v12', TXT = 'text-v1', CORE = ['./', 'app.js', 'style.css', 'manifest.webmanifest', 'icon-192.png', 'call.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(APP).then(c => c.addAll(CORE.map(x => new Request(x, { cache: 'reload' }))))); self.skipWaiting() });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== APP && x !== TXT).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
@@ -12,3 +12,4 @@ self.addEventListener('fetch', e => {
     try { const n = await (own ? fetch(r.url, { cache: 'no-cache' }) : fetch(r)); if (n.ok) c.put(r, n.clone()); return n } catch (x) { if (hit) return hit; throw x }
   })());
 });
+self.addEventListener('notificationclick', e => { e.notification.close(); const go = e.notification.data || ''; e.waitUntil((async () => { const l = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }), c = l.find(x => x.url.startsWith(self.registration.scope)); if (c) { await c.focus(); if (go) c.postMessage({ go }) } else await self.clients.openWindow(self.registration.scope + go) })()) });

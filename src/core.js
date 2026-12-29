@@ -120,10 +120,10 @@ export async function api(path) {
   try { const r = await fetch(API + path, { signal: c.signal }); if (!r.ok) throw Error('HTTP ' + r.status); return await r.json() } finally { clearTimeout(k) }
 }
 const enc = r => encodeURIComponent(r.replace(/ /g, '_')).replace(/%2C/g, ',').replace(/%3B/g, ';').replace(/%3A/g, '.');
-export async function text(ref) {
-  const j = await api('v3/texts/' + enc(ref) + '?version=hebrew&return_format=text_only');
+export async function text(ref, html) {
+  const j = await api('v3/texts/' + enc(ref) + '?version=hebrew' + (html ? '' : '&return_format=text_only'));
   const v = j.versions?.[0]; if (!v || !v.text || !String(v.text).length) throw Error('אין טקסט');
-  return { text: v.text, he: j.heRef || ref, ref: j.ref, first: j.sections || [], names: j.heSectionNames || [], span: j.isSpanning, depth: j.textDepth, next: j.next, prev: j.prev, addr: j.addressTypes || [], ver: v.versionTitleInHebrew || v.versionTitle, lic: v.license };
+  return { text: v.text, he: j.heRef || ref, ref: j.ref || ref, first: j.sections || [], names: j.heSectionNames || [], span: j.isSpanning, depth: j.textDepth, next: j.next, prev: j.prev, addr: j.addressTypes || [], ver: v.versionTitleInHebrew || v.versionTitle, lic: v.license, cat: j.categories || [] };
 }
 const ENT = { nbsp: ' ', thinsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"' };
 export const plain = s => String(s ?? '').replace(/<[^>]+>/g, '').replace(/&(\w+);/g, (m, k) => ENT[k] ?? ' ').replace(/&#(\d+);/g, (m, n) => String.fromCodePoint(+n)).replace(/\s*\{[פס]\}\s*/g, ' ').trim();
@@ -270,3 +270,33 @@ export function smtReminders(hy, { from = 0, time = '20:30', week = true, month 
     push(new HDate(20, months.TISHREI, hy + 1), 'st-' + hy, 'שמו״ת: להשלים הכול עד שמחת תורה', 'וי״א עד שמיני עצרת, דהיינו בשמחת תורה, שאז משלימים הציבור (שו״ע או״ח רפ״ה, ד)');
   } return out;
 }
+
+// ---------- מפרשים ----------
+const GRP = { Commentary: 'מפרשים', 'Quoting Commentary': 'מפרשים', Targum: 'תרגומים', Midrash: 'מדרש', Halakhah: 'הלכה', Musar: 'מוסר', Kabbalah: 'קבלה', Chasidut: 'חסידות', 'Jewish Thought': 'מחשבה', Responsa: 'שו״ת', Talmud: 'תלמוד', Mishnah: 'משנה', Tosefta: 'משנה', Tanakh: 'תנ״ך' };
+const FIRST = ['רש"י', 'ביאור שטיינזלץ', 'תוספות', 'תרגום אונקלוס', 'רמב"ן', 'אבן עזרא', 'רשב"ם', 'ספורנו', 'אור החיים', 'כלי יקר', 'שפתי חכמים', 'ברטנורא', 'תוספות יום טוב', 'עיקר תוספות יום טוב', 'מצודת דוד', 'מצודת ציון', 'רדק', 'מלבי"ם', 'ריטב"א', 'מהרש"א - חידושי אגדות', 'מהרש"א - חידושי הלכות'];
+const qn = s => s.replace(/[״“”]/g, '"').replace(/[׳’]/g, "'");
+export async function links(ref) {
+  const j = await api('links/' + enc(ref) + '?with_text=0'), m = new Map();
+  for (const x of Array.isArray(j) ? j : []) {
+    const g = GRP[x.category] || 'עוד', n = (x.collectiveTitle?.he || x.sourceHeRef || x.index_title || '').trim(); if (!n || !x.ref) continue;
+    const k = g + '|' + n; (m.get(k) || m.set(k, { g, n, refs: [] }).get(k)).refs.push({ r: x.ref, h: x.sourceHeRef || n });
+  }
+  const pr = x => { const i = FIRST.indexOf(qn(x.n)); return i < 0 ? 99 : i }, go = Object.values(GRP);
+  return [...m.values()].sort((a, b) => (go.indexOf(a.g) + 99) % 99 - (go.indexOf(b.g) + 99) % 99 || pr(a) - pr(b) || a.n.localeCompare(b.n, 'he'));
+}
+/** מראה המקום של קטע בתוך טקסט שנטען. p הוא הנתיב שבונה flatText */
+export function segRef(t, p) {
+  const a = p.split('_').map(Number), b = t.ref.replace(/ \d+[ab]?(?::\d+)*(?:-[\d:ab]+)?$/, '');
+  if (t.addr[0] === 'Talmud') a[0] = Math.ceil(a[0] / 2) + (a[0] % 2 ? 'a' : 'b');
+  return a.length ? b + ' ' + a.join(':') : b;
+}
+/** שכבות שאפשר להציג מתחת לכל שורה, לפי סוג הספר */
+export function layers(t) {
+  const b = t.ref.replace(/ \d+[ab]?(?::\d+)*(?:-[\d:ab]+)?$/, ''), c = t.cat;
+  if (c[0] === 'Talmud' && c[1] === 'Bavli' && c.length <= 3) return [['Steinsaltz on ' + b, 'ביאור שטיינזלץ', 'stz'], ['Rashi on ' + b, 'רש״י', 'rashi'], ['Tosafot on ' + b, 'תוספות', 'tos']];
+  if (c[0] === 'Mishnah' && /^(Mishnah|Pirkei)/.test(b)) return [['Bartenura on ' + b, 'ברטנורא', 'bart'], ['Ikar Tosafot Yom Tov on ' + b, 'עיקר תוספות יום טוב', 'ityt']];
+  if (c[0] === 'Tanakh' && ['Torah', 'Prophets', 'Writings'].includes(c[1]) && c.length <= 3) return [['Rashi on ' + b, 'רש״י', 'rashi'], ['Metzudat David on ' + b, 'מצודת דוד', 'mdavid'], ['Metzudat Zion on ' + b, 'מצודת ציון', 'mzion']].slice(0, c[1] === 'Torah' ? 1 : 3);
+  return [];
+}
+/** ניקוי טקסט עם הדגשות: הכול כטקסט, רק הדגשה נשמרת בסימנים \u0001 ו־\u0002 */
+export const plainB = s => plain(String(s ?? '').replace(/<(b|strong)\b[^>]*>/g, '\u0001').replace(/<\/(b|strong)>/g, '\u0002'));
