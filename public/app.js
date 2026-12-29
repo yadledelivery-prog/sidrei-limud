@@ -24072,7 +24072,7 @@
 
   // src/count.js
   var URL_ = "https://script.google.com/macros/s/AKfycbxE6RnY939vlBUNp7Szjp-FzZvOAmbKHa0HAHUdd77aNn0P2OR6mXkPi9St7Pa69E0/exec";
-  var VER = "v23";
+  var VER = "v24";
   var L = localStorage;
   var url = () => window.__cnt || (location.hostname.endsWith(".github.io") ? URL_ : "");
   var g = (k) => {
@@ -24312,7 +24312,14 @@
   }
 
   // src/theme.js
+  var DEF2 = "wine";
+  var NEW = "bm";
   var COL = {
+    // ערכות נושא מלאות. הכללים שלהן ב־style.css. sh: רדיוס הסמלים בתצוגה
+    bm: { n: "בית מדרש", skin: 1, sh: [8, 8], bg: ["#faf3e5", "#211916"], wine: ["#571b29", "#39131e"], acc: ["#742b36", "#f0ce8a"], fill: ["#702535", "#793042"], tint: ["#eee1ca", "#30241f"], line: ["#d8c29d", "#594333"], arc: ["#8a4b4c", "#8a4b4c"], arcl: ["#f5d99c", "#f5d99c"] },
+    emerald: { n: "אמרלד וזהב", skin: 1, sh: [7, 7], bg: ["#faf3e5", "#211916"], wine: ["#124b43", "#092e2b"], acc: ["#1b5b4d", "#f0ce8a"], fill: ["#14594d", "#246e5d"], tint: ["#eee1ca", "#30241f"], line: ["#d8c29d", "#594333"], arc: ["#38796c", "#38796c"], arcl: ["#f5d99c", "#f5d99c"] },
+    sapphire: { n: "ספיר וזהב", skin: 1, sh: [6, 5], bg: ["#faf3e5", "#211916"], wine: ["#163a63", "#101f3d"], acc: ["#24517c", "#f0ce8a"], fill: ["#214d7b", "#315d8e"], tint: ["#eee1ca", "#30241f"], line: ["#d8c29d", "#594333"], arc: ["#466d97", "#466d97"], arcl: ["#f5d99c", "#f5d99c"] },
+    olive: { n: "אבן ירושלמית", skin: 1, sh: [4, 4], bg: ["#f7eddb", "#242319"], wine: ["#4b492b", "#302e1c"], acc: ["#555328", "#f0ce8a"], fill: ["#56552b", "#686235"], tint: ["#e9ddbf", "#302d21"], line: ["#d4c4a5", "#5b5036"], arc: ["#77754a", "#77754a"], arcl: ["#f5d99c", "#f5d99c"] },
     wine: { n: "בורדו", wine: ["#6b1a2c", "#4c1220"], acc: ["#7a1f33", "#f09aa9"], fill: ["#7a1f33", "#a33a50"], tint: ["#f6e9e6", "#26191a"], line: ["#e2d0cb", "#43302f"], arc: ["#8c3347", "#8c3347"], arcl: ["#f0c3bd", "#f0c3bd"] },
     navy: { n: "כחול", wine: ["#1c3557", "#12233d"], acc: ["#1d4a80", "#9cc4f0"], fill: ["#1f4e86", "#2c5f9e"], tint: ["#e8eef6", "#172131"], line: ["#c9d5e4", "#2e3f57"], arc: ["#3a659a", "#2f5688"], arcl: ["#bcd4ef", "#a6c4e6"] },
     forest: { n: "ירוק", wine: ["#1f4a36", "#123024"], acc: ["#1f5a40", "#9ad6b4"], fill: ["#23694a", "#2b7050"], tint: ["#e7f1ea", "#16231c"], line: ["#c6dccd", "#2c4537"], arc: ["#3d7d5f", "#336b50"], arcl: ["#bfe3cf", "#a5d3ba"] },
@@ -24324,10 +24331,18 @@
   var MODE = { auto: "לפי הטלפון", light: "בהיר", dark: "כהה" };
   var ld = (v) => `light-dark(${v[0]},${v[1]})`;
   function vars(c, b) {
-    const t = COL[c] || COL.wine, g2 = (BG[b] || BG.plain).bg;
+    const t = COL[c] || COL[DEF2], g2 = t.bg || (BG[b] || BG.plain).bg;
     return Object.entries({ bg: g2, wine: t.wine, acc: t.acc, fill: t.fill, tint: t.tint, line: t.line, arc: t.arc, arcl: t.arcl }).map(([k, v]) => `--${k}:${ld(v)}`).join(";");
   }
-  var head = (c, dark) => (COL[c] || COL.wine).wine[dark ? 1 : 0];
+  var head = (c, dark) => (COL[c] || COL[DEF2]).wine[dark ? 1 : 0];
+  var skin = (c) => !!(COL[c] || COL[DEF2]).skin;
+  var pick = (f) => Object.fromEntries(Object.entries(COL).filter(([, v]) => !!v.skin === f));
+  var SKINS = pick(true);
+  var PLAIN = pick(false);
+  function mini(k) {
+    const c = COL[k], [rx, ry] = c.sh, i = 0;
+    return `<svg viewBox="0 0 120 92" aria-hidden="true"><rect width="120" height="92" fill="${c.bg[i]}"/><rect width="120" height="34" fill="${c.wine[i]}"/><path d="M28 28Q60 2 92 28Z" fill="${c.arc[i]}"/><path d="M28 28Q60 2 92 28" fill="none" stroke="${c.arcl[i]}" stroke-width="1.5"/><circle cx="68" cy="15" r="3" fill="#ffd36b"/><path d="M0 34H120" stroke="#b68b4f" stroke-width="1.5"/>${[[24, 50], [24, 74], [96, 50], [96, 74]].map(([x, y]) => `<rect x="${x - 8}" y="${y - 8}" width="16" height="16" rx="${rx}" ry="${ry}" fill="${c.tint[i]}" stroke="#ac8244"/>`).join("")}<circle cx="60" cy="62" r="19" fill="${c.fill[i]}" stroke="#d2a75b" stroke-width="2"/><path d="M50 59H70M54 66H66" stroke="#ffe0a0" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+  }
 
   // src/hizuk.js
   var H = [
@@ -24349,7 +24364,7 @@
     ["יגעתי ומצאתי, תאמן", "מגילה ו׳ ע״ב", "Megillah 6b", "start long"],
     ["אחד המרבה ואחד הממעיט, ובלבד שיכוין לבו לשמים", "ברכות י״ז ע״א", "Berakhot 17a", "long night"]
   ];
-  function pick(w, seed) {
+  function pick2(w, seed) {
     const l = H.filter((x) => x[3].split(" ").includes(w)), a = l.length ? l : H;
     return a[seed % a.length];
   }
@@ -25204,8 +25219,10 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
   }
   var extOn = (u) => ["kolhalashon.com", "hebrewbooks.org", ...sets2().ext || []].includes(host(u));
   var vSite = (v) => `<header class="bar">${btn("close", I("back"), "ico", 'aria-label="חזרה"')}<h1>${esc2(v.n)}</h1>${btn("siteout", "לא נפתח?", "lnk", `data-u="${esc2(v.id)}"`)}</header><iframe class="site" src="${esc2(v.id)}" title="${esc2(v.n)}" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen; autoplay"></iframe>`;
-  var mini = (k) => k === "ring" ? '<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="10" class="f"/>' + [0, 1, 2, 3, 4, 5].map((i) => `<circle cx="${(30 + 21 * Math.sin(i * Math.PI / 3)).toFixed(1)}" cy="${(30 - 21 * Math.cos(i * Math.PI / 3)).toFixed(1)}" r="6"/>`).join("") + "</svg>" : '<svg viewBox="0 0 60 60" aria-hidden="true"><rect x="8" y="5" width="44" height="14" rx="3" class="f"/><rect x="8" y="24" width="44" height="9" rx="3"/><rect x="8" y="37" width="44" height="9" rx="3"/><rect x="8" y="50" width="44" height="6" rx="3"/></svg>';
+  var mini2 = (k) => k === "ring" ? '<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="10" class="f"/>' + [0, 1, 2, 3, 4, 5].map((i) => `<circle cx="${(30 + 21 * Math.sin(i * Math.PI / 3)).toFixed(1)}" cy="${(30 - 21 * Math.cos(i * Math.PI / 3)).toFixed(1)}" r="6"/>`).join("") + "</svg>" : '<svg viewBox="0 0 60 60" aria-hidden="true"><rect x="8" y="5" width="44" height="14" rx="3" class="f"/><rect x="8" y="24" width="44" height="9" rx="3"/><rect x="8" y="37" width="44" height="9" rx="3"/><rect x="8" y="50" width="44" height="6" rx="3"/></svg>';
   function keepH() {
+    const cn = $("#cnn");
+    if (cn) sheet.cn = cn.value;
     sheet.l.forEach((x, i) => {
       const e = $("#rn" + i);
       if (e) {
@@ -25225,13 +25242,14 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
     drawSheet();
     if (y) $(".sh").scrollTop = y;
   };
-  var openHome = (first) => open2("home", { first, h: sets2().home || "list", l: ringL().map((x) => ({ ...x })), sites: sites().map((x) => ({ ...x })) });
-  var cnForm = () => `<label for="cnn">איך קוראים לך? (לא חובה)</label><input id="cnn" maxlength="40" autocomplete="name" value="${esc2(name())}"><p class="mut">השם יישלח למפתח האפליקציה, כדי שידע מי הצטרף. נספרות גם פתיחות, בלי נתוני הלימוד. אפשר לכבות בהגדרות.</p>`;
+  var openHome = (first) => open2("home", { first, c: first ? sets2().th?.c || NEW : "", h: sets2().home || "list", l: ringL().map((x) => ({ ...x })), sites: sites().map((x) => ({ ...x })) });
+  var cnFirst = () => can() ? cnForm() : "";
+  var cnForm = () => `<label for="cnn">איך קוראים לך? (לא חובה)</label><input id="cnn" maxlength="40" autocomplete="name" value="${esc2(sheet.cn ?? name())}"><p class="mut">השם יישלח למפתח האפליקציה, כדי שידע מי הצטרף. נספרות גם פתיחות, בלי נתוני הלימוד. אפשר לכבות בהגדרות.</p>`;
   function shHome() {
     const t = sheet, nm = (x) => RING[x.id] || t.sites.find((w) => w.id === x.id)?.n || "", free = [...Object.keys(RING), ...t.sites.map((w) => w.id)].filter((id2) => !t.l.some((x) => x.id === id2));
-    return `<h2>${t.first ? "איך לסדר את מסך הבית?" : "סגנון מסך הבית"}</h2>${t.first ? '<p class="mut">אפשר לשנות בכל זמן בהגדרות.</p>' : ""}<form data-f="home"><div class="hs">${[["ring", "עיגולים", "מסך נקי. נוגעים בעיגול לפי הצורך"], ["list", "רשימה", "הכול פרוש לאורך המסך"]].map(([k, n, d2]) => btn("hstyle", `${mini(k)}<b>${n}</b><small>${d2}</small>`, t.h === k ? "on" : "", `data-k="${k}" aria-pressed="${t.h === k}"`)).join("")}</div>
+    return `<h2>${t.first ? "איך לסדר את מסך הבית?" : "סגנון מסך הבית"}</h2>${t.first ? '<p class="mut">אפשר לשנות בכל זמן בהגדרות.</p>' : ""}<form data-f="home"><div class="hs">${[["ring", "עיגולים", "מסך נקי. נוגעים בעיגול לפי הצורך"], ["list", "רשימה", "הכול פרוש לאורך המסך"]].map(([k, n, d2]) => btn("hstyle", `${mini2(k)}<b>${n}</b><small>${d2}</small>`, t.h === k ? "on" : "", `data-k="${k}" aria-pressed="${t.h === k}"`)).join("")}</div>${t.first ? `<h3>איזה עיצוב?</h3>${skins(t.c)}<p class="mut">בהגדרות יש גם עיצובים פשוטים בצבעים נוספים.</p>` : ""}
   ${t.h === "ring" ? `<h3>מה יהיה בעיגולים</h3><p class="mut">אפשר לשנות את הכיתוב, להזיז ולהסיר. עד 8 עיגולים.</p><ul class="list rl">${t.l.map((x, i) => `<li><input id="rn${i}" maxlength="14" aria-label="כיתוב לעיגול ${esc2(nm(x))}" value="${esc2(x.n || nm(x))}">${btn("hup", "↑", "ico", `data-i="${i}" aria-label="הזזת ${esc2(nm(x))} קדימה"${i ? "" : " disabled"}`)}${btn("hdel", I("x"), "ico", `data-i="${i}" aria-label="הסרת ${esc2(nm(x))}"${t.l.length > 2 ? "" : " disabled"}`)}</li>`).join("")}</ul>${free.length && t.l.length < 8 ? `<div class="chips">${free.map((id2) => btn("hadd", I("plus") + esc2(nm({ id: id2 })), "chip", `data-id="${id2}"`)).join("")}</div>` : ""}
-  ${t.l.length < 8 ? `<details class="hal" ${t.wu || t.wn ? "open" : ""}><summary>עיגול שפותח אתר</summary><label for="wn">שם</label><input id="wn" maxlength="14" value="${esc2(t.wn || "")}"><label for="wu">כתובת האתר</label><input id="wu" dir="ltr" inputmode="url" autocapitalize="off" value="${esc2(t.wu || "")}" placeholder="example.com"><div class="row">${btn("hsite", "הוספת העיגול", "sec")}</div></details>` : ""}` : ""}<div class="row end">${sheet.first && can() ? cnForm() : ""}<button class="pri">${t.first ? "סיום" : "שמירה"}</button></div></form>`;
+  ${t.l.length < 8 ? `<details class="hal" ${t.wu || t.wn ? "open" : ""}><summary>עיגול שפותח אתר</summary><label for="wn">שם</label><input id="wn" maxlength="14" value="${esc2(t.wn || "")}"><label for="wu">כתובת האתר</label><input id="wu" dir="ltr" inputmode="url" autocapitalize="off" value="${esc2(t.wu || "")}" placeholder="example.com"><div class="row">${btn("hsite", "הוספת העיגול", "sec")}</div></details>` : ""}` : ""}<div class="row end">${t.first ? cnFirst() : ""}<button class="pri">${t.first ? "סיום" : "שמירה"}</button></div></form>`;
   }
   var at0 = (d2, t) => new Date(d2.getFullYear(), d2.getMonth(), d2.getDate(), ...t.split(":").map(Number));
   var shift = (t, m) => {
@@ -25290,7 +25308,7 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
     if (sets2().hz === false) return "";
     const n = /* @__PURE__ */ new Date(), l = all2("logs"), last = l.reduce((a, x) => x.d > a ? x.d : a, ""), td = l.some((x) => x.d === today2());
     w ||= chavs().some((c) => nextOf(c)?.live) ? "chav" : td ? "done" : last && last < dkey2(addDays(n, -3)) ? "back" : behind(now().h).length > 2 && n.getDate() % 2 ? "long" : "start";
-    const q = pick(w, Math.floor(n / 864e5));
+    const q = pick2(w, Math.floor(n / 864e5));
     return `<p class="hz">${esc2(q[0])}<small>${esc2(q[1])}</small></p>`;
   }
   var nightBar = () => nightOn() ? `<section class="nb"><div><b>הלילה כבר כאן</b><small>סיכום היום מוכן</small></div>${btn("night", "לסיכום", "pri")}</section>` : !sets2().sleep && !sets2().nosleep && rows().length > 1 ? `<section class="bgd syn"><p class="mut">לקבל סיכום של היום לפני השינה?</p>${btn("sleep", "הגדרה", "lnk")}${btn("nosleep", "לא עכשיו", "lnk")}</section>` : "";
@@ -25341,24 +25359,26 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
   setInterval(tickRem, 3e4);
   var thS = null;
   function applyTheme() {
-    const t = sets2().th, k = JSON.stringify(t || 0);
+    const t = (sheet?.k === "theme" ? sheet.t : sheet?.first && sheet.c ? { b: "plain", m: "auto", ...sets2().th, c: sheet.c } : sets2().th) || { c: DEF2, b: "plain", m: "auto" }, k = JSON.stringify(t);
     if (k === thS) return;
     thS = k;
     const e = document.documentElement;
-    if (!t) {
+    if (skin(t.c)) {
+      e.dataset.skin = t.c in COL ? t.c : DEF2;
       e.removeAttribute("style");
-      if (!HOSTED) e.removeAttribute("data-theme");
-      return;
+    } else {
+      e.removeAttribute("data-skin");
+      e.style.cssText = vars(t.c, t.b);
     }
-    e.style.cssText = vars(t.c, t.b);
     if (t.m && t.m !== "auto") e.dataset.theme = t.m;
     else if (!HOSTED) e.removeAttribute("data-theme");
     $("meta[name=theme-color]")?.setAttribute("content", head(t.c, 0));
   }
+  var skins = (c) => `<div class="dg">${Object.entries(SKINS).map(([k, v]) => btn(sheet.first ? "hskin" : "thc", `${mini(k)}<span>${c === k ? I("ok") : ""}${v.n}</span>`, c === k ? "on" : "", `data-k="${k}" aria-pressed="${c === k}"`)).join("")}</div>`;
   function shTheme() {
     const t = sheet.t, sw = (a, o, g2) => Object.entries(o).map(([k, v]) => btn(a, `${g2 ? `<i style="background:${g2(v)}"></i>` : ""}${v.n || v}`, "chip" + ((t[a.slice(2)] || Object.keys(o)[0]) === k ? " on" : ""), `data-k="${k}" aria-pressed="${(t[a.slice(2)] || Object.keys(o)[0]) === k}"`)).join("");
-    return `<h2>עיצוב וצבעים</h2><div class="pv" style="${vars(t.c, t.b)}${t.m && t.m !== "auto" ? ";color-scheme:" + t.m : ""}" aria-hidden="true"><div class="ph"><b>${esc2(hebDate(now().h))}</b><svg viewBox="0 0 320 90"><path d="M20 80Q160 -45 300 80Z" fill="var(--arc)"/><path d="M20 80Q160 -45 300 80" fill="none" stroke="var(--arcl)" stroke-width="2.5"/><circle cx="222" cy="33" r="9" fill="#ffd36b" stroke="#fff" stroke-width="2"/></svg></div><div class="pb"><p><b>שניים מקרא</b><span>עלייה א׳</span></p><div><u>ללמוד עכשיו</u><s>רישום</s></div><p class="pt">כך ייראה הרקע של אזור מודגש</p></div></div>
-  <h3>צבע</h3><div class="chips sw">${sw("thc", COL, (v) => v.fill[0])}</div><h3>רקע</h3><div class="chips">${sw("thb", BG)}</div><h3>בהירות</h3><div class="chips">${sw("thm", MODE)}</div><div class="row end">${btn("thsave", "שמירה", "pri")}${sets2().th ? btn("thoff", "חזרה לעיצוב המקורי", "lnk") : ""}</div>`;
+    return `<h2>עיצוב וצבעים</h2><p class="mut">המסך שמאחור מתחלף מיד. נשמר רק אחרי לחיצה על שמירה.</p><h3>ערכות נושא</h3>${skins(t.c)}
+  <h3>עיצוב פשוט, לפי צבע</h3><div class="chips sw">${sw("thc", PLAIN, (v) => v.fill[0])}</div>${skin(t.c) ? "" : `<h3>רקע</h3><div class="chips">${sw("thb", BG)}</div>`}<h3>בהירות</h3><div class="chips">${sw("thm", MODE)}</div><div class="row end">${btn("thsave", "שמירה", "pri")}${sets2().th ? btn("thoff", "חזרה לעיצוב הרגיל", "lnk") : ""}</div>`;
   }
   function shMin() {
     return `<h2>המניינים שלי</h2><p class="mut">הזמן הקרוב מופיע במסך הבית. תזכורת קבועה מגיעה מיומן גוגל, ואז היא עובדת גם כשהאפליקציה סגורה.</p><ul class="list">${mins().map((x) => `<li class="wr"><div><b>${esc2(x.t)}, ${x.f}</b><small>${x.days.length === 7 ? "כל יום" : x.days.map((d2) => DL[d2]).join(" ")}${x.l ? " · " + esc2(x.l) : ""}${x.r ? ` · תזכורת ${x.r} דקות לפני` : ""}</small></div>${btn("mindel", I("x"), "ico", `data-id="${x.id}" aria-label="מחיקת ${esc2(x.t)}"`)}${x.r ? calBtn(minRem(x), "תזכורת ביומן") : ""}</li>`).join("")}</ul>
@@ -26146,8 +26166,8 @@ ${invLink(n)}`;
         A.hsite();
         if (sheet.wu) return;
       }
-      const { h, l, sites: w } = sheet;
-      setS2({ home: h, ring: l.map((x) => x.n ? { id: x.id, n: x.n } : { id: x.id }), sites: w });
+      const { h, l, sites: w, c } = sheet;
+      setS2({ ...fr ? { th: { b: "plain", m: "auto", ...sets2().th, c } } : {}, home: h, ring: l.map((x) => x.n ? { id: x.id, n: x.n } : { id: x.id }), sites: w });
       try {
         localStorage.setItem("sl-ob", "1");
       } catch {
@@ -26564,7 +26584,7 @@ ${dur(s2.m)}, ${dayT(s2.days)}
       const s2 = sets2();
       if (gCan()) ready().catch(() => {
       });
-      return `<h2>הגדרות</h2><div class="row">${btn("frnd", "שיתוף האפליקציה לחבר", "pri")}</div><ul class="list nav">${setRow("style", "סגנון מסך הבית", s2.home === "ring" ? "עיגולים" : "רשימה")}${setRow("theme", "עיצוב וצבעים", (COL[s2.th?.c] || COL.wine).n)}${setRow("min", "המניינים שלי", mins().map((x) => x.t + " " + x.f).join(", ") || "זמני התפילות ותזכורות")}${setRow("sleep", "שינה וסיכום היום", s2.sleep ? "סיכום ב־" + shift(s2.sleep.by?.[(/* @__PURE__ */ new Date()).getDay()] || s2.sleep.d, -10) + (s2.tik ? ", תיקון חצות ב־" + s2.tik : "") : "סיכום יום, קריאת שמע ותיקון חצות")}${HOSTED ? "" : setRow("ai", "עוזר אישי", key() ? "מחובר" : "חינמי, עם זיכרון")}${setRow("follow", "לימוד יומי", DAILY.filter((x) => s2.follow.includes(x[0])).map((x) => x[1]).join(", ") || "לא נבחרו מסלולים")}${setRow("rem", "חיבור ליומן ותזכורות", "סדרים, חברותות ושמו״ת")}</ul><h3>שניים מקרא ואחד תרגום</h3>${smtLay()}<label for="ct">מקום לזמני היום</label><select id="ct">${CITIES.map((c) => opt(c[0], c[0], s2.city)).join("")}${CITIES.some((c) => c[0] === s2.city) ? "" : opt(s2.city, s2.city, s2.city)}</select>${HOSTED ? "" : btn("geo", "לפי המיקום שלי", "lnk")}<label for="cm">הדלקת נרות, דקות לפני השקיעה</label><input id="cm" type="number" min="15" max="60" data-sn="candle" value="${s2.candle}"><label class="cb wide"><input type="checkbox" id="md" data-sw="modern" ${s2.modern ? "checked" : ""}>להציג ימים לאומיים בלוח</label>
+      return `<h2>הגדרות</h2><div class="row">${btn("frnd", "שיתוף האפליקציה לחבר", "pri")}</div><ul class="list nav">${setRow("style", "סגנון מסך הבית", s2.home === "ring" ? "עיגולים" : "רשימה")}${setRow("theme", "עיצוב וצבעים", (COL[s2.th?.c] || COL[DEF2]).n)}${setRow("min", "המניינים שלי", mins().map((x) => x.t + " " + x.f).join(", ") || "זמני התפילות ותזכורות")}${setRow("sleep", "שינה וסיכום היום", s2.sleep ? "סיכום ב־" + shift(s2.sleep.by?.[(/* @__PURE__ */ new Date()).getDay()] || s2.sleep.d, -10) + (s2.tik ? ", תיקון חצות ב־" + s2.tik : "") : "סיכום יום, קריאת שמע ותיקון חצות")}${HOSTED ? "" : setRow("ai", "עוזר אישי", key() ? "מחובר" : "חינמי, עם זיכרון")}${setRow("follow", "לימוד יומי", DAILY.filter((x) => s2.follow.includes(x[0])).map((x) => x[1]).join(", ") || "לא נבחרו מסלולים")}${setRow("rem", "חיבור ליומן ותזכורות", "סדרים, חברותות ושמו״ת")}</ul><h3>שניים מקרא ואחד תרגום</h3>${smtLay()}<label for="ct">מקום לזמני היום</label><select id="ct">${CITIES.map((c) => opt(c[0], c[0], s2.city)).join("")}${CITIES.some((c) => c[0] === s2.city) ? "" : opt(s2.city, s2.city, s2.city)}</select>${HOSTED ? "" : btn("geo", "לפי המיקום שלי", "lnk")}<label for="cm">הדלקת נרות, דקות לפני השקיעה</label><input id="cm" type="number" min="15" max="60" data-sn="candle" value="${s2.candle}"><label class="cb wide"><input type="checkbox" id="md" data-sw="modern" ${s2.modern ? "checked" : ""}>להציג ימים לאומיים בלוח</label>
   ${gCan() ? `<h3>שמירה בחשבון Google</h3><p id="sst">${esc2(syncSt())}</p>${on2() ? `${mail() ? `<p class="mut">מחובר: <span dir="ltr">${esc2(mail())}</span></p>` : ""}<div class="row">${btn("glogin", "שמירה עכשיו", "pri")}${sheetUrl() ? `<a class="btn sec" target="_blank" rel="noopener" href="${esc2(sheetUrl())}">הגיליון שלי</a>` : ""}${btn("gout", "ניתוק", "lnk")}</div><p class="mut">החיבור ל־Google נשאר פתוח כשעה. אחר כך הלימוד נשמר בטלפון, ובנגיעה ב"שמירה עכשיו" הוא עובר לגיליון.</p>` : `<p class="mut">לא חובה, האפליקציה עובדת גם בלי חשבון. הכניסה מועילה אם תחליף מכשיר, תמחק את הדפדפן או תרצה להמשיך ממכשיר נוסף. הגיליון נוצר ב־Drive שלך, ולאפליקציה יש גישה רק אליו.</p>${btn("glogin", "כניסה עם Google", "pri")}`}<p><a href="privacy.html" target="_blank" rel="noopener">פרטיות</a></p><details class="hal"><summary>חיבור לגיליון עם קוד</summary>` : ""}<h3>סנכרון לגיליון</h3>${HOSTED ? '<p class="mut">כאן הנתונים נשמרים בחשבון Claude שלך. הסנכרון לגיליון עובד באפליקציה המלאה.</p>' : `<p${gCan() ? "" : ' id="sst"'}>${esc2(isOn() ? syncSt() : "לא מחובר לגיליון עם קוד.")}</p>${isOn() ? btn("syncnow", "סנכרון עכשיו", "sec") : '<p class="mut">לחיבור: פותחים את הגיליון "מעקב סדרי לימוד", ובלשונית "סיכום" נוגעים בקישור החיבור.</p>'}<details class="hal"><summary>חיבור ידני</summary><form data-f="sync"><label for="su">כתובת הסנכרון</label><input id="su" dir="ltr" inputmode="url" value="${esc2(cfg().url || "")}" placeholder="https://script.google.com/macros/s/…/exec"><label for="sk">קוד החיבור</label><input id="sk" dir="ltr" autocomplete="off" value="${esc2(cfg().key || "")}"><button class="pri">חיבור וסנכרון</button></form></details>`}${gCan() ? "</details>" : ""}
   ${can() ? `<details><summary>שם וספירת שימוש</summary><form data-f="cnt"><label class="cb wide"><input type="checkbox" id="cno" ${on() ? "checked" : ""}>לשלוח ספירת שימוש</label>${cnForm()}<button class="pri">שמירה</button></form></details>` : ""}<h3>גיבוי</h3><div class="row">${btn("bkc", "העתקת גיבוי", "sec")}${btn("bks", "הורדת גיבוי", "sec")}</div><details><summary>שחזור מגיבוי</summary><form data-f="restore"><label for="bt">הדבקת הגיבוי</label><textarea id="bt" rows="4" dir="ltr"></textarea><label for="bf">או בחירת קובץ</label><input id="bf" type="file" accept=".json,application/json"><button class="pri">שחזור</button></form></details><p class="src">טקסטים: ספריא. לוח וזמנים: Hebcal. הקוד פתוח ברישיון GPL.</p>`;
     },
@@ -26585,6 +26605,7 @@ ${dur(s2.m)}, ${dayT(s2.days)}
   }
   function drawSheet() {
     navLater();
+    applyTheme();
     const e = $("#sheet");
     if (!sheet) {
       e.className = "";
@@ -27124,7 +27145,7 @@ ${dur(s2.m)}, ${dayT(s2.days)}
       await Notification.requestPermission();
       drawSheet();
     },
-    theme: () => open2("theme", { t: { c: "wine", b: "plain", m: "auto", ...sets2().th || {} } }),
+    theme: () => open2("theme", { t: { c: DEF2, b: "plain", m: "auto", ...sets2().th || {} } }),
     thc: (d2) => thSet("c", d2.k),
     thb: (d2) => thSet("b", d2.k),
     thm: (d2) => thSet("m", d2.k),
@@ -27138,7 +27159,7 @@ ${dur(s2.m)}, ${dayT(s2.days)}
       setS2({ th: null });
       undo = () => setS2({ th: o });
       A.shut();
-      toast("חזרנו לעיצוב המקורי", 1);
+      toast("חזרנו לעיצוב הרגיל", 1);
     },
     ai: () => open2("ai"),
     aioff: () => {
@@ -27201,6 +27222,7 @@ ${dur(s2.m)}, ${dayT(s2.days)}
     rsed: () => open2("rsed"),
     style: () => openHome(),
     hstyle: (d2) => redrawH(() => sheet.h = d2.k),
+    hskin: (d2) => redrawH(() => sheet.c = d2.k),
     hup: (d2) => redrawH(() => {
       const i = +d2.i;
       sheet.l.splice(i - 1, 0, sheet.l.splice(i, 1)[0]);
