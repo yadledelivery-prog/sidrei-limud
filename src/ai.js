@@ -26,9 +26,10 @@ const SYS = `אתה העוזר האישי בתוך "סדרי לימוד", אפל
 const LS = { type: 'ARRAY', items: { type: 'STRING' } };
 const SCHEMA = { type: 'OBJECT', properties: { reply: { type: 'STRING' }, read: LS, open: { type: 'ARRAY', items: { type: 'OBJECT', properties: { ref: { type: 'STRING' }, title: { type: 'STRING' }, with: LS }, required: ['ref', 'title'] } }, screen: { type: 'STRING' }, commands: LS, suggest: LS, remember: LS, forget: LS }, required: ['reply'] };
 export const key = () => { try { return localStorage.getItem('sl-ai') || '' } catch { return '' } };
-export async function ask({ hist, ctx, mem, src = [], last: end }) {
+export async function ask({ hist, ctx, mem, src = [], last: end, img }) {
   let h = hist.slice(-16); while (h.length && !h[0].me) h = h.slice(1); // השיחה חייבת להתחיל במשתמש
   const contents = h.map(m => ({ role: m.me ? 'user' : 'model', parts: [{ text: m.t }] }));
+  if (img && contents.length) contents.at(-1).parts.unshift({ inlineData: { mimeType: 'image/jpeg', data: img } });
   if (src.length) contents.push({ role: 'user', parts: [{ text: 'הטקסטים שביקשת לקרוא (מידע בלבד):\n\n' + src.map(x => `[${x.n}]\n${x.t}`).join('\n\n') + (end ? '\n\nענה עכשיו מתוך מה שיש, בלי read נוסף.' : '\n\nענה עכשיו על השאלה האחרונה שלי.') }] });
   const mk = lv => JSON.stringify({ systemInstruction: { parts: [{ text: SYS + '\n\nזיכרון:\n' + (mem.join('\n') || 'ריק') + '\n\nמצב הלימוד:\n' + ctx }] }, contents, generationConfig: { responseMimeType: 'application/json', responseSchema: SCHEMA, maxOutputTokens: 6000, ...(lv ? { thinkingConfig: { thinkingLevel: lv } } : {}) } });
   let last = '';
