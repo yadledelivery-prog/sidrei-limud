@@ -24073,7 +24073,7 @@
 
   // src/count.js
   var URL_ = "https://script.google.com/macros/s/AKfycbxE6RnY939vlBUNp7Szjp-FzZvOAmbKHa0HAHUdd77aNn0P2OR6mXkPi9St7Pa69E0/exec";
-  var VER = "v27";
+  var VER = "v28";
   var L = localStorage;
   var url = () => window.__cnt || (location.hostname.endsWith(".github.io") ? URL_ : "");
   var g = (k) => {
@@ -24913,7 +24913,7 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
   var today2 = () => dkey2(/* @__PURE__ */ new Date());
   var now = () => hebNow(sets2());
   var pday = () => parshaDay(sets2());
-  var ic = { sun: "M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1", books: "M4 4h4v16H4zM8 4h4v16H8zM13 5l4-1 4 15-4 1z", scroll: "M5 3v18M19 3v18M5 6h14v12H5M3 3h4M17 3h4M3 21h4M17 21h4M9 10h6M9 14h6", cal: "M3 5h18v16H3zM3 10h18M8 2v5M16 2v5", sum: "M4 20V10M10 20V4M16 20v-7M22 20H2", mic: "M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3M5 11a7 7 0 0 0 14 0M12 18v4", gear: "M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6M4 12h2M18 12h2M12 4v2M12 18v2M6.5 6.5l1.4 1.4M16.1 16.1l1.4 1.4M6.5 17.5l1.4-1.4M16.1 7.9l1.4-1.4", mark: "M6 3h12v18l-6-4-6 4z", x: "M5 5l14 14M19 5L5 19", ok: "M4 12l5 5L20 6", back: "M9 5l7 7-7 7", fwd: "M15 5l-7 7 7 7", plus: "M12 4v16M4 12h16", play: "M7 4l13 8-13 8z" };
+  var ic = { cpy: "M9 9h11v11H9zM5 15H4V4h11v1", sun: "M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1", books: "M4 4h4v16H4zM8 4h4v16H8zM13 5l4-1 4 15-4 1z", scroll: "M5 3v18M19 3v18M5 6h14v12H5M3 3h4M17 3h4M3 21h4M17 21h4M9 10h6M9 14h6", cal: "M3 5h18v16H3zM3 10h18M8 2v5M16 2v5", sum: "M4 20V10M10 20V4M16 20v-7M22 20H2", mic: "M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3M5 11a7 7 0 0 0 14 0M12 18v4", gear: "M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6M4 12h2M18 12h2M12 4v2M12 18v2M6.5 6.5l1.4 1.4M16.1 16.1l1.4 1.4M6.5 17.5l1.4-1.4M16.1 7.9l1.4-1.4", mark: "M6 3h12v18l-6-4-6 4z", x: "M5 5l14 14M19 5L5 19", ok: "M4 12l5 5L20 6", back: "M9 5l7 7-7 7", fwd: "M15 5l-7 7 7 7", plus: "M12 4v16M4 12h16", play: "M7 4l13 8-13 8z" };
   var I = (n, f) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"${f ? ' style="fill:currentColor"' : ""}><path d="${ic[n]}"/></svg>`;
   var btn = (a, l, c = "", x = "") => `<button type="button" class="${c}" data-a="${a}" ${x}>${l}</button>`;
   var tab = "today";
@@ -25414,7 +25414,63 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
       bot(e.message);
     }
   }
-  var shAi = () => `<h2>עוזר אישי</h2>${key() ? "<p>העוזר מחובר. מדברים איתו מהמיקרופון או בכתיבה, כמו ברישום הרגיל.</p>" : '<p>העוזר מבין שפה חופשית, רושם לימוד, עונה על שאלות וזוכר מה חשוב לך. הוא עובד על Gemini של גוגל, במסלול החינמי.</p><ol class="ol"><li>פותחים את <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">האתר של גוגל ליצירת מפתח</a> ונכנסים עם חשבון גוגל.</li><li>יוצרים מפתח (Create API key) ומעתיקים אותו.</li><li>מדביקים כאן.</li></ol>'}<form data-f="ai"><label for="ak">מפתח</label><input id="ak" type="password" autocomplete="off" dir="ltr" placeholder="${key() ? "••••••••" : ""}"><div class="row"><button class="pri">שמירה ובדיקה</button>${key() ? btn("aioff", "ניתוק העוזר", "lnk") : ""}</div></form><p class="mut">המפתח נשמר רק במכשיר הזה. במסלול החינמי גוגל רשאית להשתמש בתוכן השיחות לשיפור המוצרים שלה, ולכן לא כותבים שם דברים פרטיים. שמות השותפים שלך לא נשלחים מתוך האפליקציה.</p><h3>מה הוא זוכר</h3>${mem().length ? `<ul class="list slim">${mem().map((x, i) => `<li><div><b>${esc2(x.t)}</b></div>${btn("memdel", I("x"), "ico", `data-i="${i}" aria-label="מחיקה"`)}</li>`).join("")}</ul>` : '<p class="mut">עוד לא נשמר כלום.</p>'}<form data-f="mem" class="in"><input id="mm" placeholder="דבר שכדאי שיזכור" aria-label="דבר שכדאי שיזכור"><button class="sec">הוספה</button></form><p class="mut">הזיכרון נשמר עם שאר הנתונים שלך, ונכנס גם לגיליון.</p>`;
+  var KURL = "https://aistudio.google.com/apikey";
+  var isA = /Android/i.test(navigator.userAgent);
+  var kLink = (t, k) => `<a class="btn ${k}" href="${KURL}" target="_blank" rel="noopener" data-a="aigo">${t}</a>`;
+  var KINT = "intent://aistudio.google.com/apikey#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(KURL) + ";end";
+  var wizAt = () => {
+    try {
+      return !key() && Date.now() - +localStorage.getItem("sl-aiw") < 36e5;
+    } catch {
+      return false;
+    }
+  };
+  var keyOf = (t) => {
+    t = String(t || "").trim();
+    const m = t.match(/AIza[\w-]{35}|AQ\.[\w.-]{20,}/);
+    return m ? m[0] : /^[\w.-]{25,}$/.test(t) && !/\.\.|^www|^http/.test(t) ? t : "";
+  };
+  var EN = (t) => `<b class="en" dir="ltr">${t}</b>`;
+  var wizHelp = () => `<details class="hal"><summary>משהו לא הסתדר?</summary><p><b>האתר לא נפתח.</b> ${isA ? "נסה כך:" : "מעתיקים את הכתובת ומדביקים בדפדפן:"}</p><div class="row">${isA ? `<a class="btn sec" href="${KINT}" data-a="aigo">פתיחה ב־Chrome</a>` : ""}${btn("aiurl", "העתקת הכתובת", "sec")}</div><p><b>אין מפתח במסך של גוגל.</b> לוחצים על ${EN("Create API key")}. אם מבקשים לבחור פרויקט ואין מה לבחור, לוחצים על ${EN("Create project")}, נותנים שם כלשהו וממשיכים.</p><p><b>מבקשים כרטיס אשראי.</b> לא ממשיכים וסוגרים. לשימוש הזה לא צריך תשלום.</p><p><b>גוגל לא מאשרת את החשבון.</b> השירות שלה מיועד לבני 18 ומעלה, ולפעמים חשבון של עבודה או מוסד חסום. אפשר לנסות חשבון אחר.</p><p><b>הכפתור "הדבקת המפתח" לא עובד.</b> מדביקים כאן ביד, בלחיצה ארוכה על השדה:</p><form data-f="ai" class="in"><input id="ak" type="password" autocomplete="off" dir="ltr" aria-label="מפתח"><button class="sec">שמירה</button></form></details>`;
+  var wizPriv = '<p class="mut">המפתח נשמר רק במכשיר הזה. גוגל רשאית להשתמש במה שכותבים לעוזר לשיפור המוצרים שלה, ולכן לא כותבים לו דברים פרטיים.</p>';
+  function shAi() {
+    const w = sheet.w || (wizAt() ? 2 : 1);
+    if (key() && w === 3) return `<div class="wz"><span class="wok">${I("ok")}</span><h2>העוזר מחובר!</h2><p>מדברים איתו מכפתור המיקרופון, בשפה רגילה. אפשר לנסות עכשיו:</p>${["מה למדתי השבוע?", "מה כדאי לי ללמוד היום?", "מתי מנחה גדולה?"].map((t) => btn("aitry", t, "sec", `data-s="${t}"`)).join("")}</div>`;
+    if (key()) return `<h2>עוזר אישי</h2><p>העוזר מחובר. מדברים איתו מהמיקרופון או בכתיבה, כמו ברישום הרגיל.</p><div class="row">${btn("chat", "לדבר איתו", "pri")}${btn("aioff", "ניתוק העוזר", "lnk")}</div>${wizPriv}<h3>מה הוא זוכר</h3>${mem().length ? `<ul class="list slim">${mem().map((x, i) => `<li><div><b>${esc2(x.t)}</b></div>${btn("memdel", I("x"), "ico", `data-i="${i}" aria-label="מחיקה"`)}</li>`).join("")}</ul>` : '<p class="mut">עוד לא נשמר כלום.</p>'}<form data-f="mem" class="in"><input id="mm" placeholder="דבר שכדאי שיזכור" aria-label="דבר שכדאי שיזכור"><button class="sec">הוספה</button></form><p class="mut">הזיכרון נשמר עם שאר הנתונים שלך, ונכנס גם לגיליון.</p>`;
+    if (w === 1) return `<div class="wz"><h2>חיבור עוזר חכם</h2><p>עוזר שמבין דיבור רגיל, רושם לימוד, עונה על שאלות וזוכר מה חשוב לך. חינם.</p><p>גוגל נותנת לכל אחד מפתח אישי, מעין סיסמה ארוכה. מעתיקים אותו פעם אחת, וזהו.</p><h3>מה עושים באתר של גוגל</h3><ol class="st"><li>נכנסים עם חשבון Google.</li><li>אם מופיעים תנאים, מסמנים את התיבה של התנאים ולוחצים ${EN("Continue")} או ${EN("Accept")}.</li><li>רואים שורה עם מפתח? לוחצים על סמל ההעתקה ${I("cpy")} שלידה. אין שורה? לוחצים על ${EN("Create API key")} ואז על ${EN("Copy")}.</li><li>חוזרים לכאן.</li></ol>${kLink("פתיחת האתר של גוגל", "pri big")}${btn("aihave", "כבר יש לי מפתח", "lnk")}${wizPriv}</div>`;
+    return `<div class="wz"><h2>העתקת את המפתח?</h2><p>לחיצה אחת, והאפליקציה מדביקה, בודקת ושומרת לבד.</p>${sheet.er ? `<p class="wer" role="alert">${esc2(sheet.er)}</p>` : ""}${btn("aipaste", sheet.bz ? "בודק…" : "הדבקת המפתח", "pri big", sheet.bz ? "disabled" : "")}<p class="mut">אם הטלפון שואל אם לאפשר הדבקה, לוחצים "אישור".</p>${isA ? `<a class="btn sec" href="${KINT}" data-a="aigo">עוד לא, או שהאתר לא נפתח</a>` : kLink("עוד לא, או שהאתר לא נפתח", "sec")}${wizHelp()}</div>`;
+  }
+  async function aiSave(raw) {
+    const k = keyOf(raw), s2 = sheet, o = key(), end = (er) => {
+      if (sheet !== s2) return er && toast(er);
+      s2.bz = 0;
+      s2.er = er;
+      drawSheet();
+    };
+    if (!k) return end(/\.\.\.|…|•/.test(raw || "") ? "הועתק רק חלק מהמפתח. באתר של גוגל לוחצים על סמל ההעתקה, ולא מסמנים את הטקסט." : raw?.trim() ? "מה שהועתק אינו המפתח. חוזרים לאתר של גוגל ולוחצים על סמל ההעתקה שליד המפתח." : "עוד לא הועתק כלום. חוזרים לאתר של גוגל ולוחצים על סמל ההעתקה שליד המפתח.");
+    s2.bz = 1;
+    s2.er = "";
+    drawSheet();
+    localStorage.setItem("sl-ai", k);
+    let e = "";
+    try {
+      await ask({ hist: [{ me: 1, t: "שלום" }], ctx: "", mem: [] });
+    } catch (x) {
+      e = x.message;
+    }
+    if (e && !/המכסה|קטועה/.test(e)) {
+      o ? localStorage.setItem("sl-ai", o) : localStorage.removeItem("sl-ai");
+      return end(/לא תקין/.test(e) ? "גוגל לא מזהה את המפתח. מעתיקים אותו שוב ומנסים." : /אין חיבור/.test(e) ? "אין חיבור לאינטרנט. בודקים ומנסים שוב." : e + ". מנסים שוב בעוד רגע.");
+    }
+    localStorage.removeItem("sl-aiw");
+    chat = [];
+    if (sheet === s2) {
+      s2.bz = 0;
+      s2.w = 3;
+      drawSheet();
+    }
+    toast(e ? "המפתח נשמר. " + e : "העוזר מחובר");
+  }
   var call = null;
   var cv2 = {};
   var cMin = 0;
@@ -26129,22 +26185,7 @@ ${invLink(n)}`;
       render(1);
       toast("נשמר");
     },
-    ai: async () => {
-      const k = val("ak");
-      if (!k) return toast("צריך להדביק מפתח");
-      const o = key();
-      localStorage.setItem("sl-ai", k);
-      toast("בודק…");
-      try {
-        await ask({ hist: [{ me: 1, t: "שלום" }], ctx: "", mem: [] });
-        chat = [];
-        drawSheet();
-        toast("העוזר מחובר");
-      } catch (e) {
-        o ? localStorage.setItem("sl-ai", o) : localStorage.removeItem("sl-ai");
-        toast(e.message);
-      }
-    },
+    ai: () => aiSave(val("ak")),
     mem: () => {
       const t = val("mm").slice(0, 200);
       if (!t) return;
@@ -27162,6 +27203,41 @@ ${dur(s2.m)}, ${dayT(s2.days)}
       toast("חזרנו לעיצוב הרגיל", 1);
     },
     ai: () => open2("ai"),
+    aigo: () => {
+      try {
+        localStorage.setItem("sl-aiw", Date.now());
+      } catch {
+      }
+      const s2 = sheet;
+      setTimeout(() => {
+        if (sheet === s2 && s2) {
+          s2.w = 2;
+          s2.er = "";
+          drawSheet();
+        }
+      }, 700);
+    },
+    aihave: () => {
+      sheet.w = 2;
+      drawSheet();
+    },
+    aiurl: () => copy(KURL),
+    aitry: (d2) => {
+      open2("chat");
+      say(d2.s);
+    },
+    aipaste: async () => {
+      let t;
+      try {
+        t = await navigator.clipboard.readText();
+      } catch {
+        sheet.er = 'הטלפון לא אפשר הדבקה. פותחים למטה את "משהו לא הסתדר?" ומדביקים ביד.';
+        drawSheet();
+        $(".wz details").open = true;
+        return $("#ak").focus();
+      }
+      aiSave(t);
+    },
     aioff: () => {
       localStorage.removeItem("sl-ai");
       drawSheet();
@@ -28024,6 +28100,7 @@ ${dur(s2.m)}, ${dayT(s2.days)}
     travel(0);
   }
   history.scrollRestoration = "manual";
+  if (!HOSTED && !location.hash && !sheet && wizAt()) open2("ai");
   var fresh = !rows().length && !location.hash && !localStorage.getItem("sl-ob");
   if (gUse() || gCan() && !later() && rows().length > 1) ready().catch(() => {
   });
