@@ -18,11 +18,12 @@ export const hhmm = d => d && !isNaN(d) ? d.toLocaleTimeString('he-IL', { hour: 
 export const CITIES = [['טבריה', 32.7922, 35.5312], ['ירושלים', 31.778, 35.235], ['בני ברק', 32.084, 34.834], ['צפת', 32.965, 35.496], ['חיפה', 32.794, 34.989], ['תל אביב', 32.08, 34.78], ['בית שמש', 31.747, 34.988], ['מודיעין עילית', 31.932, 35.04], ['אשדוד', 31.801, 34.643], ['נתניה', 32.33, 34.857], ['באר שבע', 31.253, 34.791], ['אילת', 29.557, 34.95]];
 export const location = s => new Location(s.lat, s.lon, true, 'Asia/Jerusalem', s.city, 'IL');
 export function zmanim(set, date) {
-  const z = new Zmanim(location(set), date, false);
-  return [['עלות השחר', z.alotHaShachar()], ['משיכיר', z.misheyakir()], ['הנץ החמה', z.sunrise()],
-    ['סוף זמן ק״ש (מג״א)', z.sofZmanShmaMGA()], ['סוף זמן ק״ש (גר״א)', z.sofZmanShma()], ['סוף זמן תפילה (גר״א)', z.sofZmanTfilla()],
-    ['חצות היום', z.chatzot()], ['מנחה גדולה', z.minchaGedola()], ['מנחה קטנה', z.minchaKetana()], ['פלג המנחה', z.plagHaMincha()],
-    ['שקיעה', z.sunset()], ['צאת הכוכבים', z.tzeit(8.5)], ['רבנו תם', new Date(+z.sunset() + 72 * 6e4)], ['חצות הלילה', new Date(+z.chatzot() + 432e5)]].map(([n, t]) => ({ n, t }));
+  // לחומרא: מנחה גדולה לא פחות מ־30 דקות אחרי חצות, טלית ותפילין לפי 10.2 מעלות, ק״ש ותפילה גם לפי מג״א. זמן שמתחיל מעוגל קדימה, זמן שנגמר מעוגל אחורה
+  const z = new Zmanim(location(set), date, false), up = d => new Date(Math.ceil(d / 6e4) * 6e4);
+  return [['עלות השחר', z.alotHaShachar()], ['משיכיר', up(z.misheyakirMachmir())], ['הנץ החמה', z.sunrise()],
+    ['סוף זמן ק״ש (מג״א)', z.sofZmanShmaMGA16Point1()], ['סוף זמן ק״ש (גר״א)', z.sofZmanShma()], ['סוף זמן תפילה (מג״א)', z.sofZmanTfillaMGA16Point1()], ['סוף זמן תפילה (גר״א)', z.sofZmanTfilla()],
+    ['חצות היום', z.chatzot()], ['מנחה גדולה', up(Math.max(z.minchaGedola(), +z.chatzot() + 18e5))], ['מנחה קטנה', up(z.minchaKetana())], ['פלג המנחה', up(z.plagHaMincha())],
+    ['שקיעה', z.sunset()], ['צאת הכוכבים', up(z.tzeit(8.5))], ['רבנו תם', up(+z.sunset() + 72 * 6e4)], ['חצות הלילה', new Date(+z.chatzot() + 432e5)]].map(([n, t]) => ({ n, t }));
 }
 /** זמני הלילה הנוכחי, או null ביום. שלוש משמרות שוות, מצאת הכוכבים עד עלות השחר */
 export function nightZ(set, now = new Date()) {

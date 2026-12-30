@@ -23481,21 +23481,22 @@
   var CITIES = [["טבריה", 32.7922, 35.5312], ["ירושלים", 31.778, 35.235], ["בני ברק", 32.084, 34.834], ["צפת", 32.965, 35.496], ["חיפה", 32.794, 34.989], ["תל אביב", 32.08, 34.78], ["בית שמש", 31.747, 34.988], ["מודיעין עילית", 31.932, 35.04], ["אשדוד", 31.801, 34.643], ["נתניה", 32.33, 34.857], ["באר שבע", 31.253, 34.791], ["אילת", 29.557, 34.95]];
   var location2 = (s2) => new Location(s2.lat, s2.lon, true, "Asia/Jerusalem", s2.city, "IL");
   function zmanim(set, date2) {
-    const z = new Zmanim(location2(set), date2, false);
+    const z = new Zmanim(location2(set), date2, false), up = (d2) => new Date(Math.ceil(d2 / 6e4) * 6e4);
     return [
       ["עלות השחר", z.alotHaShachar()],
-      ["משיכיר", z.misheyakir()],
+      ["משיכיר", up(z.misheyakirMachmir())],
       ["הנץ החמה", z.sunrise()],
-      ["סוף זמן ק״ש (מג״א)", z.sofZmanShmaMGA()],
+      ["סוף זמן ק״ש (מג״א)", z.sofZmanShmaMGA16Point1()],
       ["סוף זמן ק״ש (גר״א)", z.sofZmanShma()],
+      ["סוף זמן תפילה (מג״א)", z.sofZmanTfillaMGA16Point1()],
       ["סוף זמן תפילה (גר״א)", z.sofZmanTfilla()],
       ["חצות היום", z.chatzot()],
-      ["מנחה גדולה", z.minchaGedola()],
-      ["מנחה קטנה", z.minchaKetana()],
-      ["פלג המנחה", z.plagHaMincha()],
+      ["מנחה גדולה", up(Math.max(z.minchaGedola(), +z.chatzot() + 18e5))],
+      ["מנחה קטנה", up(z.minchaKetana())],
+      ["פלג המנחה", up(z.plagHaMincha())],
       ["שקיעה", z.sunset()],
-      ["צאת הכוכבים", z.tzeit(8.5)],
-      ["רבנו תם", new Date(+z.sunset() + 72 * 6e4)],
+      ["צאת הכוכבים", up(z.tzeit(8.5))],
+      ["רבנו תם", up(+z.sunset() + 72 * 6e4)],
       ["חצות הלילה", /* @__PURE__ */ new Date(+z.chatzot() + 432e5)]
     ].map(([n, t]) => ({ n, t }));
   }
@@ -24072,7 +24073,7 @@
 
   // src/count.js
   var URL_ = "https://script.google.com/macros/s/AKfycbxE6RnY939vlBUNp7Szjp-FzZvOAmbKHa0HAHUdd77aNn0P2OR6mXkPi9St7Pa69E0/exec";
-  var VER = "v26";
+  var VER = "v27";
   var L = localStorage;
   var url = () => window.__cnt || (location.hostname.endsWith(".github.io") ? URL_ : "");
   var g = (k) => {
@@ -25050,9 +25051,9 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
       const d2 = +r + (s2 - r) * i / 40;
       return x(d2).toFixed(1) + " " + y(d2).toFixed(1);
     });
-    const mk = [["הנץ", "הנץ", 0], ["סוף זמן ק״ש (גר״א)", "ק״ש", 1], ["חצות", "חצות", 1], ["מנחה קטנה", "מנחה ק׳", 1], ["שקיעה", "שקיעה", 0]].map(([n2, l, up]) => {
-      const d2 = g2(n2), X = x(d2), Y = y(d2), Z = X + (l === "ק״ש" ? -8 : l === "מנחה ק׳" ? 20 : 0);
-      return `<circle cx="${X}" cy="${Y}" r="4" class="dot"/><text x="${Z}" y="${Y + 26}">${l}</text><text x="${Z}" y="${Y + 47}" class="tm">${hhmm2(d2)}</text>`;
+    const mk = [["הנץ", "הנץ", 0], ["סוף זמן ק״ש (מג״א)", "ק״ש", 1], ["חצות", "חצות", 1], ["מנחה גדולה", "מנחה ג׳", 1], ["מנחה קטנה", "מנחה ק׳", 1], ["שקיעה", "שקיעה", 0]].map(([n2, l, up]) => {
+      const d2 = g2(n2), X = x(d2), Y = y(d2), G2 = l === "מנחה ג׳", Z = X + (l === "ק״ש" ? -8 : l === "מנחה ק׳" ? 20 : G2 ? 13 : 0), T0 = G2 ? 106 : Y + 26;
+      return `${G2 ? `<path d="M${X} ${Y}L${X - 12} 50V88" class="ld"/>` : ""}<circle cx="${X}" cy="${Y}" r="4" class="dot"/><text x="${Z}" y="${T0}">${l}</text><text x="${Z}" y="${T0 + 21}" class="tm">${hhmm2(d2)}</text>`;
     }).join("");
     return `<svg class="arc" viewBox="0 -16 ${W2} ${H2 + 40}" role="img" aria-label="מהלך היום: הנץ ${hhmm2(r)}, שקיעה ${hhmm2(s2)}"><path d="M${pts.join("L")}Z" class="sky"/><path d="M${pts.join("L")}" class="ln"/>${mk}${sunSvg(x(t), y(t) - 17)}</svg>`;
   }
@@ -26778,7 +26779,7 @@ ${dur(s2.m)}, ${dayT(s2.days)}
       } }]);
     }
     if (p.k === "zman") {
-      const z = zmanim(sets2(), /* @__PURE__ */ new Date()), k = [["שקיעה", "שקיעה"], ["זריחה", "הנץ"], ["הנץ", "הנץ"], ["צאת", "צאת"], ["חצות הלילה|חצות לילה", "חצות הלילה"], ["תם", "רבנו תם"], ["עלות", "עלות"], ["טלית|תפילין", "משיכיר"], ["חצות", "חצות"], ["קטנה", "מנחה קטנה"], ["מנחה", "מנחה גדולה"], ["פלג", "פלג"], ["שמע|קש", "סוף זמן ק״ש (גר״א)"], ["תפילה", "סוף זמן תפילה"]].find((x) => new RegExp(x[0]).test(p.q)), o = z.find((x) => k && x.n.startsWith(k[1])) || nextZ(z) || z[11];
+      const z = zmanim(sets2(), /* @__PURE__ */ new Date()), k = [["שקיעה", "שקיעה"], ["זריחה", "הנץ"], ["הנץ", "הנץ"], ["צאת", "צאת"], ["חצות הלילה|חצות לילה", "חצות הלילה"], ["תם", "רבנו תם"], ["עלות", "עלות"], ["טלית|תפילין", "משיכיר"], ["חצות", "חצות"], ["קטנה", "מנחה קטנה"], ["מנחה", "מנחה גדולה"], ["פלג", "פלג"], ["שמע|קש", "סוף זמן ק״ש (מג״א)"], ["תפילה", "סוף זמן תפילה"]].find((x) => new RegExp(x[0]).test(p.q)), o = z.find((x) => k && x.n.startsWith(k[1])) || nextZ(z) || z.find((x) => x.n.startsWith("צאת"));
       return bot(`${o.n}: ${hhmm2(o.t)} (${sets2().city})`);
     }
     if (p.k === "sum") {
