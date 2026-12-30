@@ -255,6 +255,23 @@ export function parse(raw, books) {
   return { k: 'search', q: s };
 }
 
+// ---------- פתיחת מקור לפי שם ----------
+const PL_ = /^ו?[בהלמ]?(דף|פרק|סימן|סעיף|הלכה|מזמור|שער|משנה)$/, STOP = /^(עם|לי|לך|כל|גם|של|אם|לא|כן|מה|זה|עד|על|אל|או|הם|בו|לו|בה|אז|את)$/;
+/** איזה פירוש ביקשו להציג ליד הטקסט */
+export const withOf = s => { const n = nz(s), o = []; if (/פירוש|פרוש|ביאור|באור|מבואר|מוסבר|שטיינ?זלץ/.test(n)) o.push('stz'); if (/(^| )ו?ב?רשי( |$)|רש י/.test(n)) o.push('rashi'); if (/תוספות|תוספו/.test(n)) o.push('tos'); return o };
+/** ספר מוכר ומקום בתוכו, בלי רשת: "מכות דף ה עמוד ב" */
+export function locate(raw) {
+  const s = ' ' + nz(raw) + ' '; let best;
+  for (const b of CATALOG) { const m = new RegExp(' [ובלמ]{0,2}' + nz(b.he) + ' ').exec(s); if (m && (!best || nz(b.he).length > nz(best.b.he).length)) best = { b, r: s.slice(m.index + m[0].length).trim(), pre: s.slice(0, m.index) } }
+  if (!best || /(רמבם|רמבן|הלכות|משנה|משנת|ירושלמי|תוספתא|טור|מדרש|ילקוט|ספורנו|רי[ף״]|מהרשא|מהרשל|חידושי|תרגום|זוהר|מאירי|ריטבא|רשבא|אור החיים|אבן עזרא)( על| למסכת| ל| ב)?( מסכת| ספר)? ?$/.test(best.pre)) return null; const { b } = best, t = best.r.split(' '), u = PL_.test(t[0]), k = u ? 1 : 0; if (u && b.unit === 'דף' && !/דף$/.test(t[0])) return null; if (!t[k] || STOP.test(t[k])) return null;
+  let a = numAt(t, k), am = ''; if (!a || !u && t[k].length > 3 && !/^\d+$/.test(t[k]) && !ONES[t[k]]) return null;
+  const x = t[k + a[1]] || '', y = t[k + a[1] + 1] || ''; if (/^ע[אב]$/.test(x)) am = x[1]; else if (x === 'עמוד') am = /^(א|ראשון|1)$/.test(y) ? 'א' : /^(ב|שני|2)$/.test(y) ? 'ב' : '';
+  const q = b.secs[0], n = a[0]; if (n < q.s || n >= q.s + q.n) return { b, bad: `אין ${b.unit} ${gem(n)} ב${b.he}.` };
+  return { b, i: n - q.s, unit: u, am, ref: b.unit === 'דף' ? am ? `${q.t} ${n}${am === 'א' ? 'a' : 'b'}` : `${q.t}.${n}a-${n}b` : `${q.t}.${n}`, n: `${b.he}, ${b.unit} ${gem(n)}${am ? ' ע״' + am : ''}` };
+}
+/** מראה מקום מלא מתוך ניסוח חופשי, דרך ספריא. ספר בלי מקום אינו מספיק */
+export async function refOf(q) { try { const j = await api('name/' + encodeURIComponent(q.replace(/עמוד א'?(?= |$)/, 'ע"א').replace(/עמוד ב'?(?= |$)/, 'ע"ב')) + '?limit=1'); return j.is_ref && !j.is_book && j.ref && (j.sections?.length || j.is_node) ? j.ref : '' } catch { return '' } }
+
 // ---------- קובץ יומן ----------
 const icsT = (k, hm) => k + 'T' + hm.replace(':', '') + '00';
 const fold = l => { const o = []; let c = '', n = 0; for (const ch of l) { const b = new TextEncoder().encode(ch).length; if (n + b > 73) { o.push(c); c = ' '; n = 1 } c += ch; n += b } o.push(c); return o.join('\r\n') };

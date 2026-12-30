@@ -1,6 +1,6 @@
 // מונה שימוש: מספר מכשיר אקראי, סוג מכשיר וגרסה. שם נשלח רק אם המשתמש כתב אותו לצורך זה. בלי נתוני לימוד
 export const URL_ = 'https://script.google.com/macros/s/AKfycbxE6RnY939vlBUNp7Szjp-FzZvOAmbKHa0HAHUdd77aNn0P2OR6mXkPi9St7Pa69E0/exec'; // כתובת הסקריפט count.gs. ריק: המונה כבוי. פעיל רק באתר החי, לא בבדיקות
-export const VER = 'v28';
+export const VER = 'v29';
 const L = localStorage, url = () => window.__cnt || (location.hostname.endsWith('.github.io') ? URL_ : ''), g = k => { try { return L.getItem(k) } catch { return null } }, s = (k, v) => { try { L.setItem(k, v) } catch { } };
 export const can = () => !!url(), on = () => can() && g('sl-c0') !== '1', name = () => g('sl-cn') || '';
 const alone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true, dev = () => /android/i.test(navigator.userAgent) ? 'a' : /iphone|ipad/i.test(navigator.userAgent) ? 'i' : 'c';
@@ -13,3 +13,10 @@ export async function open() { // פעם ביום
 }
 let errs = 0;
 if (can()) { addEventListener('appinstalled', () => send('install').catch(() => { })); addEventListener('error', e => { if (errs++ < 2 && e.filename?.startsWith(location.origin)) send('error', { x: String(e.message).slice(0, 120) + ' @' + e.lineno }).catch(() => { }) }) }
+// הודעה למפתח. הסקריפט מקבל עד 160 תווים בשורה, ולכן הודעה ארוכה מתחלקת לשורות ממוספרות ביומן. נשלחת גם כשהספירה כבויה, כי המשתמש לחץ שליחה
+export const FBM = 900;
+export async function feedback(t, who) {
+  const s = (t.trim() + (who ? ' | לתשובה: ' + who : '')).replace(/\s+/g, ' ').slice(0, 1000), w = [...s], p = []; while (w.length) p.push(w.splice(0, 125).join(''));
+  const k = Math.random().toString(36).slice(2, 5); // מהסוף להתחלה, כי ביומן השורה החדשה למעלה
+  for (let i = p.length - 1; i >= 0; i--) await fetch(url(), { method: 'POST', mode: 'no-cors', body: JSON.stringify({ i: id(), e: 'error', d: dev(), v: VER, x: `הודעה ${k} ${i + 1}/${p.length}: ${p[i]}` }) });
+}
