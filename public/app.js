@@ -19566,7 +19566,7 @@
     return result;
   }
   function lookupReading2(day3, month, isLeapYear2) {
-    let bk = 0;
+    let bk2 = 0;
     let k = "";
     let b = 0;
     let e = 0;
@@ -19576,14 +19576,14 @@
       const mm = dates[1];
       if (dd === day3 && mm === month) {
         if (!k) {
-          bk = reading[2];
+          bk2 = reading[2];
           k = reading[3];
           b = reading[4];
         }
         e = reading[5] || reading[4];
       }
     }
-    return { bk, k, b, e };
+    return { bk: bk2, k, b, e };
   }
 
   // node_modules/@hebcal/learning/dist/esm/ShemiratHaLashonEvent.js
@@ -24113,7 +24113,7 @@
 
   // src/count.js
   var URL_ = "https://script.google.com/macros/s/AKfycbxE6RnY939vlBUNp7Szjp-FzZvOAmbKHa0HAHUdd77aNn0P2OR6mXkPi9St7Pa69E0/exec";
-  var VER = "v30";
+  var VER = "v31";
   var L = localStorage;
   var url = () => window.__cnt || (location.hostname.endsWith(".github.io") ? URL_ : "");
   var g = (k) => {
@@ -25016,11 +25016,11 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
       t.onerror = t.onabort = () => no(t.error || r.error);
     });
   }
-  async function save(id2, file3) {
+  async function save(id2, file3, cover2) {
     navigator.storage?.persist?.().catch(() => {
     });
     try {
-      await tx("readwrite", (s2) => s2.put({ b: new Blob([file3], { type: "application/pdf" }), at: Date.now() }, id2));
+      await tx("readwrite", (s2) => s2.put({ b: new Blob([file3], { type: "application/pdf" }), at: Date.now(), ...cover2 ? { c: cover2 } : {} }, id2));
     } catch (e) {
       throw Error(e?.name === "QuotaExceededError" ? "אין מספיק מקום פנוי בטלפון לקובץ הזה." : "הקובץ לא נשמר. אפשר לנסות שוב.");
     }
@@ -25054,28 +25054,92 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
     cur = { id: id2, d: d2 };
     return d2;
   }
-  var task = null;
-  async function draw(d2, n, cv3, w) {
-    const p = await d2.getPage(n), v1 = p.getViewport({ scale: 1 }), dpr = Math.min(devicePixelRatio || 1, 3);
-    let s2 = w / v1.width * dpr;
+  async function page(d2, n, W2, H2, q = 1) {
+    const p = await d2.getPage(n), v1 = p.getViewport({ scale: 1 }), k = Math.min(W2 / v1.width, H2 / v1.height), w = Math.round(v1.width * k), h = Math.round(v1.height * k);
+    let s2 = k * Math.min(devicePixelRatio || 1, 3) * q;
     const area = v1.width * v1.height * s2 * s2;
     if (area > 14e6) s2 *= Math.sqrt(14e6 / area);
-    const v = p.getViewport({ scale: s2 });
-    task?.cancel();
+    const v = p.getViewport({ scale: s2 }), cv3 = document.createElement("canvas");
     cv3.width = Math.round(v.width);
     cv3.height = Math.round(v.height);
-    cv3.style.width = w + "px";
-    cv3.style.height = Math.round(w * v1.height / v1.width) + "px";
-    task = p.render({ canvasContext: cv3.getContext("2d", { alpha: false }), viewport: v });
-    try {
-      await task.promise;
-      return true;
-    } catch (e) {
-      if (e.name === "RenderingCancelledException") return false;
-      throw e;
-    } finally {
-      p.cleanup();
+    cv3.style.cssText = "width:100%;height:100%";
+    await p.render({ canvasContext: cv3.getContext("2d", { alpha: false }), viewport: v }).promise;
+    return { cv: cv3, w, h };
+  }
+  async function small(d2, n, w) {
+    const p = await d2.getPage(n), v = p.getViewport({ scale: w / p.getViewport({ scale: 1 }).width }), c = document.createElement("canvas");
+    c.width = w;
+    c.height = Math.min(Math.round(v.height), w * 3);
+    await p.render({ canvasContext: c.getContext("2d", { alpha: false }), viewport: v }).promise;
+    const u = c.toDataURL("image/jpeg", 0.75);
+    c.width = 0;
+    return u;
+  }
+  var TH = /* @__PURE__ */ new Map();
+  var Q = [];
+  var tdoc;
+  var busy = 0;
+  function thumb(d2, n) {
+    if (tdoc !== d2) {
+      tdoc = d2;
+      TH.clear();
+      Q.length = 0;
     }
+    let t = TH.get(n);
+    if (!t) {
+      t = {};
+      t.p = new Promise((ok, no) => {
+        t.ok = ok;
+        t.no = no;
+      });
+      TH.set(n, t);
+      t.p.catch(() => TH.delete(n));
+      Q.push([d2, n, t]);
+      pump();
+    } else {
+      const i = Q.findIndex((q) => q[2] === t);
+      if (i >= 0) Q.push(...Q.splice(i, 1));
+    }
+    return t.p;
+  }
+  async function pump() {
+    if (busy) return;
+    busy = 1;
+    while (Q.length) {
+      const [d2, n, t] = Q.pop();
+      try {
+        t.ok(await small(d2, n, 150));
+      } catch (e) {
+        t.no(e);
+      }
+    }
+    busy = 0;
+  }
+  var front = (d2) => small(d2, 1, 260).catch(() => "");
+  async function cover(id2) {
+    const x = await tx("readonly", (s2) => s2.get(id2)).catch(() => null);
+    if (!x) return "";
+    if (x.c) return x.c;
+    const d2 = await read(x.b), c = await front(d2);
+    d2.destroy();
+    if (c) await tx("readwrite", (s2) => s2.put({ ...x, c }, id2)).catch(() => {
+    });
+    return c;
+  }
+  async function toc(d2) {
+    const o = [], walk = async (l, k) => {
+      for (const x of l || []) {
+        if (o.length >= 400) return;
+        try {
+          const t = typeof x.dest === "string" ? await d2.getDestination(x.dest) : x.dest;
+          if (t?.[0] != null) o.push([String(x.title || "").trim() || "…", (typeof t[0] === "object" ? await d2.getPageIndex(t[0]) : t[0]) + 1, k]);
+        } catch {
+        }
+        if (k < 2) await walk(x.items, k + 1);
+      }
+    };
+    await walk(await d2.getOutline().catch(() => null), 0);
+    return o;
   }
   function shot(cv3) {
     const k = Math.min(1, 1500 / Math.max(cv3.width, cv3.height)), c = document.createElement("canvas");
@@ -25086,6 +25150,305 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
     x.fillRect(0, 0, c.width, c.height);
     x.drawImage(cv3, 0, 0, c.width, c.height);
     return c.toDataURL("image/jpeg", 0.8).split(",")[1];
+  }
+
+  // src/reader.js
+  var TURN = 105;
+  var clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  var still = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
+  function reader(st, o) {
+    let i = o.i, z = 1, x = 0, y = 0, an = null, ratio = 1.42, dead = 0, sharp, tapT;
+    const L2 = /* @__PURE__ */ new Map(), s2 = o.rtl ? 1 : -1;
+    const W2 = () => st.clientWidth - 20, H2 = () => st.clientHeight - 16;
+    const fit = (r) => {
+      const w = Math.min(W2(), H2() / r);
+      return [Math.round(w), Math.round(w * r)];
+    };
+    function size(l, w, h) {
+      l.w = w;
+      l.h = h;
+      l.el.style.cssText += `;width:${w}px;height:${h}px;margin:${-h / 2}px 0 0 ${-w / 2}px`;
+    }
+    function leaf(k) {
+      let l = L2.get(k);
+      if (l) return l;
+      const el2 = document.createElement("div");
+      el2.className = "leaf";
+      el2.innerHTML = '<div class="lin"><button type="button" class="rbn" data-a="bmk" aria-label="עריכת הסימנייה"></button><i class="shd2"></i></div>';
+      l = { el: el2, in: el2.firstChild, k, q: 0 };
+      size(l, ...fit(ratio));
+      L2.set(k, l);
+      st.append(el2);
+      rib(l);
+      load3(l, 1);
+      return l;
+    }
+    async function load3(l, q) {
+      try {
+        const p = await o.page(l.k, W2(), H2(), q);
+        if (dead || L2.get(l.k) !== l || !p || q < l.q) return;
+        l.q = q;
+        ratio = p.h / p.w;
+        size(l, p.w, p.h);
+        const old = l.cv;
+        l.cv = p.cv;
+        old ? old.replaceWith(p.cv) : l.in.prepend(p.cv);
+        if (old) old.width = 0;
+        el(l);
+        if (l.k === i) {
+          stack(l);
+          o.shown?.(p.cv);
+        }
+      } catch (e) {
+        if (!dead && L2.get(l.k) === l && l.k === i) o.fail(e);
+      }
+    }
+    const stack = (l) => {
+      st.style.setProperty("--w", l.w + "px");
+      st.style.setProperty("--h", l.h + "px");
+    };
+    const el = (l) => l.el.classList.add("rdy");
+    const rib = (l) => {
+      const c = o.ribbon(l.k), b = l.el.querySelector(".rbn");
+      b.hidden = !c;
+      b.style.background = c || "";
+    };
+    const zoom = (l) => l.in.style.transform = z === 1 && !x && !y ? "" : `translate(${x}px,${y}px) scale(${z})`;
+    function pose(l, p) {
+      l.el.style.transform = p ? `rotateY(${s2 * TURN * p}deg)` : "";
+      l.el.style.setProperty("--p", p.toFixed(3));
+      st.style.setProperty("--p", p.toFixed(3));
+    }
+    function layer(top, under) {
+      for (const l of L2.values()) {
+        l.el.className = l.el.className.replace(/ (top|und)\b/g, "");
+        if (l === top) l.el.className += " top";
+        else if (l === under) l.el.className += " und";
+      }
+    }
+    function show() {
+      const c = leaf(i);
+      for (const l of L2.values()) pose(l, 0);
+      layer(c);
+      zoom(c);
+      stack(c);
+      if (z > 1) crisp();
+      if (c.cv) o.shown?.(c.cv);
+      for (const k of [i + 1, i - 1]) if (k >= 0 && k < o.n) zoom(leaf(k));
+      for (const [k, l] of L2) if (Math.abs(k - i) > 1) {
+        l.el.remove();
+        if (l.cv) l.cv.width = 0;
+        L2.delete(k);
+      }
+      st.style.setProperty("--a", i / Math.max(1, o.n - 1));
+    }
+    function crisp() {
+      clearTimeout(sharp);
+      sharp = setTimeout(() => {
+        const l = L2.get(i);
+        if (l && z > l.q * 1.15) load3(l, Math.min(z, 4));
+      }, 220);
+    }
+    function run(l, a, b, done) {
+      const t0 = performance.now(), ms = still() ? 1 : Math.max(140, 460 * Math.abs(b - a));
+      const end = () => {
+        cancelAnimationFrame(an.r);
+        an = null;
+        pose(l, b);
+        done();
+      };
+      const f = (t) => {
+        const k = Math.min(1, (t - t0) / ms), e = k < 0.5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2;
+        pose(l, a + (b - a) * e);
+        if (k < 1) an.r = requestAnimationFrame(f);
+        else end();
+      };
+      an = { end, r: requestAnimationFrame(f) };
+    }
+    function begin(to) {
+      const nx = to > i, a = leaf(i), b = leaf(to), top = nx ? a : b;
+      if (z > 1) y = Math.max(0, (b.h * z - st.clientHeight) / 2);
+      zoom(b);
+      layer(top, nx ? b : a);
+      pose(top, nx ? 0 : 1);
+      return { to, nx, top };
+    }
+    function finish(t, p, ok) {
+      run(t.top, p, (t.nx ? 1 : 0) ^ !ok, () => {
+        if (ok) {
+          i = t.to;
+          o.turned(i);
+        }
+        show();
+      });
+    }
+    function go2(to) {
+      an?.end();
+      if (to === i) return;
+      if (to < 0 || to >= o.n) return o.end(to);
+      const t = begin(to);
+      finish(t, t.nx ? 0 : 1, true);
+    }
+    function bound() {
+      const l = leaf(i), mx = Math.max(0, (l.w * z - st.clientWidth) / 2), my = Math.max(0, (l.h * z - st.clientHeight) / 2);
+      x = clamp(x, -mx, mx);
+      y = clamp(y, -my, my);
+      if (z <= 1.02) z = 1, x = y = 0;
+    }
+    function setZ(nz2, cx, cy) {
+      const px = (cx - x) / z, py = (cy - y) / z;
+      z = clamp(nz2, 1, 5);
+      x = cx - px * z;
+      y = cy - py * z;
+    }
+    const rel = (e) => {
+      const r = st.getBoundingClientRect();
+      return [e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2];
+    };
+    const P = /* @__PURE__ */ new Map();
+    let g2 = null, last = null;
+    st.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button") || e.button > 0) return;
+      an?.end();
+      P.set(e.pointerId, rel(e));
+      try {
+        st.setPointerCapture(e.pointerId);
+      } catch {
+      }
+      if (P.size === 2) {
+        if (g2?.t) finish(g2.t, g2.p, false), an?.end();
+        const [a, b] = [...P.values()];
+        g2 = { pinch: 1, d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, m: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], z, x, y };
+      } else if (P.size === 1) g2 = { s: rel(e), at: performance.now(), x, y, z };
+    });
+    st.addEventListener("pointermove", (e) => {
+      if (!P.has(e.pointerId) || !g2) return;
+      P.set(e.pointerId, rel(e));
+      if (g2.pinch) {
+        if (P.size < 2) return;
+        const [a, b] = [...P.values()], d2 = Math.hypot(a[0] - b[0], a[1] - b[1]), mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+        z = clamp(g2.z * d2 / g2.d, 0.85, 5);
+        x = mx - (g2.m[0] - g2.x) / g2.z * z;
+        y = my - (g2.m[1] - g2.y) / g2.z * z;
+        return zoom(leaf(i));
+      }
+      const q = rel(e), dx = q[0] - g2.s[0], dy = q[1] - g2.s[1];
+      g2.dx = dx;
+      g2.mv = g2.mv || Math.hypot(dx, dy) > 9;
+      if (!g2.mv) return;
+      if (z > 1) {
+        x = g2.x + dx;
+        y = g2.y + dy;
+        const w = x;
+        bound();
+        g2.over = w - x;
+        return zoom(leaf(i));
+      }
+      if (!g2.t) {
+        if (g2.no || Math.abs(dy) > Math.abs(dx) * 1.3) return;
+        const to = i + (dx * s2 > 0 ? 1 : -1);
+        if (to < 0 || to >= o.n) {
+          g2.no = 1;
+          return;
+        }
+        g2.t = begin(to);
+        g2.b = dx;
+      }
+      const f = clamp(dx * s2 * (g2.t.nx ? 1 : -1) / (leaf(i).w * 0.92), 0, 1);
+      g2.f = f;
+      g2.p = g2.t.nx ? f : 1 - f;
+      if (!still()) pose(g2.t.top, g2.p);
+    });
+    const up = (e) => {
+      if (!P.delete(e.pointerId) || !g2) return;
+      const h = g2;
+      if (h.pinch) {
+        if (P.size) return;
+        g2 = null;
+        if (z < 1.02) z = 1;
+        bound();
+        for (const l of L2.values()) zoom(l);
+        return crisp();
+      }
+      g2 = null;
+      const ms = performance.now() - h.at;
+      if (e.type === "pointercancel") {
+        if (h.t) finish(h.t, h.p, false);
+        return;
+      }
+      if (h.t) return finish(h.t, h.p, h.f > 0.32 || h.f > 0.05 && ms < 320);
+      if (h.mv) {
+        for (const l of L2.values()) zoom(l);
+        if (z > 1 && Math.abs(h.over || 0) > 70) go2(i + (h.over * s2 > 0 ? 1 : -1));
+        return;
+      }
+      if (ms > 450) return;
+      const q = rel(e), dbl = last && performance.now() - last.at < 300 && Math.hypot(q[0] - last.q[0], q[1] - last.q[1]) < 40, side = Math.abs(q[0]) > st.clientWidth * 0.3;
+      if (side && !dbl) {
+        last = null;
+        return go2(i + (q[0] * s2 < 0 ? 1 : -1));
+      }
+      if (dbl) {
+        clearTimeout(tapT);
+        last = null;
+        if (z > 1) z = 1, x = y = 0;
+        else setZ(2.2, ...q);
+        bound();
+        for (const l of L2.values()) zoom(l);
+        return crisp();
+      }
+      last = { at: performance.now(), q };
+      tapT = setTimeout(() => o.tap(), 290);
+    };
+    st.addEventListener("pointerup", up);
+    st.addEventListener("pointercancel", up);
+    st.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      if (e.ctrlKey) {
+        setZ(z * Math.exp(-e.deltaY / 200), ...rel(e));
+      } else if (z > 1) {
+        x -= e.deltaX;
+        y -= e.deltaY;
+      } else return;
+      bound();
+      for (const l of L2.values()) zoom(l);
+      crisp();
+    }, { passive: false });
+    let rw = st.clientWidth, rh = st.clientHeight;
+    const ro = new ResizeObserver(() => {
+      if (Math.abs(st.clientWidth - rw) < 2 && Math.abs(st.clientHeight - rh) < 2) return;
+      rw = st.clientWidth;
+      rh = st.clientHeight;
+      if (!rw || !rh) return;
+      clearTimeout(ro.t);
+      ro.t = setTimeout(reset, 120);
+    });
+    ro.observe(st);
+    function reset() {
+      if (dead) return;
+      an?.end();
+      for (const l of L2.values()) {
+        l.el.remove();
+        if (l.cv) l.cv.width = 0;
+      }
+      L2.clear();
+      z = 1;
+      x = y = 0;
+      show();
+    }
+    st.classList.toggle("rtl", !!o.rtl);
+    show();
+    return { go: go2, reset, at: () => i, next: (d2) => go2(i + d2), refresh: () => L2.forEach(rib), destroy() {
+      dead = 1;
+      ro.disconnect();
+      clearTimeout(tapT);
+      clearTimeout(sharp);
+      if (an) cancelAnimationFrame(an.r);
+      L2.forEach((l) => {
+        if (l.cv && l.k !== i) l.cv.width = 0;
+      });
+      L2.clear();
+    } };
   }
 
   // src/app.js
@@ -25101,7 +25464,7 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
   var today2 = () => dkey2(/* @__PURE__ */ new Date());
   var now = () => hebNow(sets2());
   var pday = () => parshaDay(sets2());
-  var ic = { cpy: "M9 9h11v11H9zM5 15H4V4h11v1", sun: "M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1", books: "M4 4h4v16H4zM8 4h4v16H8zM13 5l4-1 4 15-4 1z", scroll: "M5 3v18M19 3v18M5 6h14v12H5M3 3h4M17 3h4M3 21h4M17 21h4M9 10h6M9 14h6", cal: "M3 5h18v16H3zM3 10h18M8 2v5M16 2v5", sum: "M4 20V10M10 20V4M16 20v-7M22 20H2", mic: "M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3M5 11a7 7 0 0 0 14 0M12 18v4", gear: "M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6M4 12h2M18 12h2M12 4v2M12 18v2M6.5 6.5l1.4 1.4M16.1 16.1l1.4 1.4M6.5 17.5l1.4-1.4M16.1 7.9l1.4-1.4", mark: "M6 3h12v18l-6-4-6 4z", x: "M5 5l14 14M19 5L5 19", ok: "M4 12l5 5L20 6", back: "M9 5l7 7-7 7", fwd: "M15 5l-7 7 7 7", plus: "M12 4v16M4 12h16", play: "M7 4l13 8-13 8z" };
+  var ic = { grid: "M4 4h6v7H4zM14 4h6v7h-6zM4 14h6v6H4zM14 14h6v6h-6z", cpy: "M9 9h11v11H9zM5 15H4V4h11v1", sun: "M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1", books: "M4 4h4v16H4zM8 4h4v16H8zM13 5l4-1 4 15-4 1z", scroll: "M5 3v18M19 3v18M5 6h14v12H5M3 3h4M17 3h4M3 21h4M17 21h4M9 10h6M9 14h6", cal: "M3 5h18v16H3zM3 10h18M8 2v5M16 2v5", sum: "M4 20V10M10 20V4M16 20v-7M22 20H2", mic: "M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3M5 11a7 7 0 0 0 14 0M12 18v4", gear: "M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6M4 12h2M18 12h2M12 4v2M12 18v2M6.5 6.5l1.4 1.4M16.1 16.1l1.4 1.4M6.5 17.5l1.4-1.4M16.1 7.9l1.4-1.4", mark: "M6 3h12v18l-6-4-6 4z", x: "M5 5l14 14M19 5L5 19", ok: "M4 12l5 5L20 6", back: "M9 5l7 7-7 7", fwd: "M15 5l-7 7 7 7", plus: "M12 4v16M4 12h16", play: "M7 4l13 8-13 8z" };
   var I = (n, f) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"${f ? ' style="fill:currentColor"' : ""}><path d="${ic[n]}"/></svg>`;
   var btn = (a, l, c = "", x = "") => `<button type="button" class="${c}" data-a="${a}" ${x}>${l}</button>`;
   var tab = "today";
@@ -25689,7 +26052,7 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
       let o;
       for (let r = 0; r < 3; r++) {
         live2(r ? "חושב על מה שקראתי…" : "חושב…");
-        o = await ask({ hist: chat.filter((m) => m.t).map((m) => m.me ? m : { ...m, t: hideP(m.t) }), ctx: aiCtx(), mem: mem().map((x) => x.t), src, last: r === 2, img: view?.k === "pdf" && pEl && pKey.startsWith([get2("books", view.b)?.pdf, view.i, ""].join("|")) ? shot(pEl) : "" });
+        o = await ask({ hist: chat.filter((m) => m.t).map((m) => m.me ? m : { ...m, t: hideP(m.t) }), ctx: aiCtx(), mem: mem().map((x) => x.t), src, last: r === 2, img: view?.k === "pdf" && pEl?.width && pI === view.i ? shot(pEl) : "" });
         if (me !== aiN) return;
         const rd2 = o.read.filter((x) => !src.some((y) => y.q === x));
         if (!rd2.length || r === 2) break;
@@ -25724,13 +26087,13 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
     A[k]?.({});
   };
   function brief() {
-    const d2 = /* @__PURE__ */ new Date(), hr = d2.getHours(), p = currentParsha(pday()), lg = dayLogs(dayOf()), m = lg.reduce((n, l) => n + (l.m || 0), 0), nx = ahead()[0], z = nextZ(zmanim(sets2(), d2)), lf = leftTxt(p), bk = all2("books").filter((b) => !b.fin).sort((a, b) => (b.u || 0) - (a.u || 0))[0], u = bk && unit(bk, bk.pos || 0), df = daily("dafyomi", now().h);
+    const d2 = /* @__PURE__ */ new Date(), hr = d2.getHours(), p = currentParsha(pday()), lg = dayLogs(dayOf()), m = lg.reduce((n, l) => n + (l.m || 0), 0), nx = ahead()[0], z = nextZ(zmanim(sets2(), d2)), lf = leftTxt(p), bk2 = all2("books").filter((b) => !b.fin).sort((a, b) => (b.u || 0) - (a.u || 0))[0], u = bk2 && unit(bk2, bk2.pos || 0), df = daily("dafyomi", now().h);
     const L2 = [(hr < 5 ? "לילה טוב" : hr < 12 ? "בוקר טוב" : hr < 17 ? "צהריים טובים" : hr < 21 ? "ערב טוב" : "לילה טוב") + ".", lg.length ? `היום נרשמו ${lg.length === 1 ? "לימוד אחד" : lg.length + " לימודים"}${m ? ", " + dur(m) : ""}.` : "היום עוד לא נרשם לימוד.", nx ? `הבא בתור: ${nx.t} ב־${hhmm2(new Date(nx.s))}.` : z ? `${z.n} ב־${hhmm2(z.t)}.` : "", lf ? `בפרשת ${p.he} נשאר: ${lf}.` : `פרשת ${p.he} הושלמה.`];
-    return { t: L2.filter(Boolean).join(" "), br: 1, o: [u ? { l: `להמשיך ב${bk.he}, ${u.name}`, f: () => {
+    return { t: L2.filter(Boolean).join(" "), br: 1, o: [u ? { l: `להמשיך ב${bk2.he}, ${u.name}`, f: () => {
       sheet = null;
       drawSheet();
       scrollTo(0, 0);
-      openUnit(bk, bk.pos || 0);
+      openUnit(bk2, bk2.pos || 0);
     } } : 0, lf ? { l: "להמשיך שניים מקרא", f: () => A.smtread({ p: p.id }) } : 0, df ? { l: "הדף היומי: " + df.t, f: () => openSrc({ ref: df.ref, title: "הדף היומי: " + df.t, with: ["stz"] }) } : 0, key() ? { l: "מה כדאי ללמוד עכשיו?", k: 1, f: () => say("מה כדאי לי ללמוד עכשיו, לפי הזמן שיש לי?") } : 0].filter(Boolean) };
   }
   var chSave = () => {
@@ -25929,7 +26292,7 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
   var shCall = () => `<h2>${esc2(sheet.t)}</h2><p>השיחה נפתחת בחלון קטן מעל האפליקציה, ואפשר לעבור בין הספרים בזמן שמדברים.</p><label for="cme">השם שלך, כפי שהשותפים יראו</label><input id="cme" maxlength="40" value="${esc2(sets2().me || "")}"><div class="row">${btn("callv", "קול ותמונה", "pri")}${btn("calla", "קול בלבד", "sec")}</div>${sheet.g ? "" : `<h3>להזמין לשיחה</h3><div class="row">${(chav(sheet.id)?.people || []).filter((p) => p.t).map((p) => `<a class="btn sec" target="_blank" rel="noopener" href="https://wa.me/${wa(p.t)}?text=${encodeURIComponent(hi1({ people: [p] }) + "נלמד הפעם מרחוק, בשיחה. נכנסים כאן: " + callLink(sheet.id))}">וואטסאפ ל${esc2(p.n)}</a>`).join("")}${btn("calls", "שליחת קישור", "lnk")}</div>`}<p class="mut">כל מי שיש לו הקישור יכול להיכנס. עד 8 משתתפים, ובתמונה מומלץ עד 4. השיחה עוברת ישירות בין המכשירים. ברשתות מסוננות היא עלולה לא להתחבר.</p>`;
   function vBooks() {
     const bs = all2("books").sort((a, b) => (a.fin ? 1 : 0) - (b.fin ? 1 : 0) || a.he.localeCompare(b.he, "he")), ms = all2("marks").sort((a, b) => b.at - a.at).filter((m) => !filt || m.c === filt);
-    return `<header class="bar"><h1>הספרים שלי</h1>${btn("add", I("plus") + "הוספת ספר", "pri")}</header><section>${bs.length ? `<div class="shelf">${bs.map((b) => btn("book", `<span class="cov" style="background:${colOf(b.he)}"><b>${esc2(b.he)}</b><i>${pct(b)}%</i></span><small>${Object.keys(b.done).length} מתוך ${total(b)}</small>`, "vol", `data-id="${b.id}"`)).join("")}</div>` : `<div class="empty"><p>המדף ריק. מחפשים ספר לפי שם, והחלוקה לדפים, פרקים או סימנים נטענת לבד מספריא.</p>${btn("add", "חיפוש ספר", "pri")}</div>`}</section>
+    return `<header class="bar"><h1>הספרים שלי</h1>${btn("add", I("plus") + "הוספת ספר", "pri")}</header><section>${bs.length ? `<div class="shelf">${bs.map((b) => btn("book", `<span class="cov${COV[b.pdf] ? " pc" : ""}" ${b.pdf ? `data-p="${b.pdf}"` : ""} style="background-color:${colOf(b.he)}${COV[b.pdf] ? `;background-image:url(${COV[b.pdf]})` : ""}"><b>${esc2(b.he)}</b><i>${pct(b)}%</i></span><small>${Object.keys(b.done).length} מתוך ${total(b)}</small>`, "vol", `data-id="${b.id}"`)).join("")}</div>` : `<div class="empty"><p>המדף ריק. מחפשים ספר לפי שם, והחלוקה לדפים, פרקים או סימנים נטענת לבד מספריא.</p>${btn("add", "חיפוש ספר", "pri")}</div>`}</section>
   <section><div class="hd"><h2>סימניות</h2></div><div class="chips">${[["", "הכול"], ...MC].map(([c, n]) => btn("filt", (c ? `<i class="dot" style="background:${c}"></i>` : "") + n, "chip" + (filt === c ? " on" : ""), `data-c="${c}"`)).join("")}</div>${ms.length ? `<ul class="list">${ms.map((m) => `<li>${btn("read", `${`<i class="rib" style="background:${m.c}"></i>`}<span><b>${esc2(m.t)}</b><small>${esc2(m.note || hebDate(new HD(new Date(m.at))))}</small></span>`, "bk", `data-r="${esc2(m.r)}" data-n="${esc2(m.t)}" data-b="${m.b || ""}" data-i="${m.i ?? ""}" data-g="${m.g ?? ""}"`)}${btn("mkdel", I("x"), "ico", `data-id="${m.id}" aria-label="מחיקת סימנייה"`)}</li>`).join("")}</ul>` : `<p class="mut">${filt ? "אין סימניות בצבע הזה." : "סימנייה מוסיפים מתוך הלימוד, ליד כל קטע."}</p>`}</section>`;
   }
   var MC = [["#b3202f", "המשך"], ["#1c6a8c", "לחזרה"], ["#b98212", "לעיון"], ["#3f6b3a", "הלכה למעשה"]];
@@ -25956,10 +26319,10 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
   function vSmt() {
     const h = pday(), y = cycleYear2(h), c = cycle(y), cur2 = currentParsha(pday()), bh = behind(pday()), s2 = sets2(), dn = c.filter((p) => smtOf(p).length === 7).length, end = c[c.length - 1];
     const nxt = c[c.indexOf(cur2) + 1];
-    let bk = "";
+    let bk2 = "";
     const row = (p) => {
       const a = smtOf(p).length, late = bh.includes(p), wk = late && h.abs() - p.abs <= 4;
-      const b = BOOK_HE[aliyot(p.names)[0].k], hd = b !== bk ? `<li class="sep">${bk = b}</li>` : "";
+      const b = BOOK_HE[aliyot(p.names)[0].k], hd = b !== bk2 ? `<li class="sep">${bk2 = b}</li>` : "";
       const lk = p.abs > cur2.abs, any = partsOf(p).some((x) => x.length);
       return hd + `<li class="${p === cur2 ? "now" : lk ? "lk" : ""}">${lk && !any ? '<span class="nock"></span>' : btn("par", a === 7 ? I("ok") : partsOf(p).some((x) => x.length) ? b3(partsOf(p)) : "", "ck" + (a === 7 ? " on" : ""), `data-p="${p.id}" aria-label="סימון פרשת ${esc2(p.he)}"`)}<div><b>${esc2(p.he)}</b><small>${p === end ? "שמחת תורה" : esc2(hebDate(new HD(p.abs)).replace(/ \S+$/, ""))}${p === cur2 ? " · השבוע" : wk ? " · יש אומרים עד רביעי בשבת" : late ? " · להשלמה" : ""}</small>${a < 7 && partsOf(p).some((x) => x.length) ? `<small>נשאר: ${leftTxt(p)}</small>` : ""}</div>${lk ? p === nxt ? `<small class="opn">תיפתח ${opensTxt(p)}</small>` : "" : btn("smtread", "פתיחה", p === cur2 || late ? "sec" : "lnk", `data-p="${p.id}"`)}</li>`;
     };
@@ -26015,7 +26378,7 @@ Deuteronomy 34:5|ויעל משה כאשר ציוהו|2
   var whereBtn = (c, k) => c.w === "meet" ? (HOSTED ? "" : btn("cstart", "שיחה באפליקציה", k, `data-id="${c.id}"`)) + (okUrl(c.l) ? `<a class="btn sec" target="_blank" rel="noopener" href="${esc2(okUrl(c.l))}">כניסה לפגישה</a>` : "") : c.w === "phys" && c.l ? `<a class="btn ${k}" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(c.l)}">ניווט</a>` : "";
   var topics = (c) => `<ul class="list">${c.topics.map((t, i) => {
     const o = topicAt(t);
-    return `<li><i class="spine" style="background:${colOf(t.he)}"></i><div><b>${esc2(t.he)}</b><small>ממשיכים מ${esc2(o.txt === "הושלם" ? "התחלה: הספר הושלם" : ": " + o.txt)}</small></div>${o.u?.ref ? btn("cread", "פתיחה", "sec", `data-id="${c.id}" data-t="${i}"`) : ""}</li>`;
+    return `<li><i class="spine" style="background:${colOf(t.he)}"></i><div><b>${esc2(t.he)}</b><small>ממשיכים מ${esc2(o.txt === "הושלם" ? "התחלה: הספר הושלם" : ": " + o.txt)}</small></div>${o.u?.ref || o.u && get2("books", t.b)?.pdf ? btn("cread", "פתיחה", "sec", `data-id="${c.id}" data-t="${i}"`) : ""}</li>`;
   }).join("") || '<li class="mut">עוד לא נבחר מה לומדים</li>'}</ul>`;
   var whenTxt = (c) => {
     const x = nextOf(c);
@@ -26173,9 +26536,9 @@ ${invLink(n)}`;
       const p = chavs().flatMap((c2) => c2.people).find((p3) => eq(p3, n));
       return p ? { ...p } : { n };
     }), old = o.who.length && !o.days.length && hit.find((c2) => c2.people.length === o.who.length), tp = [];
-    let bk = all2("books").filter((b) => (" " + norm(t) + " ").includes(norm(b.he))).sort((a, b) => b.he.length - a.he.length)[0];
-    const cat = !bk && o.on ? CATALOG.find((x) => norm(x.he) === norm(o.on)) : null;
-    if (bk) tp.push({ b: bk.id, he: bk.he, pos: bk.pos || 0, note: "" });
+    let bk2 = all2("books").filter((b) => (" " + norm(t) + " ").includes(norm(b.he))).sort((a, b) => b.he.length - a.he.length)[0];
+    const cat = !bk2 && o.on ? CATALOG.find((x) => norm(x.he) === norm(o.on)) : null;
+    if (bk2) tp.push({ b: bk2.id, he: bk2.he, pos: bk2.pos || 0, note: "" });
     const c = { id: "chav_" + uid(), people: ppl, days: o.days, f: at ? hhmm2(new Date(at)) : "17:00", m: o.m, w: o.w, l: o.w === "phys" ? o.l : "", topics: tp, once: at && !o.days.length ? [at] : [] }, edit = () => open2("cedit", { c });
     if (!o.who.length) {
       bot("עם מי לקבוע?", [{ l: "מילוי הפרטים", f: edit }]);
@@ -26531,7 +26894,8 @@ ${invLink(n)}`;
       $("[data-f=pdf] .pri").textContent = "שומר…";
       const id2 = uid() + uid();
       try {
-        await save(id2, s2.f);
+        await save(id2, s2.f, s2.c);
+        COV[id2] = s2.c || null;
       } catch (e) {
         s2.sv = 0;
         s2.er = e.message;
@@ -26665,35 +27029,193 @@ ${invLink(n)}`;
     render(1);
     if (o.g) document.getElementById("g" + o.g)?.scrollIntoView({ block: "center" });
   }
-  var pz = 1;
   var pEl = null;
-  var pKey = "";
+  var pI = -1;
+  var bk = null;
+  var bkOn = 0;
+  var bkT = 0;
+  var bkS = 0;
+  var lock = null;
+  var COV = {};
+  var bkRtl = (b) => /[א-ת]/.test(b.he) || !/[a-z]/i.test(b.he);
+  var bkMark = (b, i) => all2("marks").filter((m) => m.b === b.id && +m.i === i).sort((x, y) => y.at - x.at)[0];
+  var tone = () => sets2().pbg || (sets2().pinv ? "d" : "s");
+  var bkPos = (b, i) => `עמוד ${i + 1} מתוך ${total(b)}`;
   function vPdf(v) {
     const b = get2("books", v.b);
-    return `<header class="bar">${btn("close", I("back"), "ico", 'aria-label="חזרה"')}<h1>${esc2(v.n)}</h1>${btn("pz", "−", "ico", 'data-d="-1" aria-label="הקטנה"')}${btn("pz", "+", "ico", 'data-d="1" aria-label="הגדלה"')}</header><section class="rd"><div id="pdfp" class="pdfp${sets2().pinv ? " inv" : ""}"></div><div class="pb2">${btn("pmk", I("mark") + "סימנייה", "lnk")}${btn("tog", sets2().pinv ? "רקע בהיר" : "רקע כהה", "lnk", 'data-k="pinv"')}${key() ? btn("aiex", "הסבר לי", "lnk") : ""}</div>${footRow(b, v)}</section>`;
+    return `<div id="bkr" data-b="${b.id}" class="bkr"><header class="bar">${btn("close", I("back"), "ico", 'aria-label="חזרה"')}<h1>${esc2(b.he)}<small id="bkn"></small></h1>${btn("bkopt", I("sun"), "ico", 'aria-label="תצוגה"')}</header><div id="pdfp" class="stage"><p class="load">פותח את הספר…</p></div>
+  <footer class="bkf"><div id="bkp" hidden><img alt=""><b></b></div><div class="bks"><span id="bkl"></span><input id="bkr1" type="range" min="0" max="${total(b) - 1}" value="${v.i}" dir="${bkRtl(b) ? "rtl" : "ltr"}" aria-label="מעבר לעמוד"><span id="bkc"></span></div><div class="bkb">${btn("bkall", I("grid") + "<span>עמודים</span>")}${btn("bkmk", I("mark") + "<span>סימנייה</span>", "", 'id="bkm"')}${btn(v.ch ? "cdone" : "bkdn", I("ok") + `<span>${v.ch ? "למדנו" : "נלמד"}</span>`, "", 'id="bkd"')}${btn(key() ? "aiex" : "chat", I("mic") + `<span>${key() ? "הסבר לי" : "עוזר"}</span>`)}</div></footer></div>`;
   }
-  async function drawPdf(force) {
-    const v = view, box = $("#pdfp"), b = get2("books", v.b);
-    if (!box || !b) return;
-    const key2 = [b.pdf, v.i, pz, innerWidth].join("|");
-    if (pEl && pKey === key2 && !force) return box.replaceChildren(pEl);
-    box.innerHTML = '<p class="load">פותח את העמוד…</p>';
+  function bkUpd() {
+    const b = get2("books", view?.b), e = $("#bkr");
+    if (!b || !e) return;
+    const i = view.i, m = bkMark(b, i), on3 = !!b.done[i];
+    e.dataset.tone = tone();
+    e.classList.toggle("im", !!bkOn);
+    $("#bkn").textContent = unit(b, i).name;
+    $("#bkl").textContent = bkPos(b, i);
+    $("#bkc").textContent = `נלמדו ${pct(b)}%`;
+    $("#bkr1").value = i;
+    $("#bkm").className = m ? "on" : "";
+    $("#bkm").setAttribute("aria-pressed", !!m);
+    $("#bkm").style.color = m ? m.c : "";
+    if (!view.ch) {
+      $("#bkd").className = on3 ? "on" : "";
+      $("#bkd").setAttribute("aria-pressed", on3);
+    }
+    bk?.refresh();
+  }
+  function bkTo(i) {
+    const b = get2("books", view.b), was = view.i, u = unit(b, i);
+    if (!view.ch && sets2().pauto && i === was + 1 && !b.done[was] && Date.now() - bkT > 8e3) markUnits(b, [was]);
+    view = { ...view, i, n: b.he + ", " + u.name };
+    bkT = Date.now();
+    if (!view.ch) put2("books", { ...get2("books", b.id), pos: i });
+    navLater();
+    bkUpd();
+  }
+  var bkStop = () => {
+    bk?.destroy();
+    bk = null;
+    bkOn = 0;
+    pEl = null;
+    clearTimeout(bkS);
+    lock?.release?.().catch(() => {
+    });
+    lock = null;
+  };
+  async function bkWake() {
+    try {
+      if (view?.k === "pdf" && !lock && document.visibilityState === "visible") {
+        const l = await navigator.wakeLock.request("screen");
+        if (view?.k !== "pdf" || lock) return l.release();
+        lock = l;
+        l.addEventListener("release", () => {
+          if (lock === l) lock = null;
+        });
+      }
+    } catch {
+    }
+  }
+  document.addEventListener("visibilitychange", () => bkWake());
+  async function drawPdf() {
+    const st = $("#pdfp"), v = view, b = get2("books", v.b);
+    if (!st || !b) return;
+    bkStop();
+    bkUpd();
+    bkT = Date.now();
+    const here = () => $("#pdfp") === st;
     try {
       const d2 = await doc(b.pdf);
-      if (view !== v && !(view?.k === "pdf" && view.b === v.b && view.i === v.i)) return;
-      const bx = $("#pdfp");
-      if (!d2) return bx.innerHTML = `<div class="empty"><p>הקובץ של הספר לא נמצא במכשיר הזה. הקובץ נשמר רק במכשיר שבו הוא הועלה.</p>${btn("pdfre", "בחירת הקובץ", "pri", `data-id="${b.id}"`)}</div>`;
-      const cv3 = document.createElement("canvas");
-      cv3.setAttribute("role", "img");
-      cv3.setAttribute("aria-label", v.n);
-      if (!await draw(d2, v.i + (b.off || 1), cv3, Math.round((bx.clientWidth || 340) * pz))) return;
-      pEl = cv3;
-      pKey = key2;
-      const n = $("#pdfp");
-      if (n && view?.k === "pdf" && view.i === v.i) n.replaceChildren(cv3);
+      if (!here()) return;
+      if (!d2) return st.innerHTML = `<div class="empty"><p>הקובץ של הספר לא נמצא במכשיר הזה. הקובץ נשמר רק במכשיר שבו הוא הועלה.</p>${btn("pdfre", "בחירת הקובץ", "pri", `data-id="${b.id}"`)}</div>`;
+      st.innerHTML = '<i class="stk a"></i><i class="stk z"></i>';
+      bk = reader(st, {
+        i: view.i,
+        n: total(b),
+        rtl: bkRtl(b),
+        page: (i, W2, H2, q) => page(d2, i + (b.off || 1), W2, H2, q),
+        ribbon: (i) => bkMark(b, i)?.c || "",
+        shown: (c) => {
+          pEl = c;
+          pI = view?.i;
+        },
+        turned: bkTo,
+        tap: () => {
+          bkOn = bkOn ? 0 : 1;
+          bkUpd();
+        },
+        end: (to) => toast(to < 0 ? "זה העמוד הראשון" : "זה העמוד האחרון"),
+        fail: bkFail
+      });
+      bkUpd();
+      bkWake();
+      if (!localStorage.getItem("sl-bkh")) {
+        localStorage.setItem("sl-bkh", "1");
+        toast("מחליקים כדי להפוך דף. נגיעה באמצע מסתירה את הכפתורים, ונגיעה כפולה מגדילה.");
+      }
     } catch (e) {
-      const n = $("#pdfp");
-      if (n) n.innerHTML = `<div class="empty"><p>${esc2(e.message?.match(/[א-ת]/) ? e.message : "העמוד לא נפתח.")}</p>${btn("pdfagain", "לנסות שוב", "sec")}</div>`;
+      if (here()) bkFail(e);
+    }
+  }
+  function bkFail(e) {
+    const n = $("#pdfp");
+    bkStop();
+    if (n) n.innerHTML = `<div class="empty"><p>${esc2(e.message?.match(/[א-ת]/) ? e.message : "העמוד לא נפתח.")}</p>${btn("pdfagain", "לנסות שוב", "sec")}</div>`;
+  }
+  function bkSlide(i, end) {
+    const b = get2("books", view.b), e = $("#bkp");
+    if (!e) return;
+    clearTimeout(bkS);
+    if (end) {
+      e.hidden = true;
+      return bk?.go(i);
+    }
+    if (!bk) return;
+    e.hidden = false;
+    e.dataset.i = i;
+    e.querySelector("b").textContent = unit(b, i).name;
+    $("#bkl").textContent = bkPos(b, i);
+    bkS = setTimeout(async () => {
+      try {
+        const d2 = await doc(b.pdf), u = await thumb(d2, i + (b.off || 1));
+        if (e.dataset.i === String(i)) e.querySelector("img").src = u;
+      } catch {
+      }
+    }, 70);
+  }
+  document.addEventListener("input", (e) => {
+    if (e.target.id === "bkr1") bkSlide(+e.target.value);
+  });
+  document.addEventListener("change", (e) => {
+    if (e.target.id === "bkr1") bkSlide(+e.target.value, 1);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (view?.k !== "pdf" || !bk || sheet || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+    const s2 = bkRtl(get2("books", view.b)) ? 1 : -1, d2 = { ArrowLeft: s2, ArrowRight: -s2, PageDown: 1, PageUp: -1 }[e.key];
+    if (d2) {
+      e.preventDefault();
+      bk.next(d2);
+    }
+  });
+  function shBk() {
+    const s2 = sheet, b = get2("books", s2.b), ms = all2("marks").filter((m) => m.b === b.id).sort((x, y) => x.i - y.i), T = [["p", "עמודים"], ["m", "סימניות"], ...s2.toc?.length ? [["t", "תוכן"]] : []];
+    return `<h2>${esc2(b.he)}</h2><div class="seg" style="grid-template-columns:repeat(${T.length},1fr)">${T.map(([k, n]) => btn("bktab", n, s2.t === k ? "on" : "", `data-t="${k}" aria-pressed="${s2.t === k}"`)).join("")}</div>` + (s2.t === "m" ? ms.length ? `<ul class="list">${ms.map((m) => `<li>${btn("bkgo", `<i class="rib" style="background:${m.c}"></i><span><b>${esc2(unit(b, +m.i).name)}</b><small>${esc2(m.note || hebDate(new HD(new Date(m.at))))}</small></span>`, "bk", `data-i="${m.i}"`)}${btn("bmk", I("gear"), "ico", `data-id="${m.id}" aria-label="עריכת הסימנייה"`)}</li>`).join("")}</ul>` : '<p class="mut">עוד אין סימניות בספר הזה.</p>' : s2.t === "t" ? `<ul class="list">${s2.toc.map(([n, i, k]) => `<li>${btn("bkgo", `<span style="padding-inline-start:${k * 16}px"><b>${esc2(n)}</b></span><small>${esc2(gem2(i + 1))}</small>`, "bk", `data-i="${i}"`)}</li>`).join("")}</ul>` : `<div class="thg" dir="${bkRtl(b) ? "rtl" : "ltr"}">${[...Array(total(b))].map((_, i) => {
+      const m = ms.find((x) => +x.i === i);
+      return btn("bkgo", `<span class="thb">${m ? `<i class="rib" style="background:${m.c}"></i>` : ""}${b.done[i] ? `<u>${I("ok")}</u>` : ""}</span>${esc2(gem2(unit(b, i).n))}`, i === s2.i ? "cur" : "", `data-i="${i}" aria-label="${esc2(unit(b, i).name)}${b.done[i] ? ", נלמד" : ""}"`);
+    }).join("")}</div>`);
+  }
+  async function bkThumbs() {
+    const s2 = sheet, b = get2("books", s2.b), g2 = $(".thg");
+    if (!g2) return;
+    g2.querySelector(".cur")?.scrollIntoView({ block: "center" });
+    const d2 = await doc(b.pdf).catch(() => null);
+    if (!d2 || !g2.isConnected) return;
+    const io = new IntersectionObserver((l) => {
+      if (!g2.isConnected) return io.disconnect();
+      for (const x of l) if (x.isIntersecting) {
+        const e = x.target;
+        io.unobserve(e);
+        thumb(d2, +e.dataset.i + (b.off || 1)).then((u) => {
+          if (e.isConnected) e.querySelector(".thb").style.backgroundImage = `url(${u})`;
+        }).catch(() => {
+        });
+      }
+    }, { root: $(".sh"), rootMargin: "200px" });
+    g2.querySelectorAll("button").forEach((e) => io.observe(e));
+  }
+  var shBkOpt = () => `<h2>תצוגת הספר</h2><div class="tns">${[["w", "לבן"], ["s", "קלף"], ["d", "לילה"]].map(([k, n]) => btn("bktone", `<i class="tn ${k}">אבג</i>${n}`, tone() === k ? "on" : "", `data-c="${k}" aria-pressed="${tone() === k}"`)).join("")}</div><label class="cb wide"><input type="checkbox" data-sw="pauto" ${sets2().pauto ? "checked" : ""}>לסמן עמוד כנלמד כשעוברים לעמוד הבא</label><p class="mut">הסימון נעשה רק אם העמוד היה פתוח לפחות 8 שניות.</p>`;
+  async function covers() {
+    for (const e of document.querySelectorAll(".cov[data-p]")) {
+      const id2 = e.dataset.p;
+      if (COV[id2] == null) {
+        COV[id2] = "";
+        COV[id2] = await cover(id2).catch(() => "");
+      }
+      if (COV[id2] && e.isConnected && !e.classList.contains("pc")) {
+        e.classList.add("pc");
+        e.style.backgroundImage = `url(${COV[id2]})`;
+      }
     }
   }
   async function pdfPick(f) {
@@ -26714,6 +27236,7 @@ ${invLink(n)}`;
       s2.n = d2.numPages;
       const nm = f.name.replace(/\.pdf$/i, "").replace(/[_]+/g, " ").trim();
       s2.he = /[א-ת]/.test(nm) ? nm : /[א-ת]/.test(t) ? t.trim() : nm;
+      s2.c = await front(d2);
       d2.destroy();
     } catch (e) {
       s2.er = e.message;
@@ -26723,7 +27246,7 @@ ${invLink(n)}`;
   }
   var shPdf = () => {
     const s2 = sheet, re = s2.re && get2("books", s2.re);
-    return `<h2>${re ? "בחירת הקובץ של " + esc2(re.he) : "הוספת ספר מקובץ PDF"}</h2>${s2.f && !re ? `<form data-f="pdf"><label for="pn">שם הספר</label><input id="pn" required maxlength="80" value="${esc2(s2.he)}"><label for="po">באיזה עמוד בקובץ מתחיל עמוד א׳ של הספר?</label><input id="po" type="number" inputmode="numeric" min="1" max="${s2.n}" value="1"><p class="mut">בקובץ ${s2.n === 1 ? "עמוד אחד" : s2.n + " עמודים"}. אם יש בהתחלה שער והקדמה, כותבים כאן את מספר העמוד שאחריהם. אפשר להשאיר 1.</p><button class="pri">${s2.sv ? "שומר…" : "הוספה למדף"}</button></form>` : `<label class="btn pri big pfl">${s2.bz ? "קורא את הקובץ…" : "בחירת קובץ מהטלפון"}<input id="pf" type="file" accept="application/pdf,.pdf" ${s2.bz ? "disabled" : ""}></label>`}${s2.er ? `<p class="wer" role="alert">${esc2(s2.er)}</p>` : ""}<p class="mut">הקובץ נשמר רק במכשיר הזה, ולא נשלח לאף אחד. ההתקדמות והסימניות נשמרות עם שאר הלימוד. במכשיר אחר בוחרים את הקובץ פעם נוספת.</p>`;
+    return `<h2>${re ? "בחירת הקובץ של " + esc2(re.he) : "הוספת ספר מקובץ PDF"}</h2>${s2.f && !re ? `<form data-f="pdf">${s2.c ? `<img class="pcv" src="${s2.c}" alt="העמוד הראשון בקובץ">` : ""}<label for="pn">שם הספר</label><input id="pn" required maxlength="80" value="${esc2(s2.he)}"><label for="po">באיזה עמוד בקובץ מתחיל עמוד א׳ של הספר?</label><input id="po" type="number" inputmode="numeric" min="1" max="${s2.n}" value="1"><p class="mut">בקובץ ${s2.n === 1 ? "עמוד אחד" : s2.n + " עמודים"}. אם יש בהתחלה שער והקדמה, כותבים כאן את מספר העמוד שאחריהם. אפשר להשאיר 1.</p><button class="pri">${s2.sv ? "שומר…" : "הוספה למדף"}</button></form>` : `<label class="btn pri big pfl">${s2.bz ? "קורא את הקובץ…" : "בחירת קובץ מהטלפון"}<input id="pf" type="file" accept="application/pdf,.pdf" ${s2.bz ? "disabled" : ""}></label>`}${s2.er ? `<p class="wer" role="alert">${esc2(s2.er)}</p>` : ""}<p class="mut">הקובץ נשמר רק במכשיר הזה, ולא נשלח לאף אחד. ההתקדמות והסימניות נשמרות עם שאר הלימוד. במכשיר אחר בוחרים את הקובץ פעם נוספת.</p>`;
   };
   var pdfName = (b, i) => b.he + ", " + unit(b, i).name;
   function openUnit(b, i, g2) {
@@ -26839,11 +27362,11 @@ ${invLink(n)}`;
     if (!v.tx) return;
     const L2 = layers(v.tx).filter((l) => lay()[l[2]]), sec = v.tx.ref.match(/ (\d+[ab]?(?::\d+)*(?:-[\d:ab]+)?)$/)?.[1];
     if (!sec) return;
-    for (const [bk, , k] of L2) {
-      const key2 = "L" + bk + sec;
+    for (const [bk2, , k] of L2) {
+      const key2 = "L" + bk2 + sec;
       if (cache[key2]) continue;
       try {
-        const t = await text(bk + " " + sec, 1), m = {};
+        const t = await text(bk2 + " " + sec, 1), m = {};
         for (const x of flatText(t, 1)) {
           const q = x.p.split("_").slice(0, v.tx.depth).join("_");
           m[q] = (m[q] ? m[q] + "\n" : "") + x.s;
@@ -26855,7 +27378,7 @@ ${invLink(n)}`;
       if (view?.ref === v.ref) render(1);
     }
   }
-  var layOf = (v, bk) => cache["L" + bk + v.tx.ref.match(/ (\d+[ab]?(?::\d+)*(?:-[\d:ab]+)?)$/)?.[1]];
+  var layOf = (v, bk2) => cache["L" + bk2 + v.tx.ref.match(/ (\d+[ab]?(?::\d+)*(?:-[\d:ab]+)?)$/)?.[1]];
   var footRow = (b, v) => {
     const on3 = b && b.done[v.i];
     return `${b && v.ch ? `<div class="row end">${btn("cdone", "למדנו, להמשיך", "pri")}${v.i > 0 ? btn("cread", "הקודם", "sec", `data-id="${v.ch}" data-t="${v.ti}" data-i="${v.i - 1}"`) : ""}${v.i < total(b) - 1 ? btn("cread", "הבא", "sec", `data-id="${v.ch}" data-t="${v.ti}" data-i="${v.i + 1}"`) : ""}${btn("chav", "לחברותא", "lnk", `data-id="${v.ch}"`)}</div>` : b ? `<div class="row end">${btn("udone", on3 ? I("ok") + "נלמד. להמשך" : "סיימתי, להמשיך", "pri")}${v.i > 0 ? btn("bread", "הקודם", "sec", `data-id="${b.id}" data-i="${v.i - 1}"`) : ""}${v.i < total(b) - 1 ? btn("bread", "הבא", "sec", `data-id="${b.id}" data-i="${v.i + 1}"`) : ""}</div>` : ""}`;
@@ -27035,6 +27558,8 @@ ${dur(s2.m)}, ${dayT(s2.days)}
   var opt = (v, l, s2) => `<option value="${esc2(v)}"${String(v) === String(s2) ? " selected" : ""}>${esc2(l)}</option>`;
   var SH3 = {
     pdf: shPdf,
+    bk: shBk,
+    bkopt: shBkOpt,
     add: () => `<h2>הוספת ספר</h2><form data-f="find"><label for="bq">שם הספר</label><div class="in"><input id="bq" value="${esc2(sheet.q || "")}" placeholder="למשל: מסילת ישרים" autocomplete="off">${btn("dict", I("mic"), "ico", 'aria-label="הכתבת שם הספר"')}<button class="pri">חיפוש</button></div></form>${sheet.busy ? '<p class="load">מחפש…</p>' : ""}${sheet.res ? `<ul class="list">${sheet.res.map((o) => `<li><div><b>${esc2(o.he)}</b></div>${btn("pick", "הוספה", "sec", `data-k="${esc2(o.key)}" data-h="${esc2(o.he)}"`)}</li>`).join("") || '<li class="mut">לא נמצא ספר בשם הזה.</li>'}</ul>${sheet.off ? `<p class="mut">${HOSTED ? "כאן החיפוש ברשימה המובנית. באפליקציה המלאה מחפשים בכל ספריא." : "אין כרגע חיבור לספריא, מוצגת הרשימה המובנית."}</p>` : ""}` : ""}${HOSTED ? "" : `<div class="row">${btn("pdfadd", "העלאת קובץ PDF", "sec")}</div>`}<details><summary>הוספה ידנית</summary><form data-f="manual"><label for="mn">שם</label><input id="mn" required value="${esc2(sheet.q || "")}"><label for="mu">יחידה</label><select id="mu">${["דף", "פרק", "סימן", "הלכה", "שער", "שיעור", "עמוד"].map((x) => opt(x, x)).join("")}</select><label for="mc">כמה יש</label><input id="mc" type="number" min="1" max="3000" required value="30"><button class="pri">הוספה</button></form></details>`,
     quick: () => {
       const l = sheet.log || {};
@@ -27046,7 +27571,7 @@ ${dur(s2.m)}, ${dayT(s2.days)}
       const s2 = sets2();
       return `<h2>חיבור ליומן ותזכורות</h2><p>הקובץ כולל את הסדרים הקבועים, את החברותות, תזכורת שמו״ת בכל יום חמישי, תזכורת השלמה בסוף כל חודש עברי, ותזכורת אחרונה לפני שמחת תורה. אין תזכורות בשבת ובחג.</p><label class="cb wide"><input type="checkbox" id="rw" data-sw="remW" ${s2.remW ? "checked" : ""}>תזכורת שבועית</label><label class="cb wide"><input type="checkbox" id="rm" data-sw="remM" ${s2.remM ? "checked" : ""}>תזכורת חודשית להשלמה</label><label for="rt">שעת התזכורת</label><input id="rt" type="time" data-st="remT" value="${s2.remT}"><div class="row">${btn("ics", "הורדת קובץ היומן", "pri")}${HOSTED ? "" : btn("gcal", "מינוי ביומן גוגל", "sec")}</div><p class="mut">הקובץ (ICS) נפתח ביומן גוגל ובכל יומן שיודע לייבא קובץ כזה. המינוי ביומן גוגל כולל את תזכורות שמו״ת בלבד, בשעה 20:30, ומתעדכן לבד.</p>`;
     },
-    mark: () => `<h2>סימנייה</h2><p>${esc2(sheet.n)}</p><form data-f="mark"><fieldset><legend>סוג</legend>${MC.map(([c, n], i) => `<label class="cb"><input type="radio" name="mkc" id="mk${i}" value="${c}" ${i ? "" : "checked"}><i class="dot" style="background:${c}"></i>${n}</label>`).join("")}</fieldset><label for="mt">הערה</label><input id="mt"><button class="pri">שמירת סימנייה</button></form>`,
+    mark: () => `<h2>סימנייה</h2><p>${esc2(sheet.n)}</p><form data-f="mark"><fieldset><legend>סוג</legend>${MC.map(([c, n], i) => `<label class="cb"><input type="radio" name="mkc" id="mk${i}" value="${c}" ${(sheet.c ? sheet.c === c : !i) ? "checked" : ""}><i class="dot" style="background:${c}"></i>${n}</label>`).join("")}</fieldset><label for="mt">הערה</label><input id="mt" value="${esc2(sheet.o || "")}"><button class="pri">שמירת סימנייה</button>${sheet.id ? btn("bmkx", "הסרה", "lnk") : ""}</form>`,
     range: () => {
       const b = get2("books", sheet.b);
       return `<h2>${esc2(b.he)}</h2>` + SH3.quick().replace(/<h2>.*?<\/h2>/, "");
@@ -27112,6 +27637,7 @@ ${dur(s2.m)}, ${dayT(s2.days)}
       const c = $("#chat");
       c.scrollTop = c.scrollHeight;
     }
+    if (sheet.k === "bk") bkThumbs();
   }
   function fillRange() {
     const q = $("#qb");
@@ -27376,7 +27902,7 @@ ${dur(s2.m)}, ${dayT(s2.days)}
     wdgPut();
   }
   var syncMsg = "";
-  var busy = 0;
+  var busy2 = 0;
   var sErr = 0;
   var lastSync = () => +localStorage.getItem("sl-synced") || 0;
   var isOn = () => !!(cfg().url && cfg().key);
@@ -27411,11 +27937,11 @@ ${dur(s2.m)}, ${dayT(s2.days)}
   };
   async function gSync(loud) {
     if (!live()) return;
-    if (busy) {
+    if (busy2) {
       gAgain = 1;
       return;
     }
-    busy = 1;
+    busy2 = 1;
     const t0 = Date.now();
     try {
       const n = await sync({ merge, rows });
@@ -27433,7 +27959,7 @@ ${dur(s2.m)}, ${dayT(s2.days)}
       setMsg("השמירה ל־Drive לא הצליחה: " + (e instanceof TypeError ? "אין חיבור" : e.message));
       if (loud) toast("השמירה לא הצליחה");
     } finally {
-      busy = 0;
+      busy2 = 0;
       if (gAgain) {
         gAgain = 0;
         gSync();
@@ -27444,8 +27970,8 @@ ${dur(s2.m)}, ${dayT(s2.days)}
   async function sync2(loud) {
     if (gUse()) return gSync(loud);
     const c = cfg();
-    if (!c.url || !c.key || busy || HOSTED) return;
-    busy = 1;
+    if (!c.url || !c.key || busy2 || HOSTED) return;
+    busy2 = 1;
     try {
       await weather();
       wdgPut();
@@ -27462,7 +27988,7 @@ ${dur(s2.m)}, ${dayT(s2.days)}
       setMsg("הסנכרון לא הצליח: " + (e.message === "Failed to fetch" ? "אין מענה מהכתובת" : e.message));
       if (loud) toast("הסנכרון לא הצליח");
     } finally {
-      busy = 0;
+      busy2 = 0;
     }
   }
   var sk;
@@ -27495,8 +28021,8 @@ ${dur(s2.m)}, ${dayT(s2.days)}
   }
   async function pushDb() {
     for (const r of takeDirty()) pend[rid(r)] = r;
-    if (!col || busy) return;
-    busy = 1;
+    if (!col || busy2) return;
+    busy2 = 1;
     try {
       for (const k of Object.keys(pend)) {
         const r = pend[k];
@@ -27506,7 +28032,7 @@ ${dur(s2.m)}, ${dayT(s2.days)}
     } catch {
       toast("השמירה לחשבון לא הצליחה. הנתונים שמורים במכשיר.");
     } finally {
-      busy = 0;
+      busy2 = 0;
     }
   }
   async function save2(name2, data, type) {
@@ -27704,15 +28230,70 @@ ${dur(s2.m)}, ${dayT(s2.days)}
     },
     pdfadd: () => open2("pdf"),
     pdfre: (d2) => open2("pdf", { re: d2.id }),
-    pdfagain: () => drawPdf(1),
-    pz: (d2) => {
-      pz = Math.max(1, Math.min(4, +(pz * (+d2.d > 0 ? 1.35 : 1 / 1.35)).toFixed(3)));
-      drawPdf();
+    pdfagain: () => drawPdf(),
+    bkopt: () => open2("bkopt"),
+    bktone: (d2) => {
+      setS2({ pbg: d2.c });
+      drawSheet();
+      bkUpd();
     },
-    pmk: () => {
-      const b = get2("books", view.b);
-      addMark(b, view.i);
-      toast("סימנייה נשמרה: " + pdfName(b, view.i));
+    bkgo: (d2) => {
+      sheet = null;
+      drawSheet();
+      bk?.go(+d2.i);
+    },
+    bktab: (d2) => {
+      sheet.t = d2.t;
+      drawSheet();
+    },
+    bkall: async () => {
+      $("#toast").className = "";
+      const b = get2("books", view.b), s2 = { k: "bk", b: b.id, i: view.i, t: "p" };
+      sheet = s2;
+      drawSheet();
+      try {
+        const n = total(b), t = (await toc(await doc(b.pdf))).map(([a, p, k]) => [a, p - (b.off || 1), k]).filter((x) => x[1] >= 0 && x[1] < n);
+        if (t.length && sheet === s2) {
+          s2.toc = t;
+          const y = $(".sh").scrollTop;
+          drawSheet();
+          $(".sh").scrollTop = y;
+        }
+      } catch {
+      }
+    },
+    bkmk: () => {
+      const b = get2("books", view.b), m = bkMark(b, view.i);
+      if (m) {
+        del2("marks", m.id);
+        undo = () => put2("marks", m);
+        toast("הסימנייה הוסרה", 1);
+      } else {
+        addMark(b, view.i);
+        toast("סימנייה נשמרה. לצבע או להערה נוגעים בסרט שעל הדף.");
+      }
+      bkUpd();
+    },
+    bmk: (d2) => {
+      const b = get2("books", view.b), m = d2.id ? get2("marks", d2.id) : bkMark(b, view.i);
+      if (m) open2("mark", { n: m.t, r: m.r, g: m.g, b: m.b, i: m.i, id: m.id, c: m.c, o: m.note || "" });
+    },
+    bmkx: () => {
+      const m = get2("marks", sheet.id);
+      del2("marks", m.id);
+      undo = () => put2("marks", m);
+      A.shut();
+      toast("הסימנייה הוסרה", 1);
+    },
+    bkdn: () => {
+      const b = get2("books", view.b), i = view.i, on3 = b.done[i];
+      toggleUnit(b, i);
+      const z = get2("books", b.id);
+      put2("books", { ...z, pos: i });
+      bkUpd();
+      if (on3) return toast("הסימון הוסר");
+      if (z.fin && !b.fin) return toast(b.he + " הושלם. הדרן עלך!");
+      if (i + 1 < total(b)) bk?.next(1);
     },
     rnx: (d2) => {
       scrollTo(0, 0);
@@ -28000,7 +28581,7 @@ ${dur(s2.m)}, ${dayT(s2.days)}
     },
     mk: (d2) => open2("mark", { n: d2.n, r: d2.r, g: d2.g, b: view.b, i: view.i }),
     syncnow: () => {
-      busy ? toast("מסנכרן…") : sync2(1);
+      busy2 ? toast("מסנכרן…") : sync2(1);
     },
     font: (d2) => {
       setS2({ font: Math.max(16, Math.min(40, sets2().font + +d2.d)) });
@@ -28219,7 +28800,7 @@ ${dur(s2.m)}, ${dayT(s2.days)}
       drawSheet();
     },
     mark: () => {
-      put2("marks", { id: uid(), t: sheet.n, r: sheet.r, g: sheet.g, ...sheet.b ? { b: sheet.b, i: sheet.i } : {}, c: $("[name=mkc]:checked").value, note: val("mt"), at: Date.now() });
+      put2("marks", { ...sheet.id ? get2("marks", sheet.id) : {}, id: sheet.id || uid(), t: sheet.n, r: sheet.r, g: sheet.g, ...sheet.b ? { b: sheet.b, i: sheet.i } : {}, c: $("[name=mkc]:checked").value, note: val("mt"), at: sheet.id ? get2("marks", sheet.id).at : Date.now() });
       A.shut();
       toast("הסימנייה נשמרה");
     },
@@ -28251,7 +28832,7 @@ ${dur(s2.m)}, ${dayT(s2.days)}
     }
   };
   Object.assign(F, FF);
-  var vKey = () => tab + "|" + (view ? [view.k, view.p?.id, view.i, view.id, view.ref, view.b, view.ch].join("|") : "");
+  var vKey = () => tab + "|" + (view ? [view.k, view.p?.id, view.k === "pdf" ? "" : view.i, view.id, view.ref, view.b, view.ch].join("|") : "");
   var hn = 0;
   var trav = 0;
   var navQ = 0;
@@ -28366,8 +28947,16 @@ ${dur(s2.m)}, ${dayT(s2.days)}
     document.body.dataset.h = !view && tab === "today" && sets2().home === "ring" ? "ring" : "";
     const fr = $("iframe.site");
     if (view?.k === "site" && fr?.getAttribute("src") === view.id) return navLater();
+    if (view?.k === "pdf" && $("#bkr")?.dataset.b === view.b && !!$("#bkr .bkb [data-a=cdone]") === !!view.ch && get2("books", view.b)) {
+      if (bk && bk.at() !== view.i) bk.go(view.i);
+      bkUpd();
+      bkWake();
+      return navLater();
+    }
+    if (bk) bkStop();
     $("#main").innerHTML = view?.k === "book" ? get2("books", view.id) ? vBook(get2("books", view.id)) : (view = null, vBooks()) : view?.k === "chavs" ? vChavs() : view?.k === "chav" ? chav(view.id) ? vChav(chav(view.id)) : (view = null, vToday()) : view?.k === "smt" ? vSmtRead(view) : view?.k === "site" ? vSite(view) : view?.k === "night" ? vNight() : view?.k === "read" ? vRead(view) : view?.k === "pdf" ? get2("books", view.b) ? vPdf(view) : (view = null, vBooks()) : { today: vToday, books: vBooks, smt: vSmt, cal: vCal, sum: vSum }[tab]();
     if (view?.k === "pdf") drawPdf();
+    covers();
     $("#nav").innerHTML = TABS2.map(([k, n, i]) => btn("go", I(i) + `<span>${n}</span>`, tab === k && !(view && view.k === "x") ? "on" : "", `data-t="${k}"${tab === k ? ' aria-current="page"' : ""}`)).join("");
     if (keep2) scrollTo(0, y);
     tick();
@@ -28583,13 +29172,13 @@ ${dur(s2.m)}, ${dayT(s2.days)}
     if (location.hash.startsWith("#sync=")) return pair();
     if (location.hash.startsWith("#chav=")) return joinInv();
     if (location.hash.startsWith("#al=")) return fromWidget();
-    const bk = /^#smt=([01])\.([01])\.([01])$/.exec(location.hash);
-    if (bk) {
+    const bk2 = /^#smt=([01])\.([01])\.([01])$/.exec(location.hash);
+    if (bk2) {
       clean2();
       tab = "smt";
       view = null;
       render();
-      return open2("bulk", { q: bk.slice(1).map(Number) });
+      return open2("bulk", { q: bk2.slice(1).map(Number) });
     }
     if (location.hash === "#daf") {
       clean2();
@@ -28624,7 +29213,8 @@ ${dur(s2.m)}, ${dayT(s2.days)}
           sheet = null;
           drawSheet();
         }
-        pKey = "";
+        COV[re.pdf] = null;
+        $("#bkr")?.remove();
         render(1);
         toast("הקובץ נשמר במכשיר");
       } catch (x) {
