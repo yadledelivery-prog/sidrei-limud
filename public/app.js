@@ -24111,9 +24111,22 @@
     return t <= now2 || o.d.nx ? at(n + 7) : t;
   }
 
+  // public/news.json
+  var news_default = {
+    v: 32,
+    news: {
+      "32": [
+        "ספר מקובץ PDF: מעלים למדף, הופכים דפים עם האצבע, שמים סימניות ורואים כמה נלמד",
+        "העוזר האישי פותח דף או מקור לפי בקשה, למשל: מכות דף ה׳ ע״ב עם פירוש",
+        "בהגדרות יש תיבה להצעות ולהערות",
+        "כשתצא גרסה חדשה, תופיע הודעה אחת עם מה שהשתנה"
+      ]
+    }
+  };
+
   // src/count.js
   var URL_ = "https://script.google.com/macros/s/AKfycbxE6RnY939vlBUNp7Szjp-FzZvOAmbKHa0HAHUdd77aNn0P2OR6mXkPi9St7Pa69E0/exec";
-  var VER = "v31";
+  var VER = "v" + news_default.v;
   var L = localStorage;
   var url = () => window.__cnt || (location.hostname.endsWith(".github.io") ? URL_ : "");
   var g = (k) => {
@@ -27557,6 +27570,7 @@ ${dur(s2.m)}, ${dayT(s2.days)}
   };
   var opt = (v, l, s2) => `<option value="${esc2(v)}"${String(v) === String(s2) ? " selected" : ""}>${esc2(l)}</option>`;
   var SH3 = {
+    news: () => `<h2>${sheet.up ? "יש גרסה חדשה" : "מה חדש"}</h2><ul class="ol">${sheet.l.map((x) => `<li>${esc2(x)}</li>`).join("")}</ul><div class="row">${sheet.up ? btn("newsgo", "לרענן עכשיו", "pri") + btn("shut", "אחר כך", "sec") : btn("shut", "הבנתי", "pri")}</div>`,
     pdf: shPdf,
     bk: shBk,
     bkopt: shBkOpt,
@@ -28231,6 +28245,7 @@ ${dur(s2.m)}, ${dayT(s2.days)}
     pdfadd: () => open2("pdf"),
     pdfre: (d2) => open2("pdf", { re: d2.id }),
     pdfagain: () => drawPdf(),
+    newsgo: () => location.reload(),
     bkopt: () => open2("bkopt"),
     bktone: (d2) => {
       setS2({ pbg: d2.c });
@@ -29225,6 +29240,47 @@ ${dur(s2.m)}, ${dayT(s2.days)}
     })();
   });
   if (!HOSTED) setTimeout(() => sweep(new Set(all2("books").map((b) => b.pdf).filter(Boolean))), 15e3);
+  var nwAt = 0;
+  var nwP = null;
+  var nwSeen = (v) => {
+    try {
+      if (v) localStorage.setItem("sl-news", v);
+      return +localStorage.getItem("sl-news") || 0;
+    } catch {
+      return 1e9;
+    }
+  };
+  function nwShow() {
+    if (!nwP || sheet || view || call || rec || document.visibilityState !== "visible" || !localStorage.getItem("sl-ob")) return;
+    const { d: d2, up } = nwP, seen = nwSeen() || d2.v - 1;
+    nwP = null;
+    if (d2.v <= seen) return;
+    const l = Object.keys(d2.news || {}).map(Number).filter((v) => v > seen && v <= d2.v).sort((a, b) => b - a).flatMap((v) => d2.news[v]).filter((x) => typeof x === "string").slice(0, 6);
+    nwSeen(d2.v);
+    if (l.length) open2("news", { l, up });
+  }
+  async function nwCheck() {
+    if (Date.now() - nwAt < 15 * 6e4 || document.visibilityState !== "visible") return;
+    nwAt = Date.now();
+    try {
+      const d2 = await (await fetch("news.json", { cache: "no-cache" })).json();
+      if (Number.isInteger(d2.v) && d2.v > news_default.v && d2.v > nwSeen()) {
+        nwP = { d: d2, up: 1 };
+        nwShow();
+      }
+    } catch {
+    }
+  }
+  if (!HOSTED) {
+    if (!localStorage.getItem("sl-ob")) nwSeen(news_default.v);
+    else if (nwSeen() < news_default.v) nwP = { d: news_default };
+    setTimeout(async () => {
+      await nwCheck();
+      nwShow();
+    }, 1500);
+    setInterval(nwShow, 5e3);
+    document.addEventListener("visibilitychange", nwCheck);
+  }
   addEventListener("hashchange", hash);
   addEventListener("focus", () => sync2());
   addEventListener("online", () => sync2());

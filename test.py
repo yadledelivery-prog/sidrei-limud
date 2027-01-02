@@ -28,7 +28,7 @@ def mock(r):
 err=[]
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=glob.glob('/opt/pw-browsers/chromium-*/chrome-linux*/chrome')[0])
-    x=b.new_context(viewport={'width':390,'height':844},timezone_id='Asia/Jerusalem',locale='he-IL',color_scheme=(sys.argv[1] if len(sys.argv)>1 else 'light'),service_workers='block'); x.add_init_script("try{localStorage.setItem('sl-ob','1')}catch{}"); g=x.new_page()
+    x=b.new_context(viewport={'width':390,'height':844},timezone_id='Asia/Jerusalem',locale='he-IL',color_scheme=(sys.argv[1] if len(sys.argv)>1 else 'light'),service_workers='block'); x.add_init_script("try{localStorage.setItem('sl-ob','1');localStorage.setItem('sl-news','999')}catch{}"); g=x.new_page()
     g.on('pageerror',lambda e:err.append(str(e))); g.on('console',lambda m:err.append(m.text) if m.type=='error' and 'net::' not in m.text and '404' not in m.text else 0)
     g.route('**/www.sefaria.org/**',mock); g.route('**/fonts.g*/**',lambda r:r.abort())
     g.goto('http://127.0.0.1:8123/'); n=[0]
@@ -58,5 +58,5 @@ with sync_playwright() as p:
     g.reload(); g.wait_for_timeout(200); g.click('#nav [data-t=books]'); print('vols',g.locator('.vol').count(),g.locator('.rib').count())
     b2=g.evaluate("localStorage.getItem('sidrei-limud-v1').length"); print('store',b2)
     # תצוגת ראש השנה
-    y=b.new_context(viewport={'width':390,'height':844},timezone_id='Asia/Jerusalem',service_workers='block').new_page(); y.route('**/fonts.g*/**',lambda r:r.abort()); y.add_init_script("try{localStorage.setItem('sl-ob','1')}catch{}"); y.clock.set_fixed_time('2027-10-04T10:00:00Z'); y.goto('http://127.0.0.1:8123/'); print('RH',y.locator('.rh').inner_text().replace('\n',' '), '|', y.inner_text('.hero h1')); y.click('.rh button'); print(y.inner_text('#rep h2'))
+    y=b.new_context(viewport={'width':390,'height':844},timezone_id='Asia/Jerusalem',service_workers='block').new_page(); y.route('**/fonts.g*/**',lambda r:r.abort()); y.add_init_script("try{localStorage.setItem('sl-ob','1');localStorage.setItem('sl-news','999')}catch{}"); y.clock.set_fixed_time('2027-10-04T10:00:00Z'); y.goto('http://127.0.0.1:8123/'); print('RH',y.locator('.rh').inner_text().replace('\n',' '), '|', y.inner_text('.hero h1')); y.click('.rh button'); print(y.inner_text('#rep h2'))
 print('ERR',err)
